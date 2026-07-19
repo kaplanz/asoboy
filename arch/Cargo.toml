@@ -12,4 +12,5 @@ publish = false
 [dependencies]
 indexmap = "2.14.0"
 rand = "0.10.1"
+rugby-arch-macros = { workspace = true }
 thiserror = { workspace = true }
