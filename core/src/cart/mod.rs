@@ -16,7 +16,7 @@ use asoboy_arch::mem::{self, Memory};
 use asoboy_arch::{Block, Shared};
 
 use self::chip::Chip;
-use self::head::parts::Board;
+use self::head::parts::Mapper;
 
 pub mod chip;
 pub mod head;
@@ -214,5 +214,5 @@ pub enum Error {
     Header(#[from] head::Error),
     /// Unsupported cartridge type.
     #[error("unsupported cartridge: {0}")]
-    Unsupported(Board),
+    Unsupported(Mapper),
 }

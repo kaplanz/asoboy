@@ -126,7 +126,7 @@ unsafe impl Send for Cartridge {}
 // internal reference-counting pointers.
 unsafe impl Sync for Cartridge {}
 
-use self::parts::{About, Board, Check, Compat, Memory};
+use self::parts::{About, Check, Compat, Mapper, Memory};
 
 /// Cartridge header.
 ///
@@ -139,7 +139,7 @@ pub struct Header {
     /// Data integrity.
     pub check: Check,
     /// Mapper hardware.
-    pub board: Board,
+    pub mapper: Mapper,
     /// Memory hardware.
     pub memory: Memory,
     /// Model compatibility.
@@ -175,7 +175,7 @@ impl From<cart::Header> for Header {
         cart::Header {
             about,
             check,
-            board,
+            mapper,
             memory,
             compat,
         }: cart::Header,
@@ -183,7 +183,7 @@ impl From<cart::Header> for Header {
         Self {
             about,
             check,
-            board,
+            mapper,
             memory: memory.into(),
             compat,
         }
@@ -248,13 +248,13 @@ pub mod parts {
         pub sgb: bool,
     }
 
-    pub use parts::Board;
+    pub use parts::Mapper;
 
     /// Mapper hardware.
     ///
-    /// See [`asoboy::core::cart::head::parts::Board`]
+    /// See [`asoboy::core::cart::head::parts::Mapper`]
     #[uniffi::remote(Enum)]
-    pub enum Board {
+    pub enum Mapper {
         None {
             exram: bool,
             power: bool,

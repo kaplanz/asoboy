@@ -1,5 +1,5 @@
 //
-//  Board.swift
+//  Mapper.swift
 //  Asoboy
 //
 //  Created by Zakhary Kaplan on 2025-08-13.
@@ -8,7 +8,7 @@
 import AsoboyKit
 import Foundation
 
-extension AsoboyKit.Board {
+extension AsoboyKit.Mapper {
     /// Cartridge kind.
     var kind: String {
         switch self {

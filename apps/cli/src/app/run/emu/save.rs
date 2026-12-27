@@ -21,8 +21,8 @@ pub fn load(rom: Option<&PathBuf>, args: &cfg::Cart, cart: &mut Cartridge) -> Re
             return Ok(());
         }
         When::Auto => {
-            let board = &cart.header().board;
-            if board.has_ram() && board.has_battery() {
+            let mapper = &cart.header().mapper;
+            if mapper.has_ram() && mapper.has_battery() {
                 trace!("load RAM automatically enabled");
             } else {
                 trace!("load RAM automatically disabled");
@@ -33,7 +33,7 @@ pub fn load(rom: Option<&PathBuf>, args: &cfg::Cart, cart: &mut Cartridge) -> Re
             trace!("load RAM enabled by user");
         }
     }
-    if !cart.header().board.has_ram() {
+    if !cart.header().mapper.has_ram() {
         error!("cannot load: cartridge does not support RAM");
         return Ok(());
     }
@@ -70,8 +70,8 @@ pub fn dump(rom: Option<&PathBuf>, args: &cfg::Cart, cart: &Cartridge) -> Result
             return Ok(());
         }
         When::Auto => {
-            let board = &cart.header().board;
-            if board.has_ram() && board.has_battery() {
+            let mapper = &cart.header().mapper;
+            if mapper.has_ram() && mapper.has_battery() {
                 trace!("dump RAM automatically enabled");
             } else {
                 trace!("dump RAM automatically disabled");
@@ -82,7 +82,7 @@ pub fn dump(rom: Option<&PathBuf>, args: &cfg::Cart, cart: &Cartridge) -> Result
             trace!("dump RAM enabled by user");
         }
     }
-    if !cart.header().board.has_ram() {
+    if !cart.header().mapper.has_ram() {
         error!("cannot dump: cartridge does not support RAM");
         return Ok(());
     }

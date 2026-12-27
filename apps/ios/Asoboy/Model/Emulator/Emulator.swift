@@ -55,7 +55,7 @@ final class Emulator {
         // Stop emulator
         self.core.stop()
         // Update save RAM
-        if cart?.header().board.power == true {
+        if cart?.header().mapper.power == true {
             game?.save = try cart?.dump()
         }
     }

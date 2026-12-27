@@ -14,7 +14,7 @@ use std::str::Utf8Error;
 
 use log::error;
 
-use self::parts::{About, Board, Check, Compat, Memory, Region};
+use self::parts::{About, Check, Compat, Mapper, Memory, Region};
 
 /// Nintendo logo.
 ///
@@ -70,7 +70,7 @@ pub struct Header {
     /// Data integrity.
     pub check: Check,
     /// Mapper hardware.
-    pub board: Board,
+    pub mapper: Mapper,
     /// Memory hardware.
     pub memory: Memory,
     /// Model compatibility.
@@ -99,7 +99,7 @@ impl Header {
                 hchk: parse::hchk(head),
                 gchk: parse::gchk(head),
             },
-            board: parse::board(head)?,
+            mapper: parse::mapper(head)?,
             memory: Memory {
                 romsz: parse::romsz(head)?,
                 ramsz: parse::ramsz(head)?,
@@ -182,8 +182,8 @@ impl Header {
                 hchk: parse::hchk(head),
                 gchk: parse::gchk(head),
             },
-            board: parse::board(head).unwrap_or_else(|err| {
-                let default = Board::None {
+            mapper: parse::mapper(head).unwrap_or_else(|err| {
+                let default = Mapper::None {
                     exram: matches!(ramsz, Ok(ramsz) if ramsz > 0),
                     power: false,
                 };
@@ -226,7 +226,7 @@ impl Display for Header {
         writeln!(f, "│ CGB: {:>11} │", self.compat.cgb)?;
         writeln!(f, "│ SGB: {:>11} │", self.compat.sgb)?;
         writeln!(f, "├──────────────────┤")?;
-        writeln!(f, "│ MBC: {:>11} │", self.board)?;
+        writeln!(f, "│ MBC: {:>11} │", self.mapper)?;
         writeln!(f, "├──────────────────┤")?;
         writeln!(f, "│ ROM: {:>11.0} │", bfmt::Size::from(self.memory.romsz))?;
         writeln!(f, "│ RAM: {:>11.0} │", bfmt::Size::from(self.memory.ramsz))?;
@@ -424,7 +424,7 @@ pub mod parts {
         serde(tag = "chip", content = "spec")
     )]
     #[repr(C)]
-    pub enum Board {
+    pub enum Mapper {
         #[cfg_attr(feature = "facet", facet(rename = "None"))]
         #[cfg_attr(feature = "serde", serde(rename = "None"))]
         None { exram: bool, power: bool },
@@ -471,17 +471,17 @@ pub mod parts {
         Camera,
     }
 
-    impl Board {
+    impl Mapper {
         /// Check if the cartridge has a power.
         #[must_use]
         pub fn has_battery(&self) -> bool {
             match self {
-                Board::None { power, .. }
-                | Board::Mbc1 { power, .. }
-                | Board::Mbc2 { power, .. }
-                | Board::Mbc3 { power, .. }
-                | Board::Mbc5 { power, .. }
-                | Board::Mmm01 { power, .. } => *power,
+                Mapper::None { power, .. }
+                | Mapper::Mbc1 { power, .. }
+                | Mapper::Mbc2 { power, .. }
+                | Mapper::Mbc3 { power, .. }
+                | Mapper::Mbc5 { power, .. }
+                | Mapper::Mmm01 { power, .. } => *power,
                 _ => false,
             }
         }
@@ -490,19 +490,19 @@ pub mod parts {
         #[must_use]
         pub fn has_ram(&self) -> bool {
             match self {
-                Board::None { exram, .. }
-                | Board::Mbc1 { exram, .. }
-                | Board::Mbc3 { exram, .. }
-                | Board::Mbc5 { exram, .. }
-                | Board::Mmm01 { exram, .. } => *exram,
+                Mapper::None { exram, .. }
+                | Mapper::Mbc1 { exram, .. }
+                | Mapper::Mbc3 { exram, .. }
+                | Mapper::Mbc5 { exram, .. }
+                | Mapper::Mmm01 { exram, .. } => *exram,
                 // NOTE: MBC2 always has built-in RAM.
-                Board::Mbc2 { .. } => true,
+                Mapper::Mbc2 { .. } => true,
                 _ => false,
             }
         }
     }
 
-    impl Display for Board {
+    impl Display for Mapper {
         #[rustfmt::skip]
         fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
             match self {
@@ -523,110 +523,110 @@ pub mod parts {
         }
     }
 
-    impl TryFrom<u8> for Board {
+    impl TryFrom<u8> for Mapper {
         type Error = Error;
 
         #[expect(clippy::too_many_lines)]
         fn try_from(value: u8) -> Result<Self, Self::Error> {
             match value {
-                0x00 => Ok(Board::None {
+                0x00 => Ok(Mapper::None {
                     exram: false,
                     power: false,
                 }),
-                0x01 => Ok(Board::Mbc1 {
+                0x01 => Ok(Mapper::Mbc1 {
                     exram: false,
                     power: false,
                 }),
-                0x02 => Ok(Board::Mbc1 {
+                0x02 => Ok(Mapper::Mbc1 {
                     exram: true,
                     power: false,
                 }),
-                0x03 => Ok(Board::Mbc1 {
+                0x03 => Ok(Mapper::Mbc1 {
                     exram: true,
                     power: true,
                 }),
-                0x05 => Ok(Board::Mbc2 { power: false }),
-                0x06 => Ok(Board::Mbc2 { power: true }),
-                0x08 => Ok(Board::None {
+                0x05 => Ok(Mapper::Mbc2 { power: false }),
+                0x06 => Ok(Mapper::Mbc2 { power: true }),
+                0x08 => Ok(Mapper::None {
                     exram: true,
                     power: false,
                 }),
-                0x09 => Ok(Board::None {
+                0x09 => Ok(Mapper::None {
                     exram: true,
                     power: true,
                 }),
-                0x0b => Ok(Board::Mmm01 {
+                0x0b => Ok(Mapper::Mmm01 {
                     exram: false,
                     power: false,
                 }),
-                0x0c => Ok(Board::Mmm01 {
+                0x0c => Ok(Mapper::Mmm01 {
                     exram: true,
                     power: false,
                 }),
-                0x0d => Ok(Board::Mmm01 {
+                0x0d => Ok(Mapper::Mmm01 {
                     exram: true,
                     power: true,
                 }),
-                0x0f => Ok(Board::Mbc3 {
+                0x0f => Ok(Mapper::Mbc3 {
                     exram: false,
                     power: true,
                     clock: true,
                 }),
-                0x10 => Ok(Board::Mbc3 {
+                0x10 => Ok(Mapper::Mbc3 {
                     exram: true,
                     power: true,
                     clock: true,
                 }),
-                0x11 => Ok(Board::Mbc3 {
+                0x11 => Ok(Mapper::Mbc3 {
                     exram: false,
                     power: false,
                     clock: false,
                 }),
-                0x12 => Ok(Board::Mbc3 {
+                0x12 => Ok(Mapper::Mbc3 {
                     exram: true,
                     power: false,
                     clock: false,
                 }),
-                0x13 => Ok(Board::Mbc3 {
+                0x13 => Ok(Mapper::Mbc3 {
                     exram: true,
                     power: true,
                     clock: false,
                 }),
-                0x19 => Ok(Board::Mbc5 {
+                0x19 => Ok(Mapper::Mbc5 {
                     exram: false,
                     power: false,
                     motor: false,
                 }),
-                0x1a => Ok(Board::Mbc5 {
+                0x1a => Ok(Mapper::Mbc5 {
                     exram: true,
                     power: false,
                     motor: false,
                 }),
-                0x1b => Ok(Board::Mbc5 {
+                0x1b => Ok(Mapper::Mbc5 {
                     exram: true,
                     power: true,
                     motor: false,
                 }),
-                0x1c => Ok(Board::Mbc5 {
+                0x1c => Ok(Mapper::Mbc5 {
                     exram: false,
                     power: false,
                     motor: true,
                 }),
-                0x1d => Ok(Board::Mbc5 {
+                0x1d => Ok(Mapper::Mbc5 {
                     exram: true,
                     power: false,
                     motor: true,
                 }),
-                0x1e => Ok(Board::Mbc5 {
+                0x1e => Ok(Mapper::Mbc5 {
                     exram: true,
                     power: true,
                     motor: true,
                 }),
-                0x20 => Ok(Board::Mbc6),
-                0x22 => Ok(Board::Mbc7),
-                0xfc => Ok(Board::Camera),
-                0xfe => Ok(Board::HuC3),
-                0xff => Ok(Board::HuC1),
+                0x20 => Ok(Mapper::Mbc6),
+                0x22 => Ok(Mapper::Mbc7),
+                0xfc => Ok(Mapper::Camera),
+                0xfe => Ok(Mapper::HuC3),
+                0xff => Ok(Mapper::HuC1),
                 value => Err(Error::Kind(value)),
             }
         }
@@ -665,7 +665,7 @@ pub mod parse {
 
     use log::warn;
 
-    use super::parts::{Board, Region};
+    use super::parts::{Mapper, Region};
     use super::{Error, LOGO, Result};
 
     /// Parse the `logo` field from the header.
@@ -713,8 +713,8 @@ pub mod parse {
         }
     }
 
-    /// Parse the `board` field from the header.
-    pub fn board(head: &[u8; 0x50]) -> Result<Board> {
+    /// Parse the `mapper` field from the header.
+    pub fn mapper(head: &[u8; 0x50]) -> Result<Mapper> {
         head[0x47].try_into()
     }
 

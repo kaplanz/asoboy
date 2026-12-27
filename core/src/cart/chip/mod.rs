@@ -11,7 +11,7 @@ use asoboy_arch::mem::{self, Memory};
 use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
 
-use super::{Board, Error, Header, Result};
+use super::{Error, Header, Mapper, Result};
 
 mod mbc1;
 mod mbc2;
@@ -69,12 +69,12 @@ impl Chip {
         // Initialize RAM
         let ram = init::ram(head);
         // Construct body
-        match &head.board {
-            &Board::None { .. } => Ok(Chip::None(None::new(rom, ram))),
-            &Board::Mbc1 { .. } => Ok(Chip::Mbc1(Mbc1::new(rom, ram))),
-            &Board::Mbc2 { .. } => Ok(Chip::Mbc2(Mbc2::new(rom, ram))),
-            &Board::Mbc3 { .. } => Ok(Chip::Mbc3(Mbc3::new(rom, ram))),
-            &Board::Mbc5 { .. } => Ok(Chip::Mbc5(Mbc5::new(rom, ram))),
+        match &head.mapper {
+            &Mapper::None { .. } => Ok(Chip::None(None::new(rom, ram))),
+            &Mapper::Mbc1 { .. } => Ok(Chip::Mbc1(Mbc1::new(rom, ram))),
+            &Mapper::Mbc2 { .. } => Ok(Chip::Mbc2(Mbc2::new(rom, ram))),
+            &Mapper::Mbc3 { .. } => Ok(Chip::Mbc3(Mbc3::new(rom, ram))),
+            &Mapper::Mbc5 { .. } => Ok(Chip::Mbc5(Mbc5::new(rom, ram))),
             kind => Err(Error::Unsupported(kind.clone())),
         }
     }
@@ -87,12 +87,12 @@ impl Chip {
     /// header.
     #[expect(unused_variables)]
     pub fn check(head: &Header, rom: &[u8]) -> Result<()> {
-        match &head.board {
-            Board::None { .. }
-            | Board::Mbc1 { .. }
-            | Board::Mbc2 { .. }
-            | Board::Mbc3 { .. }
-            | Board::Mbc5 { .. } => Ok(()),
+        match &head.mapper {
+            Mapper::None { .. }
+            | Mapper::Mbc1 { .. }
+            | Mapper::Mbc2 { .. }
+            | Mapper::Mbc3 { .. }
+            | Mapper::Mbc5 { .. } => Ok(()),
             kind => Err(Error::Unsupported(kind.clone())),
         }
     }
@@ -256,7 +256,7 @@ mod init {
 
     use log::{debug, warn};
 
-    use super::{Board, Data, Header};
+    use super::{Data, Header, Mapper};
 
     /// Constructs a new ROM.
     pub fn rom(head: &Header, rom: &[u8]) -> Data {
@@ -292,13 +292,13 @@ mod init {
     pub fn ram(head: &Header) -> Data {
         // NOTE: MBC2 contains 512 half-bytes of built-in RAM, which is not
         //       reported by the header.
-        if let Board::Mbc2 { .. } = head.board {
+        if let Mapper::Mbc2 { .. } = head.mapper {
             return vec![0; 0x200].into_boxed_slice();
         }
-        if head.board.has_ram() && head.memory.ramsz == 0 {
+        if head.mapper.has_ram() && head.memory.ramsz == 0 {
             warn!("cartridge supports RAM, but specified size is zero");
         }
-        if !head.board.has_ram() && head.memory.ramsz > 0 {
+        if !head.mapper.has_ram() && head.memory.ramsz > 0 {
             warn!(
                 "cartridge does not support RAM, but specified size is non-zero (found: {})",
                 head.memory.ramsz

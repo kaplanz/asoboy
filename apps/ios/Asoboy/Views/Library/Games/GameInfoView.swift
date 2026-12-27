@@ -106,7 +106,7 @@ struct GameInfoView: View {
             // Cartridge
             Section("Cartridge") {
                 Row("Kind") {
-                    Text(info.board.kind)
+                    Text(info.mapper.kind)
                 }
                 Row("ROM") {
                     Text(info.memory.romsz.formatted(.byteCount(style: .memory)))
@@ -114,17 +114,17 @@ struct GameInfoView: View {
                 Row("RAM") {
                     Text(info.memory.ramsz.formatted(.byteCount(style: .memory)))
                 }
-                if let power = info.board.power {
+                if let power = info.mapper.power {
                     Row("Battery") {
                         Text(power ? "Yes" : "No")
                     }
                 }
-                if let clock = info.board.clock {
+                if let clock = info.mapper.clock {
                     Row("Clock") {
                         Text(clock ? "Yes" : "No")
                     }
                 }
-                if let motor = info.board.motor {
+                if let motor = info.mapper.motor {
                     Row("Rumble") {
                         Text(motor ? "Yes" : "No")
                     }
