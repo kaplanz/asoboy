@@ -71,7 +71,7 @@ impl Handle {
 
 #[allow(unused)]
 impl Handle {
-    /// Inspect the logging filter.
+    /// Inspects the logging filter.
     fn get(&self) -> &str {
         &self.filter
     }

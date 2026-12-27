@@ -9,8 +9,8 @@ use super::GameBoy;
 impl GameBoy {
     /// Presses a button.
     ///
-    /// Presses a button in the internal emulator state. If already pressed,
-    /// this is a no-op.
+    /// Takes effect on the next call to [`Self::cycle`]. If the button is
+    /// already pressed, this is a no-op.
     #[uniffi::method]
     pub fn press(&self, key: Button) {
         self.inner.write().recv(Some((key, State::Dn).into()));
@@ -18,7 +18,7 @@ impl GameBoy {
 
     /// Releases a button.
     ///
-    /// Removes a pressed button from the internal emulator state. If not
+    /// Takes effect on the next call to [`Self::cycle`]. If the button is not
     /// pressed, this is a no-op.
     #[uniffi::method]
     pub fn release(&self, key: Button) {

@@ -12,7 +12,7 @@ pub mod aux;
 pub mod emu;
 pub mod gui;
 
-/// Run application.
+/// Runs application.
 ///
 /// # Note
 ///

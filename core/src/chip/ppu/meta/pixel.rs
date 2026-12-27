@@ -31,13 +31,13 @@ impl Pixel {
 mod select {
     use super::{Color, Meta, Pixel};
 
-    /// Select the first opaque pixel.
+    /// Selects the first opaque pixel.
     #[must_use]
     pub fn color(a: Pixel, b: Pixel) -> Pixel {
         if a.col == Color::C0 { b } else { a }
     }
 
-    /// Blend background and sprite pixels.
+    /// Blends background and sprite pixels.
     #[must_use]
     pub fn blend(bgw: Pixel, obj: Pixel) -> Pixel {
         // Pixels are blended as follows:
@@ -102,7 +102,7 @@ pub enum Meta {
 }
 
 impl Meta {
-    /// Retrieve the palette.
+    /// Retrieves the palette.
     #[must_use]
     pub fn pal(&self) -> Palette {
         match self {

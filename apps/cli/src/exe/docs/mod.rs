@@ -45,7 +45,7 @@ pub mod cfg {
         r#gen(buf)
     }
 
-    /// Generate configuration file.
+    /// Generates configuration file.
     pub fn r#gen(mut buf: impl Write) -> Result<()> {
         buf.write_all(include_str!("../../../asoboy.toml").as_bytes())
             .context("could not generate config file")
@@ -73,7 +73,7 @@ pub mod cmp {
         r#gen(shell, cmd, buf)
     }
 
-    /// Generate shell completions.
+    /// Generates shell completions.
     pub fn r#gen(shell: Shell, mut cmd: Command, mut buf: impl Write) -> Result<()> {
         clap_complete::generate(shell, &mut cmd, NAME, &mut buf);
         Ok(()) // unconditionally succeed
@@ -123,7 +123,7 @@ pub mod man {
         r#gen(cmd, &mut buf)
     }
 
-    /// Generate manual page.
+    /// Generates manual page.
     pub fn r#gen(cmd: Command, mut buf: impl Write) -> Result<()> {
         Man::new(cmd)
             .title(NAME)

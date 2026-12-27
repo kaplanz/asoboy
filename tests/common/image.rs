@@ -23,7 +23,7 @@ pub fn png(data: &[u8]) -> Result<Vec<u8>, png::DecodingError> {
     Ok(img.to_vec())
 }
 
-/// Compare an LCD frame to reference frame data.
+/// Compares an LCD frame to reference frame data.
 pub fn cmp(lcd: &[Color], img: &[u8]) -> usize {
     // expand pixels to bytes
     lcd.iter()
@@ -41,7 +41,7 @@ pub fn cmp(lcd: &[Color], img: &[u8]) -> usize {
         .count()
 }
 
-/// Check if an image-based test has failed.
+/// Checks if an image-based test has failed.
 pub fn check(delta: usize, total: usize) -> Result<()> {
     if delta == 0 {
         Ok(())

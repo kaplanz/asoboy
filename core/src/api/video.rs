@@ -9,12 +9,16 @@ pub trait Video {
     type Pixel: Pixel;
 
     /// Checks if a frame is ready to be rendered.
+    ///
+    /// While the display is enabled, this is true for exactly one cycle out of
+    /// every 70,224.
     #[must_use]
     fn vsync(&self) -> bool;
 
     /// Gets the current video framebuffer.
     ///
-    /// If the frame is still being drawn, incomplete data may be yielded.
+    /// If called before [vsync](Video::vsync), the frame may be partially
+    /// drawn.
     ///
     /// # Warning
     ///

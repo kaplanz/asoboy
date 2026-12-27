@@ -10,8 +10,8 @@ use crate::api::GameBoy;
 impl GameBoy {
     /// Presses a button.
     ///
-    /// Presses a button in the internal emulator state. If already pressed,
-    /// this is a no-op.
+    /// Takes effect on the next call to [`Self::cycle`]. If the button is
+    /// already pressed, this is a no-op.
     pub fn press(&mut self, key: Button) {
         self.0
             .recv(Some((dmg::soc::joy::Button::from(key), State::Dn).into()));
@@ -19,7 +19,7 @@ impl GameBoy {
 
     /// Releases a button.
     ///
-    /// Removes a pressed button from the internal emulator state. If not
+    /// Takes effect on the next call to [`Self::cycle`]. If the button is not
     /// pressed, this is a no-op.
     pub fn release(&mut self, key: Button) {
         self.0

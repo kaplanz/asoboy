@@ -8,6 +8,10 @@ use super::GameBoy;
 
 #[wasm_bindgen]
 impl GameBoy {
+    /// Samples audio output signals.
+    ///
+    /// Returns a rich audio sample with channel metadata. Call this as needed
+    /// to obtain the desired output sample rate.
     #[must_use]
     pub fn sample(&self) -> Chiptune {
         self.0.sample().into()

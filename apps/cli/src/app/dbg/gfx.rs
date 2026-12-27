@@ -7,7 +7,7 @@ use crate::app::gui::Frontend;
 use crate::app::gui::win::{Attributes, Extent, Window};
 
 impl Frontend {
-    /// Render debug windows.
+    /// Renders debug windows.
     #[expect(clippy::needless_pass_by_value)]
     pub fn gfx(&mut self, data: ppu::dbg::Debug) -> Result<()> {
         // Extract PPU state

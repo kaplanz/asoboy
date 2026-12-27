@@ -114,7 +114,7 @@ impl Cpu {
         self.etc.busy
     }
 
-    /// Fetch the next byte after PC.
+    /// Fetches the next byte after PC.
     fn fetchbyte(&mut self) -> u8 {
         // Load PC
         let mut pc = self.reg.pc.load();
@@ -127,7 +127,7 @@ impl Cpu {
         byte
     }
 
-    /// Read the byte at HL.
+    /// Reads the byte at HL.
     fn readbyte(&mut self) -> u8 {
         // Load value of HL
         let hl = self.reg.hl().load();
@@ -135,7 +135,7 @@ impl Cpu {
         self.blk.bus.read(hl)
     }
 
-    /// Write to the byte at HL
+    /// Writes to the byte at HL
     fn writebyte(&mut self, byte: u8) {
         // Load value of HL
         let hl = self.reg.hl().load();
@@ -143,7 +143,7 @@ impl Cpu {
         self.blk.bus.write(hl, byte);
     }
 
-    /// Pop the byte at SP.
+    /// Pops the byte at SP.
     fn popbyte(&mut self) -> u8 {
         // Load SP
         let mut sp = self.reg.sp.load();
@@ -156,7 +156,7 @@ impl Cpu {
         byte
     }
 
-    /// Push to the byte at SP.
+    /// Pushes to the byte at SP.
     fn pushbyte(&mut self, byte: u8) {
         // Decrement SP
         let mut sp = self.reg.sp.load();

@@ -10,7 +10,7 @@ const TIMEOUT: usize = 250_000_000;
 /// Period (in cycles) between checks for success.
 const PERIOD: usize = 10_000;
 
-/// Perform integration test emulation.
+/// Performs integration test emulation.
 fn emulate(rom: &[u8], check: fn(&mut GameBoy) -> Result<()>) -> Result<()> {
     // Instantiate a cartridge
     let cart = Cartridge::new(rom).unwrap();
@@ -46,7 +46,7 @@ mod check {
 
     use super::{Error, Result};
 
-    /// Check console for tests results.
+    /// Checks console for tests results.
     ///
     /// # About
     ///
@@ -77,7 +77,7 @@ mod check {
         }
     }
 
-    /// Check memory for test results.
+    /// Checks memory for test results.
     ///
     /// # About
     ///

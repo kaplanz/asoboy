@@ -80,8 +80,7 @@ impl Memory for Slot {
 
 /// Game cartridge.
 ///
-/// Parses a [`Header`] from the ROM, then initializes the appropriate
-/// memory bank controller.
+/// Contains the ROM and external RAM, along with any mapper hardware.
 #[derive(Clone, Debug)]
 pub struct Cartridge {
     /// Cartridge header.
@@ -92,6 +91,13 @@ pub struct Cartridge {
 
 impl Cartridge {
     /// Constructs a new `Cartridge`.
+    ///
+    /// Parses a [`Header`] from the ROM, then initializes the appropriate
+    /// memory bank controller.
+    ///
+    /// Cartridge integrity is not checked, as games with bad checksums can
+    /// still be played. To check that the checksums in the header match the
+    /// ROM, use [`Cartridge::new_checked`].
     ///
     /// # Errors
     ///
@@ -107,8 +113,9 @@ impl Cartridge {
 
     /// Checks if a cartridge can be constructed from a ROM.
     ///
-    /// Checksums are not verified, as games with bad checksums can still be
-    /// played. To verify them, use [`Header::check`].
+    /// Cartridge integrity is not checked, as games with bad checksums can
+    /// still be played. To check that the checksums in the header match the
+    /// ROM, use [`Cartridge::new_checked`].
     ///
     /// # Errors
     ///
@@ -121,10 +128,14 @@ impl Cartridge {
 
     /// Constructs a new `Cartridge`, checking for cartridge integrity.
     ///
+    /// Parses a [`Header`] from the ROM, then initializes the appropriate
+    /// memory bank controller. The checksums in the header must match the ROM.
+    ///
     /// # Errors
     ///
     /// Returns an error when the cartridge could not be constructed. This will
-    /// either be due to invalid header bytes or an unsupported cartridge type.
+    /// be due to invalid header bytes, a bad checksum, or an unsupported
+    /// cartridge type.
     pub fn new_checked(rom: &[u8]) -> Result<Self> {
         let head = Header::new_checked(rom)?;
         Ok(Self {

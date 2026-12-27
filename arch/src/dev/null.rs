@@ -21,14 +21,14 @@ impl Null {
         Self::default()
     }
 
-    /// Construct an instance of [`Null`] that yields the specified value when
+    /// Constructs an instance of [`Null`] that yields the specified value when
     /// performing a read.
     #[must_use]
     pub fn with(value: u8) -> Self {
         Self(value)
     }
 
-    /// Set the value to be used when performing a read.
+    /// Sets the value to be used when performing a read.
     pub fn value(&mut self, value: u8) {
         self.0 = value;
     }

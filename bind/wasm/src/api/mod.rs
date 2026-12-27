@@ -10,6 +10,9 @@ pub mod joypad;
 pub mod video;
 
 /// Game Boy (DMG) emulator model.
+///
+/// Use [`Self::insert`] to insert a cartridge, and [`Self::cycle`] to emulate a
+/// single cycle.
 #[derive(Debug, Default)]
 #[wasm_bindgen(inspectable)]
 pub struct GameBoy(dmg::GameBoy);
@@ -18,10 +21,11 @@ pub struct GameBoy(dmg::GameBoy);
 impl GameBoy {
     /// Constructs a new `GameBoy`.
     ///
-    /// New instances will behave deterministically, and can be considered as
-    /// being a hard reset.
+    /// The bootup sequence is simulated. This prepares the emulator to run the
+    /// contents of a game cartridge.
     ///
-    /// Use [`Self::reset`] for a soft reset.
+    /// New instances behave deterministically, starting from the same state as
+    /// after a hard reset. Use [`Self::reset`] for a soft reset.
     #[wasm_bindgen(constructor)]
     #[must_use]
     pub fn new() -> Self {
@@ -31,13 +35,11 @@ impl GameBoy {
 
 #[wasm_bindgen]
 impl GameBoy {
-    /// Checks if the emulator is ready to be cycled.
+    /// Checks if the CPU is running.
     ///
-    /// In practice, this will (almost) always return `true`. However, if the
-    /// CPU is idle, this will be `false`. This can be used to indicate that no
-    /// further emulation is required.
-    ///
-    /// This should generally be checked before calling [`Self::cycle`].
+    /// This is `false` while the CPU is halted or stopped. Keep calling
+    /// [`Self::cycle`] regardless, as the CPU can only wake up while the
+    /// emulator is being cycled.
     #[must_use]
     pub fn ready(&self) -> bool {
         self.0.ready()
@@ -46,8 +48,8 @@ impl GameBoy {
     /// Emulates a single cycle.
     ///
     /// A single cycle refers to the smallest period of time modelled by the
-    /// emulator. In this implementation, this is one quarter of the CPU's
-    /// clock speed, also referred to as a T-cycle.
+    /// emulator. This is one quarter of a machine cycle, also referred to as a
+    /// T-cycle.
     ///
     /// To accurately synchronize emulated time to wall clock time, this
     /// function should be called 4,194,304 times per second (or at a frequency
@@ -58,10 +60,10 @@ impl GameBoy {
 
     /// Performs a soft reset.
     ///
-    /// Analogous to a reset on real hardware _without toggling power_.
-    /// Critically, only some hardware registers are reset, and memory is
-    /// typically left in its previous state. This can lead to changes in some
-    /// undefined behaviours which are dependant on the internal hardware state.
+    /// Analogous to a reset on real hardware _without toggling power_. Only
+    /// some hardware registers are reset, and memory is typically left in its
+    /// previous state, which can affect games that depend on it. Any pressed
+    /// buttons are released.
     ///
     /// To perform a hard reset, construct a new emulator instance with
     /// [`Self::new`].

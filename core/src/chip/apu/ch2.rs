@@ -73,7 +73,7 @@ impl Channel {
         }
     }
 
-    /// Tick the channel's length timer.
+    /// Ticks the channel's length timer.
     pub fn length(&mut self) {
         // If length timer is disabled, do nothing
         if !self.reg.nr24.borrow().length() {
@@ -98,7 +98,7 @@ impl Channel {
         }
     }
 
-    /// Tick the channel's envelope.
+    /// Ticks the channel's envelope.
     pub fn volume(&mut self) {
         // If volume envelope is disabled, do nothing
         if self.reg.nr22.borrow().pace() == 0 {

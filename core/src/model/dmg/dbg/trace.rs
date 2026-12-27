@@ -6,7 +6,7 @@ use asoboy_arch::reg::Register;
 use super::GameBoy;
 use crate::rev::Revision;
 
-/// Collect a trace with formatting matching [binjgb].
+/// Collects a trace with formatting matching [binjgb].
 ///
 /// [binjgb]: https://github.com/binji/binjgb
 #[must_use]
@@ -42,7 +42,7 @@ pub fn binjgb<R: Revision>(emu: &GameBoy<R>) -> String {
     .join(" ")
 }
 
-/// Collect a trace with formatting as specified by [Gameboy Doctor][gbdoc].
+/// Collects a trace with formatting as specified by [Gameboy Doctor][gbdoc].
 ///
 /// [gbdoc]: https://robertheaton.com/gameboy-doctor
 #[must_use]

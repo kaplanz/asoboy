@@ -30,8 +30,7 @@ use crate::cart::Cartridge;
 
 /// Clock frequency.
 ///
-/// Crystal oscillator frequency of 4 KiHz.
-#[expect(clippy::doc_markdown)]
+/// Crystal oscillator frequency of 4 MiHz.
 pub const CLOCK: u32 = 4_194_304;
 
 /// _Game Boy_.
@@ -45,7 +44,7 @@ pub struct GameBoy<R: Revision = rev::C> {
 
 /// Revision-specific hardware model.
 trait Instance {
-    /// Simulate the bootup sequence.
+    /// Simulates the bootup sequence.
     fn boot(&mut self);
 }
 
@@ -123,7 +122,7 @@ impl<R: Revision> GameBoy<R> {
         this
     }
 
-    /// Simulate the bootup sequence.
+    /// Simulates the bootup sequence.
     ///
     /// This prepares the `GameBoy` to run the contents of a game cartridge.
     /// When no [boot ROM](boot::Boot) is installed, this must be called before

@@ -143,7 +143,7 @@ mod help {
 
     use super::Cpu;
 
-    /// Get an 8-bit register operand.
+    /// Gets an 8-bit register operand.
     pub fn get_op8(cpu: &mut Cpu, idx: u8) -> u8 {
         match idx {
             0x0 => cpu.reg.b.load(),
@@ -158,7 +158,7 @@ mod help {
         }
     }
 
-    /// Set an 8-bit register operand.
+    /// Sets an 8-bit register operand.
     pub fn set_op8(cpu: &mut Cpu, idx: u8, value: u8) {
         match idx {
             0x0 => cpu.reg.b.store(value),

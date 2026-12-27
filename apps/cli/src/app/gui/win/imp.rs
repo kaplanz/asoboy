@@ -95,7 +95,7 @@ impl<A: Attributes> Window<A> {
         self.window.update();
     }
 
-    /// Collect window key events.
+    /// Collects window key events.
     pub fn keys(&self) -> Vec<Event<Key>> {
         // Get keys
         let dn: HashSet<_> = self

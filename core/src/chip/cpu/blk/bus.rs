@@ -25,7 +25,7 @@ impl Bus {
         &mut self.bus
     }
 
-    /// Read the byte at the given address.
+    /// Reads the byte at the given address.
     #[must_use]
     pub fn read(&self, addr: u16) -> u8 {
         self.bus
@@ -34,7 +34,7 @@ impl Bus {
             .unwrap_or(0xff)
     }
 
-    /// Write to the byte at the given address.
+    /// Writes to the byte at the given address.
     pub fn write(&mut self, addr: u16, data: u8) {
         let _ = self
             .bus

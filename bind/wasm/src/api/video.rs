@@ -7,30 +7,27 @@ use super::GameBoy;
 
 #[wasm_bindgen]
 impl GameBoy {
-    /// Checks if video output is ready.
+    /// Checks if a frame is ready to be rendered.
     ///
-    /// Assuming the PPU is enabled (by the cartridge), this should be true
-    /// exactly once every 70,224 cycles.
+    /// While the display is enabled, this is true for exactly one cycle out of
+    /// every 70,224.
     #[must_use]
     pub fn vsync(&self) -> bool {
         self.0.vsync()
     }
 
-    /// Gets the current frame state.
+    /// Gets the current video framebuffer.
     ///
-    /// If this is called any time [`Self::vsync`] returns `false`, the result
-    /// may be an unfinished frame.
+    /// If called before [vsync](Self::vsync), the frame may be partially drawn.
     ///
     /// # Format
     ///
-    /// Each frame is represented as a flattened array of 23,040 bytes, each
-    /// with values ranging from 0 to 3. These values each represent the 2-bit
-    /// color of its corresponding pixel.
+    /// Pixels are stored in row-major order, as 144 rows of 160 pixels. Values
+    /// range from 0 (lightest) to 3 (darkest).
     ///
-    /// To render a frame as an image, map each pixel to the 160x144 screen. For
-    /// example, to get the 20th pixel of the 16th line, you would access the
-    /// `(20 * 160) + 16  = 3216`th element of the frame (zero indexed) as
-    /// `frame[3215]`.
+    /// For example, to get the 20th pixel of the 16th line, you would access
+    /// the `(15 * 160) + 20 = 2420`th element of the frame (zero indexed) as
+    /// `frame[2419]`.
     #[must_use]
     pub fn frame(&self) -> js_sys::Uint8Array {
         js_sys::Uint8Array::from(

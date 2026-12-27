@@ -61,7 +61,7 @@ pub enum Tracer {
 
 /// Trace endpoint.
 impl Tracer {
-    /// Emit and handle a trace entry.
+    /// Emits and handles a trace entry.
     pub fn emit(&mut self, emu: &GameBoy) -> Result<()> {
         match emu {
             GameBoy::Dmg0(dmg) => self.emit_inner(dmg),
@@ -120,7 +120,7 @@ mod cmp {
     }
 
     impl Tracer {
-        /// Compare a trace entry against the provided tracelog file.
+        /// Compares a trace entry against the provided tracelog file.
         pub fn emit<R: Revision>(&mut self, emu: &GameBoy<R>) -> super::Result<()> {
             let len = 256;
 

@@ -124,7 +124,7 @@ impl Channel {
         }
     }
 
-    /// Tick the channel's length timer.
+    /// Ticks the channel's length timer.
     pub fn length(&mut self) {
         // If length timer is disabled, do nothing
         if !self.reg.nr14.borrow().length() {
@@ -149,7 +149,7 @@ impl Channel {
         }
     }
 
-    /// Tick the channel's envelope.
+    /// Ticks the channel's envelope.
     pub fn volume(&mut self) {
         // If volume envelope is disabled, do nothing
         if self.reg.nr12.borrow().pace() == 0 {
@@ -189,7 +189,7 @@ impl Channel {
         trace!("update volume: {vol}");
     }
 
-    /// Tick the channel's frequency sweep.
+    /// Ticks the channel's frequency sweep.
     ///
     /// # Note
     ///
@@ -244,7 +244,7 @@ impl Channel {
         self.overflow_check();
     }
 
-    /// Perform the frequency calculation and overflow check, potentially
+    /// Performs the frequency calculation and overflow check, potentially
     /// disabling the channel.
     pub fn overflow_check(&mut self) -> Option<u16> {
         // Extract control values

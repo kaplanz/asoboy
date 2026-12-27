@@ -65,7 +65,7 @@ impl Internal {
 }
 
 impl Serial {
-    /// Perform a tick of the external clock.
+    /// Performs a tick of the external clock.
     pub fn tick(&mut self) {
         // Only tick if transferring on external clock
         let sc = self.reg.sc.borrow();

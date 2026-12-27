@@ -13,7 +13,7 @@ use asoboy::core::dmg::{GameBoy, rev};
 /// timeout error.
 const TIMEOUT: usize = 10_000_000;
 
-/// Perform integration test emulation.
+/// Performs integration test emulation.
 fn emulate<R: Revision>(mut emu: GameBoy<R>, rom: &[u8]) -> Result<()>
 where
     GameBoy<R>: Block,
@@ -38,7 +38,7 @@ where
     Err(Error::Timeout)
 }
 
-/// Check for test results.
+/// Checks for test results.
 fn check<R: Revision>(emu: &GameBoy<R>) -> Result<()> {
     type Select = <Cpu as Port<u16>>::Select;
     // Extract register values

@@ -5,7 +5,8 @@ use std::fmt::Debug;
 
 /// Behaviour for prompting a user for input.
 pub trait Prompt: Debug + Send {
-    /// Present the prompt message and receive a debugger command from the user.
+    /// Presents the prompt message and receives a debugger command from the
+    /// user.
     ///
     /// # Errors
     ///

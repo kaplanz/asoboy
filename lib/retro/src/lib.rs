@@ -801,7 +801,7 @@ pub extern "C" fn retro_serialize(data: *mut void, size: usize) -> bool {
     todo!()
 }
 
-/// Unserialize the given state data, and load it into the internal state.
+/// Unserializes the given state data, and loads it into the internal state.
 ///
 /// # Returns
 ///
@@ -816,7 +816,7 @@ pub extern "C" fn retro_unserialize(data: *const void, size: usize) -> bool {
     todo!()
 }
 
-/// Reset all the active cheats to their default disabled state.
+/// Resets all the active cheats to their default disabled state.
 ///
 /// # See
 ///
@@ -827,7 +827,7 @@ pub extern "C" fn retro_cheat_reset() {
     todo!()
 }
 
-/// Enable or disable a cheat.
+/// Enables or disables a cheat.
 ///
 /// # Parameters
 ///
@@ -1039,7 +1039,7 @@ pub extern "C" fn retro_get_region() -> unsigned {
     todo!()
 }
 
-/// Get a region of memory.
+/// Gets a region of memory.
 ///
 /// # Parameters
 ///

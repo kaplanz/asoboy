@@ -417,7 +417,7 @@ struct State {
 /// Provides a [getter](Self::get) and [setter](Self::set) to inspect and change
 /// the logging filter.
 pub trait Filter: Debug {
-    /// Inspect the logging filter.
+    /// Inspects the logging filter.
     fn get(&self) -> &str;
 
     /// Changes the logging filter.

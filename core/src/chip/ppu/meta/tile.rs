@@ -7,12 +7,12 @@ use super::Color;
 pub struct Tile([Row; 8]);
 
 impl Tile {
-    /// Horizontally flip a tile.
+    /// Horizontally flips a tile.
     pub fn xflip(&mut self) {
         self.0.iter_mut().for_each(Row::xflip);
     }
 
-    /// Vertically flip a tile.
+    /// Vertically flips a tile.
     pub fn yflip(&mut self) {
         self.0.reverse();
     }
@@ -65,12 +65,12 @@ impl IntoIterator for Tile {
 pub struct Row([Color; 8]);
 
 impl Row {
-    /// Horizontally flip a row.
+    /// Horizontally flips a row.
     pub fn xflip(&mut self) {
         self.0.reverse();
     }
 
-    /// Shift a row leftwards, filling with transparent pixels.
+    /// Shifts a row leftwards, filling with transparent pixels.
     #[rustfmt::skip]
     pub fn shift(&mut self, skip: usize) {
         self.0 = std::array::from_fn(|idx| {

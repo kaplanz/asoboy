@@ -7,7 +7,8 @@ use std::ops::{Add, Div, Mul, Neg, Sub};
 pub trait Audio {
     /// Samples audio output signals.
     ///
-    /// Returns a rich audio sample with channel metadata.
+    /// Returns a rich audio sample with channel metadata. Call this as needed
+    /// to obtain the desired output sample rate.
     fn sample(&self) -> Chiptune;
 }
 

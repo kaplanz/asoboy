@@ -21,7 +21,7 @@ pub mod reg;
 pub use self::exec::Mode;
 pub use self::meta::Color;
 
-/// Frame frame rate.
+/// Clock cycles per frame.
 ///
 /// Video frame refresh occurs every 70,224 clock cycles. When running at the
 /// full 4 MiHz, this equates to a frequency of ~59.7275 Hz.

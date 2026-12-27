@@ -23,7 +23,7 @@ impl Div {
         self.0.load()
     }
 
-    /// Increment the divider register.
+    /// Increments the divider register.
     pub(super) fn inc(&mut self) {
         let value = self.0.load().wrapping_add(1);
         self.0.store(value);
@@ -82,13 +82,13 @@ pub(super) enum Reload {
 }
 
 impl Reload {
-    /// Set a reload to occur.
+    /// Sets a reload to occur.
     pub(super) fn sched(&mut self) {
         assert!(matches!(self, Self::None));
         *self = Self::Wait(2);
     }
 
-    /// Advance the reload counter.
+    /// Advances the reload counter.
     pub(super) fn tick(&mut self) {
         *self = match self {
             // Advance to the reload
@@ -106,7 +106,7 @@ impl Reload {
 }
 
 impl Tima {
-    /// Increment the timer counter.
+    /// Increments the timer counter.
     #[must_use]
     pub(super) fn inc(&mut self) -> bool {
         let (value, carry) = self.reg.load().overflowing_add(1);

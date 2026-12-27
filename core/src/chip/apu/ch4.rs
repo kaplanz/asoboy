@@ -96,7 +96,7 @@ impl Channel {
         self.etc.rng.reset();
     }
 
-    /// Tick the channel's length timer.
+    /// Ticks the channel's length timer.
     pub fn length(&mut self) {
         // If length timer is disabled, do nothing
         if !self.reg.nr44.borrow().length() {
@@ -121,7 +121,7 @@ impl Channel {
         }
     }
 
-    /// Tick the channel's envelope.
+    /// Ticks the channel's envelope.
     pub fn volume(&mut self) {
         // If volume envelope is disabled, do nothing
         if self.reg.nr42.borrow().pace() == 0 {
@@ -161,7 +161,7 @@ impl Channel {
         trace!("update volume: {vol}");
     }
 
-    /// Tick the channel's randomness.
+    /// Ticks the channel's randomness.
     ///
     /// Returns the bit that was shifted out.
     pub fn shift_random(&mut self) -> bool {

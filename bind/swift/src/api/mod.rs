@@ -24,8 +24,8 @@ pub struct GameBoy {
 impl GameBoy {
     /// Constructs a new `GameBoy`.
     ///
-    /// New instances will behave deterministically, and can be considered as
-    /// being a hard reset.
+    /// New instances behave deterministically, starting from the same state as
+    /// after a hard reset.
     ///
     /// Use [`Self::reset`] for a soft reset.
     #[uniffi::constructor]
@@ -38,8 +38,8 @@ impl GameBoy {
 
     /// Constructs a new `GameBoy`, initialized with the provided boot ROM.
     ///
-    /// New instances will behave deterministically, and can be considered as
-    /// being a hard reset.
+    /// New instances behave deterministically, starting from the same state as
+    /// after a hard reset.
     ///
     /// Use [`Self::reset`] for a soft reset.
     #[uniffi::constructor]
@@ -68,8 +68,8 @@ impl GameBoy {
     /// Emulates a single cycle.
     ///
     /// A single cycle refers to the smallest period of time modelled by the
-    /// emulator. In this implementation, this is one quarter of the CPU's
-    /// clock speed, also referred to as a T-cycle.
+    /// emulator. This is one quarter of a machine cycle, also referred to as a
+    /// T-cycle.
     ///
     /// To accurately synchronize emulated time to wall clock time, this
     /// function should be called 4,194,304 times per second (or at a frequency
@@ -81,10 +81,10 @@ impl GameBoy {
 
     /// Performs a soft reset.
     ///
-    /// Analogous to a reset on real hardware _without toggling power_.
-    /// Critically, only some hardware registers are reset, and memory is
-    /// typically left in its previous state. This can lead to changes in some
-    /// undefined behaviours which are dependant on the internal hardware state.
+    /// Analogous to a reset on real hardware _without toggling power_. Only
+    /// some hardware registers are reset, and memory is typically left in its
+    /// previous state, which can affect games that depend on it. Any pressed
+    /// buttons are released.
     ///
     /// To perform a hard reset, construct a new emulator instance with
     /// [`Self::new`].

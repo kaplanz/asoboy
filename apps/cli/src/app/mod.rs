@@ -109,7 +109,7 @@ pub mod data {
             STREAM.get_or_init(|| Mutex::new(Stream::new(ifrq, ofrq)));
         }
 
-        /// Push a sample to the audio system.
+        /// Pushes a sample to the audio system.
         ///
         /// This function blocks if the mutex is held by another thread.
         pub fn push(sample: Sample) {
@@ -118,7 +118,7 @@ pub mod data {
             }
         }
 
-        /// Pull a sample from the audio system.
+        /// Pulls a sample from the audio system.
         ///
         /// This function blocks if the mutex is held by another thread.
         pub fn pull() -> Option<Sample> {
@@ -160,7 +160,7 @@ pub mod data {
             /// Debug graphics.
             static FRAME: Mutex<Option<ppu::dbg::Debug>> = Mutex::new(None);
 
-            /// Write the most recent debug frame for drawing.
+            /// Writes the most recent debug frame for drawing.
             ///
             /// This function blocks if the mutex is held by another thread.
             pub fn draw(frame: ppu::dbg::Debug) {
@@ -210,7 +210,7 @@ pub mod data {
         /// Video framebuffer.
         static FRAME: Mutex<Option<Frame>> = Mutex::new(None);
 
-        /// Write the most recent frame for drawing.
+        /// Writes the most recent frame for drawing.
         ///
         /// This function blocks if the mutex is held by another thread.
         pub fn draw(frame: Frame) {

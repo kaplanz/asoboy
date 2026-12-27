@@ -35,6 +35,10 @@ pub const LOGO: [u8; 0x30] = [
 ];
 
 /// Calculates the header checksum.
+///
+/// # Panics
+///
+/// Panics if the ROM is missing header bytes.
 #[must_use]
 pub fn hchk(rom: &[u8]) -> u8 {
     rom[0x134..=0x14c]
@@ -44,6 +48,10 @@ pub fn hchk(rom: &[u8]) -> u8 {
 }
 
 /// Calculates the global checksum.
+///
+/// # Panics
+///
+/// Panics if the ROM is missing header bytes.
 #[must_use]
 pub fn gchk(rom: &[u8]) -> u16 {
     rom.iter()
@@ -313,7 +321,7 @@ pub mod parts {
     pub struct Check {
         /// `[$0104..=$0133]`: Nintendo logo.
         ///
-        /// Check for if the cartridge was officially licensed by Nintendo.
+        /// Whether the cartridge was officially licensed by Nintendo.
         /// Cartridges must include the [expected bytes](super::LOGO) to render
         /// Nintendo's logo in the boot ROM.
         ///
@@ -407,7 +415,16 @@ pub mod parts {
     ///
     /// `[$0147]`: Cartridge type.
     ///
-    /// What kind of hardware is present on the cartridge.
+    /// What kind of hardware is present on the cartridge. Used to access ROM
+    /// and RAM beyond what can be addressed directly, and may provide
+    /// additional features, such as a real-time clock, a rumble motor, or an
+    /// infrared port.
+    ///
+    /// Where a mapper comes in several variants, the fields are whether the
+    /// cartridge has external RAM (`exram`), a battery to keep saved games
+    /// (`power`), a real-time clock (`clock`), and a rumble motor (`motor`).
+    ///
+    /// Not all mappers are currently supported.
     ///
     /// See more details [here][type].
     ///
@@ -425,15 +442,19 @@ pub mod parts {
     )]
     #[repr(C)]
     pub enum Mapper {
+        /// No mapper.
         #[cfg_attr(feature = "facet", facet(rename = "None"))]
         #[cfg_attr(feature = "serde", serde(rename = "None"))]
         None { exram: bool, power: bool },
+        /// Memory bank controller 1 (MBC1).
         #[cfg_attr(feature = "facet", facet(rename = "MBC1"))]
         #[cfg_attr(feature = "serde", serde(rename = "MBC1"))]
         Mbc1 { exram: bool, power: bool },
+        /// Memory bank controller 2 (MBC2), with built-in RAM.
         #[cfg_attr(feature = "facet", facet(rename = "MBC2"))]
         #[cfg_attr(feature = "serde", serde(rename = "MBC2"))]
         Mbc2 { power: bool },
+        /// Memory bank controller 3 (MBC3).
         #[cfg_attr(feature = "facet", facet(rename = "MBC3"))]
         #[cfg_attr(feature = "serde", serde(rename = "MBC3"))]
         Mbc3 {
@@ -441,6 +462,7 @@ pub mod parts {
             power: bool,
             clock: bool,
         },
+        /// Memory bank controller 5 (MBC5).
         #[cfg_attr(feature = "facet", facet(rename = "MBC5"))]
         #[cfg_attr(feature = "serde", serde(rename = "MBC5"))]
         Mbc5 {
@@ -448,31 +470,38 @@ pub mod parts {
             power: bool,
             motor: bool,
         },
+        /// Memory bank controller 6 (MBC6), with flash memory.
         #[cfg_attr(feature = "facet", facet(rename = "MBC6"))]
         #[cfg_attr(feature = "serde", serde(rename = "MBC6"))]
         Mbc6,
+        /// Memory bank controller 7 (MBC7), with an accelerometer.
         #[cfg_attr(feature = "facet", facet(rename = "MBC7"))]
         #[cfg_attr(feature = "serde", serde(rename = "MBC7"))]
         Mbc7,
+        /// MMM01, for collections of several games.
         #[cfg_attr(feature = "facet", facet(rename = "MMM01"))]
         #[cfg_attr(feature = "serde", serde(rename = "MMM01"))]
         Mmm01 { exram: bool, power: bool },
+        /// M161, for collections of several games.
         #[cfg_attr(feature = "facet", facet(rename = "M161"))]
         #[cfg_attr(feature = "serde", serde(rename = "M161"))]
         M161,
+        /// Hudson HuC1, with an infrared port.
         #[cfg_attr(feature = "facet", facet(rename = "HuC1"))]
         #[cfg_attr(feature = "serde", serde(rename = "HuC1"))]
         HuC1,
+        /// Hudson HuC3, with an infrared port and a real-time clock.
         #[cfg_attr(feature = "facet", facet(rename = "HuC3"))]
         #[cfg_attr(feature = "serde", serde(rename = "HuC3"))]
         HuC3,
+        /// Game Boy Camera.
         #[cfg_attr(feature = "facet", facet(rename = "Camera"))]
         #[cfg_attr(feature = "serde", serde(rename = "Camera"))]
         Camera,
     }
 
     impl Mapper {
-        /// Check if the cartridge has a power.
+        /// Checks if the cartridge has a battery.
         #[must_use]
         pub fn has_battery(&self) -> bool {
             match self {
@@ -486,7 +515,7 @@ pub mod parts {
             }
         }
 
-        /// Check if the cartridge has any RAM.
+        /// Checks if the cartridge has any RAM.
         #[must_use]
         pub fn has_ram(&self) -> bool {
             match self {
@@ -633,6 +662,9 @@ pub mod parts {
     }
 
     /// Destination code.
+    ///
+    /// Whether this version of the game is intended to be sold in Japan or
+    /// elsewhere.
     #[derive(Copy, Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(
         feature = "facet",
@@ -668,13 +700,13 @@ pub mod parse {
     use super::parts::{Mapper, Region};
     use super::{Error, LOGO, Result};
 
-    /// Parse the `logo` field from the header.
+    /// Parses the `logo` field from the header.
     #[must_use]
     pub fn logo(head: &[u8; 0x50]) -> bool {
         head[0x04..=0x33] == LOGO
     }
 
-    /// Parse the `title` field from the header.
+    /// Parses the `title` field from the header.
     pub fn title(head: &[u8; 0x50]) -> Result<Option<String>> {
         let tlen = if head[0x43] & 0x80 == 0 { 16 } else { 15 };
         std::str::from_utf8(&head[0x34..0x34 + tlen])
@@ -688,19 +720,19 @@ pub mod parse {
             })
     }
 
-    /// Parse the `dmg` field from the header.
+    /// Parses the `dmg` field from the header.
     #[must_use]
     pub fn dmg(head: &[u8; 0x50]) -> bool {
         (head[0x43] & 0xc0) != 0xc0
     }
 
-    /// Parse the `cgb` field from the header.
+    /// Parses the `cgb` field from the header.
     #[must_use]
     pub fn cgb(head: &[u8; 0x50]) -> bool {
         head[0x43] & 0x80 != 0x00
     }
 
-    /// Parse the `sgb` field from the header.
+    /// Parses the `sgb` field from the header.
     #[must_use]
     pub fn sgb(head: &[u8; 0x50]) -> bool {
         match head[0x46] {
@@ -713,12 +745,12 @@ pub mod parse {
         }
     }
 
-    /// Parse the `mapper` field from the header.
+    /// Parses the `mapper` field from the header.
     pub fn mapper(head: &[u8; 0x50]) -> Result<Mapper> {
         head[0x47].try_into()
     }
 
-    /// Parse the `romsz` field from the header.
+    /// Parses the `romsz` field from the header.
     pub fn romsz(head: &[u8; 0x50]) -> Result<usize> {
         match head[0x48] {
             byte @ 0x00..=0x08 => Ok(0x8000 << byte),
@@ -726,7 +758,7 @@ pub mod parse {
         }
     }
 
-    /// Parse the `ramsz` field from the header.
+    /// Parses the `ramsz` field from the header.
     pub fn ramsz(head: &[u8; 0x50]) -> Result<usize> {
         match head[0x49] {
             0x00 => Ok(0x00000),
@@ -739,7 +771,7 @@ pub mod parse {
         }
     }
 
-    /// Parse the `region` field from the header.
+    /// Parses the `region` field from the header.
     pub fn region(head: &[u8; 0x50]) -> Result<Region> {
         match head[0x4a] {
             0x00 => Ok(Region::Japan),
@@ -748,19 +780,19 @@ pub mod parse {
         }
     }
 
-    /// Parse the `version` field from the header.
+    /// Parses the `version` field from the header.
     #[must_use]
     pub fn version(head: &[u8; 0x50]) -> u8 {
         head[0x4c]
     }
 
-    /// Parse the `hchk` field from the header.
+    /// Parses the `hchk` field from the header.
     #[must_use]
     pub fn hchk(head: &[u8; 0x50]) -> u8 {
         head[0x4d]
     }
 
-    /// Parse the `gchk` field from the header.
+    /// Parses the `gchk` field from the header.
     #[must_use]
     pub fn gchk(head: &[u8; 0x50]) -> u16 {
         u16::from_be_bytes([head[0x4e], head[0x4f]])

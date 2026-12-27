@@ -2,7 +2,7 @@ use crate::Shared;
 
 /// Logical emulation block.
 pub trait Block {
-    /// Check if the block is enabled.
+    /// Checks if the block is enabled.
     ///
     /// # Note
     ///

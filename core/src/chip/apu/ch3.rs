@@ -62,7 +62,7 @@ impl Channel {
         self.etc.idx = 0;
     }
 
-    /// Tick the channel's length timer.
+    /// Ticks the channel's length timer.
     pub fn length(&mut self) {
         // If length timer is disabled, do nothing
         if !self.reg.nr34.borrow().length() {
