@@ -52,6 +52,7 @@ trait Instance {
 #[rustfmt::skip]
 impl Instance for GameBoy<rev::Zero> {
     fn boot(&mut self) {
+        let exists = self.main.soc.boot.exists();
         let cpu = &mut self.main.soc.cpu;
 
         // Initialize registers
@@ -65,7 +66,9 @@ impl Instance for GameBoy<rev::Zero> {
 
         // Perform bootup sequence
         cpu.blk.bus.write(0xff40, 0x91); // enable display
-        cpu.blk.bus.write(0xff50, 0x01); // disable boot ROM
+        if exists {
+            cpu.blk.bus.write(0xff50, 0x01); // disable boot ROM
+        }
         cpu.exec(0xfb);          // enable interrupts
         cpu.goto(0x0100);        // transfer program control
     }
@@ -74,6 +77,7 @@ impl Instance for GameBoy<rev::Zero> {
 #[rustfmt::skip]
 impl Instance for GameBoy<rev::A> {
     fn boot(&mut self) {
+        let exists = self.main.soc.boot.exists();
         let cpu = &mut self.main.soc.cpu;
 
         // Initialize registers
@@ -87,7 +91,9 @@ impl Instance for GameBoy<rev::A> {
 
         // Perform bootup sequence
         cpu.blk.bus.write(0xff40, 0x91); // enable display
-        cpu.blk.bus.write(0xff50, 0x01); // disable boot ROM
+        if exists {
+            cpu.blk.bus.write(0xff50, 0x01); // disable boot ROM
+        }
         cpu.exec(0xfb);          // enable interrupts
         cpu.goto(0x0100);        // transfer program control
     }
@@ -143,7 +149,7 @@ impl<R: Revision> GameBoy<R> {
     pub fn insert(&mut self, cart: Cartridge) {
         // Disconnect previous cartridge
         if let Some(cart) = self.eject() {
-            warn!("ejected previous cartridge: {}", cart.header());
+            warn!("ejected previous cartridge: {}", cart.title());
         }
         // Insert supplied cartridge
         self.main.cart.insert(cart);
