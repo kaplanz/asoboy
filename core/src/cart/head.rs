@@ -112,7 +112,7 @@ impl Header {
         })
     }
 
-    /// Checks a if ROM contains a valid header.
+    /// Checks if a ROM contains a valid header.
     ///
     /// # Errors
     ///

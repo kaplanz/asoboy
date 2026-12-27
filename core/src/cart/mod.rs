@@ -105,13 +105,15 @@ impl Cartridge {
         })
     }
 
-    /// Checks a if ROM has can reasonably be constructed.
+    /// Checks if a cartridge can be constructed from a ROM.
+    ///
+    /// Checksums are not verified, as games with bad checksums can still be
+    /// played. To verify them, use [`Header::check`].
     ///
     /// # Errors
     ///
-    /// Returns an error if the ROM contained invalid header bytes, or if
-    /// cartridge integrity seems compromised. (This is detected using
-    /// checksums.)
+    /// Returns an error if the ROM contained invalid header bytes, or if the
+    /// cartridge type is unsupported.
     pub fn check(rom: &[u8]) -> Result<()> {
         let head = Header::new(rom)?;
         Chip::check(&head, rom)

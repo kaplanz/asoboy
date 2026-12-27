@@ -79,7 +79,7 @@ impl Chip {
         }
     }
 
-    /// Checks a if ROM has can reasonably be constructed.
+    /// Checks if a body can be constructed from a ROM.
     ///
     /// # Errors
     ///

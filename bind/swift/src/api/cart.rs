@@ -54,13 +54,15 @@ pub struct Cartridge {
     inner: Mutex<cart::Cartridge>,
 }
 
-/// Checks a if ROM has can reasonably be constructed.
+/// Checks if a cartridge can be constructed from a ROM.
+///
+/// Checksums are not verified, as games with bad checksums can still be played.
+/// To verify them, compare the [`Header`] with [`hchk`] and [`gchk`].
 ///
 /// # Errors
 ///
-/// Returns an error if the ROM contained invalid header bytes, or if
-/// cartridge integrity seems compromised. (This is detected using
-/// checksums.)
+/// Returns an error if the ROM contained invalid header bytes, or if the
+/// cartridge type is unsupported.
 #[uniffi::export]
 pub fn check(data: &[u8]) -> Result<()> {
     cart::Cartridge::check(data).map_err(Into::into)
