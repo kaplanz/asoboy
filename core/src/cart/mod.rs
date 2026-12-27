@@ -169,7 +169,7 @@ impl Cartridge {
     /// # Errors
     ///
     /// May generate an I/O error indicating that the operation could not be
-    /// completed. If an error is returned then no bytes were read.
+    /// completed. If an error is returned then the RAM is unchanged.
     pub fn flash(&mut self, buf: &mut impl io::Read) -> io::Result<usize> {
         self.body.flash(buf)
     }
@@ -179,7 +179,8 @@ impl Cartridge {
     /// # Errors
     ///
     /// May generate an I/O error indicating that the operation could not be
-    /// completed. If an error is returned then no bytes were written.
+    /// completed. If an error is returned then some bytes may have been
+    /// written.
     pub fn dump(&self, buf: &mut impl io::Write) -> io::Result<usize> {
         self.body.dump(buf)
     }
@@ -216,3 +217,6 @@ pub enum Error {
     #[error("unsupported cartridge: {0}")]
     Unsupported(Mapper),
 }
+
+#[cfg(test)]
+mod tests;

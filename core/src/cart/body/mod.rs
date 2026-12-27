@@ -5,7 +5,7 @@
 #![allow(clippy::module_name_repetitions)]
 
 use std::fmt::Debug;
-use std::io;
+use std::io::{self, Read};
 
 use asoboy_arch::mem::{self, Memory};
 use asoboy_arch::{Block, Shared};
@@ -210,10 +210,15 @@ impl Body {
     /// # Errors
     ///
     /// May generate an I/O error indicating that the operation could not be
-    /// completed. If an error is returned then no bytes were read.
+    /// completed. If an error is returned then the RAM is unchanged.
     pub fn flash(&mut self, buf: &mut impl io::Read) -> io::Result<usize> {
         let mut flash = |ram: &mut [u8]| {
-            buf.read(ram).inspect(|&nbytes| {
+            // Read into temporary buffer
+            let mut data = Vec::with_capacity(ram.len());
+            let read = buf.take(ram.len() as u64).read_to_end(&mut data);
+            // Copy into cartridge RAM
+            read.inspect(|&nbytes| {
+                ram[..nbytes].copy_from_slice(&data);
                 debug!("loaded {size}", size = bfmt::Size::from(nbytes));
                 trace!("cart RAM:\n{}", hexd::Printer::<u8>::new(0, ram));
             })
@@ -232,10 +237,11 @@ impl Body {
     /// # Errors
     ///
     /// May generate an I/O error indicating that the operation could not be
-    /// completed. If an error is returned then no bytes were written.
+    /// completed. If an error is returned then some bytes may have been
+    /// written.
     pub fn dump(&self, buf: &mut impl io::Write) -> io::Result<usize> {
         let mut dump = |ram: &[u8]| {
-            buf.write(ram).inspect(|&nbytes| {
+            buf.write_all(ram).map(|()| ram.len()).inspect(|&nbytes| {
                 debug!("dumped {size}", size = bfmt::Size::from(nbytes));
                 trace!("cart RAM:\n{}", hexd::Printer::<u8>::new(0, ram));
             })
