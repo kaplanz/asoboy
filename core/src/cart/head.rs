@@ -120,7 +120,7 @@ impl Header {
     /// cartridge integrity seems compromised. (This is detected using
     /// checksums.)
     pub fn check(rom: &[u8]) -> Result<()> {
-        Self::checked(rom).map(|_| ())
+        Self::new_checked(rom).map(|_| ())
     }
 
     /// Constructs a new `Header`, checking for data integrity.
@@ -129,7 +129,7 @@ impl Header {
     ///
     /// Returns an error if the ROM contained invalid header bytes, or if data
     /// integrity seems compromised. (This is detected using checksums.)
-    pub fn checked(rom: &[u8]) -> Result<Self> {
+    pub fn new_checked(rom: &[u8]) -> Result<Self> {
         let this = Self::new(rom)?;
 
         // Validate header checksum
@@ -157,7 +157,7 @@ impl Header {
     /// # Errors
     ///
     /// Header construction will fail if the ROM is missing header bytes.
-    pub fn unchecked(rom: &[u8]) -> Result<Self> {
+    pub fn new_unchecked(rom: &[u8]) -> Result<Self> {
         // Extract header bytes
         let head: &[u8; 0x50] = rom.get(0x100..0x150).ok_or(Error::Missing)?.try_into()?;
 

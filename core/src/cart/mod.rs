@@ -125,8 +125,8 @@ impl Cartridge {
     ///
     /// Returns an error when the cartridge could not be constructed. This will
     /// either be due to invalid header bytes or an unsupported cartridge type.
-    pub fn checked(rom: &[u8]) -> Result<Self> {
-        let head = Header::checked(rom)?;
+    pub fn new_checked(rom: &[u8]) -> Result<Self> {
+        let head = Header::new_checked(rom)?;
         Ok(Self {
             body: Body::new(&head, rom)?,
             head,
@@ -139,8 +139,8 @@ impl Cartridge {
     ///
     /// Returns an error when the cartridge could not be constructed. This will
     /// either be due to missing header bytes or an unsupported cartridge type.
-    pub fn unchecked(rom: &[u8]) -> Result<Self> {
-        let head = Header::unchecked(rom)?;
+    pub fn new_unchecked(rom: &[u8]) -> Result<Self> {
+        let head = Header::new_unchecked(rom)?;
         Ok(Self {
             body: Body::new(&head, rom)?,
             head,

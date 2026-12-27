@@ -114,10 +114,10 @@ pub fn cart(rom: Option<&PathBuf>, args: &cfg::Cart) -> Result<Option<Cartridge>
             warn!("use of `--force` overrides `--check`");
         }
         // Force cartridge construction
-        Cartridge::unchecked
+        Cartridge::new_unchecked
     } else if args.check {
         // Check cartridge integrity
-        Cartridge::checked
+        Cartridge::new_checked
     } else {
         // Construct a cartridge
         Cartridge::new
