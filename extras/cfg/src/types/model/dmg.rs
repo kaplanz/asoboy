@@ -3,12 +3,12 @@
 use std::fmt::Display;
 use std::str::FromStr;
 
-use merge::Merge;
+use meld::Meld;
 
 use super::ParseError;
 
 /// DMG options.
-#[derive(Clone, Debug, Default, Merge)]
+#[derive(Clone, Debug, Default, Meld)]
 #[cfg_attr(
     feature = "facet",
     derive(facet::Facet),
@@ -25,7 +25,6 @@ use super::ParseError;
 )]
 pub struct Dmg {
     /// DMG-CPU revision.
-    #[merge(strategy = merge::option::overwrite_none)]
     pub rev: Option<Rev>,
 }
 

@@ -28,7 +28,7 @@ ctrlc = { version = "3.5.2", features = ["termination"] }
 either = { workspace = true }
 facet-json = "0.46.1"
 log = { workspace = true }
-merge = { workspace = true }
+meld = { workspace = true }
 minifb = "0.28.0"
 num_enum = "0.7.6"
 parking_lot = { workspace = true }

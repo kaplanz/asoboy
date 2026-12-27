@@ -17,13 +17,13 @@
 //!
 //! # Layering
 //!
-//! To layer configuration from different sources, call [`Config::merge`] to
+//! To layer configuration from different sources, call [`Config::meld`] to
 //! perform a layered merge. A merge is always performed right onto left,
-//! meaning the left's values are overwritten by the right's, if present.
+//! meaning the left's values are kept, and only filled by the right's if unset.
 
 #![warn(clippy::pedantic)]
 
-use merge::Merge;
+use meld::Meld;
 
 pub mod env;
 pub mod fmt;
@@ -35,9 +35,9 @@ pub use self::group::{Audio, Boot, Cable, Cart, Input, Palette, Video};
 /// Emulator configuration.
 ///
 /// Aggregates configuration sections and options into a single object. Designed
-/// for layered use by [merging](Self::merge) configuration objects from
+/// for layered use by [melding](Self::meld) configuration objects from
 /// different sources.
-#[derive(Debug, Default, Merge)]
+#[derive(Debug, Default, Meld)]
 #[cfg_attr(feature = "clap", derive(clap::Args))]
 #[cfg_attr(
     feature = "facet",
@@ -63,7 +63,6 @@ pub struct Config {
         value_name = "FILTER",
         help_heading = None,
     ))]
-    #[merge(strategy = merge::option::overwrite_none)]
     pub log: Option<String>,
 
     /// Audio options.

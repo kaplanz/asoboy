@@ -1,10 +1,10 @@
 //! Video options.
 
 use asoboy_pal as pal;
-use merge::Merge;
+use meld::Meld;
 
 /// Video options.
-#[derive(Debug, Default, Merge)]
+#[derive(Debug, Default, Meld)]
 #[cfg_attr(feature = "clap", derive(clap::Args))]
 #[cfg_attr(
     feature = "facet",
@@ -38,7 +38,6 @@ pub struct Video {
     )]
     #[cfg_attr(feature = "facet", facet(rename = "palette"))]
     #[cfg_attr(feature = "serde", serde(rename = "palette"))]
-    #[merge(strategy = merge::option::overwrite_none)]
     pub pal: Option<Palette>,
 }
 

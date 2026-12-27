@@ -1,13 +1,13 @@
 //! Hardware model options.
 
-use merge::Merge;
+use meld::Meld;
 
 use crate::types::model::dmg;
 
 /// Hardware model options.
 ///
 /// Options for emulated hardware platforms.
-#[derive(Debug, Default, Merge)]
+#[derive(Debug, Default, Meld)]
 #[cfg_attr(feature = "clap", derive(clap::Args))]
 #[cfg_attr(
     feature = "facet",

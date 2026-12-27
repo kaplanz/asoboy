@@ -57,6 +57,7 @@ members = [
   "bind/*",
   "core",
   "crates/*",
+  "crates/meld/macros",
   "extras/*",
   "lib/*",
 ]
@@ -87,7 +88,8 @@ facet = "0.46"
 hexd = { path = "crates/hexd" }
 itertools = "0.15.0"
 log = "0.4.33"
-merge = "0.2.0"
+meld = { path = "crates/meld" }
+meld-macros = { path = "crates/meld/macros" }
 parse-display = "0.11.0"
 num = "0.4.3"
 parking_lot = "0.12.5"

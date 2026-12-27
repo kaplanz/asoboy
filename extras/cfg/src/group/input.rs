@@ -1,9 +1,9 @@
 //! Input options.
 
-use merge::Merge;
+use meld::Meld;
 
 /// Input options.
-#[derive(Debug, Default, Merge)]
+#[derive(Debug, Default, Meld)]
 #[cfg_attr(feature = "clap", derive(clap::Args))]
 #[cfg_attr(
     feature = "facet",

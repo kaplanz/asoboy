@@ -2,10 +2,10 @@
 
 use std::path::PathBuf;
 
-use merge::Merge;
+use meld::Meld;
 
 /// Boot ROM options.
-#[derive(Debug, Default, Merge)]
+#[derive(Debug, Default, Meld)]
 #[cfg_attr(feature = "clap", derive(clap::Args))]
 #[cfg_attr(
     feature = "facet",
@@ -43,6 +43,5 @@ pub struct Boot {
         value_name = "PATH",
         value_hint = clap::ValueHint::FilePath,
     ))]
-    #[merge(strategy = merge::option::overwrite_none)]
     pub rom: Option<PathBuf>,
 }

@@ -1,11 +1,11 @@
 //! Cartridge options.
 
-use merge::Merge;
+use meld::Meld;
 
 pub use crate::types::When;
 
 /// Cartridge options.
-#[derive(Debug, Default, Merge)]
+#[derive(Debug, Default, Meld)]
 #[cfg_attr(feature = "clap", derive(clap::Args))]
 #[cfg_attr(
     feature = "facet",
@@ -28,7 +28,7 @@ pub struct Cart {
     /// Verifies that both the header and global checksums match the data within
     /// the ROM.
     #[cfg_attr(feature = "clap", arg(short, long, conflicts_with("force")))]
-    #[merge(strategy = merge::bool::overwrite_false)]
+    #[meld(with = meld::unset)]
     pub check: bool,
 
     /// Force cartridge construction.
@@ -36,7 +36,7 @@ pub struct Cart {
     /// Causes the cartridge generation to always succeed, even if the ROM does
     /// not contain valid data.
     #[cfg_attr(feature = "clap", arg(short, long))]
-    #[merge(strategy = merge::bool::overwrite_false)]
+    #[meld(with = meld::unset)]
     pub force: bool,
 
     /// Cartridge RAM persistence.
@@ -48,6 +48,5 @@ pub struct Cart {
         feature = "clap",
         arg(short = 'S', long, value_name = "WHEN", value_enum)
     )]
-    #[merge(strategy = merge::option::overwrite_none)]
     pub save: Option<When>,
 }

@@ -3,7 +3,7 @@
 use anyhow::Context as _;
 use constcat::concat;
 use log::trace;
-use merge::Merge;
+use meld::Meld;
 
 use crate::err::Result;
 use crate::{app, cfg};
@@ -18,7 +18,7 @@ pub const NAME: &str = concat!(crate::NAME, "-run");
 /// [`Run`](crate::cli::Command::Run) entrypoint.
 pub fn main(mut args: Cli) -> Result<()> {
     // Load configuration
-    args.cfg.data.merge({
+    args.cfg.data.meld({
         // Parse config from file
         cfg::load(&args.cfg.path)?
     });

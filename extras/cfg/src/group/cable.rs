@@ -2,10 +2,10 @@
 
 use std::net::SocketAddr;
 
-use merge::Merge;
+use meld::Meld;
 
 /// Cable options.
-#[derive(Debug, Default, Merge)]
+#[derive(Debug, Default, Meld)]
 #[cfg_attr(feature = "clap", derive(clap::Args))]
 #[cfg_attr(feature = "clap", command(next_help_heading = "Cable"))]
 #[cfg_attr(feature = "facet", derive(facet::Facet), facet(opaque))]
@@ -28,7 +28,6 @@ pub struct Cable {
         arg(long, value_name = "ADDR", required = false, requires = "peer")
     )]
     #[cfg_attr(feature = "serde", serde(skip))]
-    #[merge(strategy = merge::option::overwrite_none)]
     pub host: Option<SocketAddr>,
 
     /// Link cable peer address.
@@ -39,6 +38,5 @@ pub struct Cable {
         arg(long, value_name = "ADDR", required = false, requires = "host")
     )]
     #[cfg_attr(feature = "serde", serde(skip))]
-    #[merge(strategy = merge::option::overwrite_none)]
     pub peer: Option<SocketAddr>,
 }

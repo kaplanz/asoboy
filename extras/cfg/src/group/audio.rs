@@ -1,9 +1,9 @@
 //! Audio options.
 
-use merge::Merge;
+use meld::Meld;
 
 /// Audio options.
-#[derive(Debug, Default, Merge)]
+#[derive(Debug, Default, Meld)]
 #[cfg_attr(feature = "clap", derive(clap::Args))]
 #[cfg_attr(
     feature = "facet",
@@ -30,7 +30,7 @@ pub struct Audio {
         feature = "clap",
         arg(long = "sample-rate", value_name = "RATE", default_value_t = 48_000)
     )]
-    #[merge(strategy = merge::num::overwrite_zero)]
+    #[meld(with = meld::unset)]
     #[expect(clippy::doc_markdown)]
     pub rate: u32,
 }

@@ -14,7 +14,7 @@ asoboy-core = { workspace = true }
 asoboy-pal = { workspace = true }
 clap = { workspace = true, optional = true, features = ["env", "string"] }
 facet = { workspace = true, optional = true }
-merge = { workspace = true }
+meld = { workspace = true }
 parse-display = { workspace = true }
 serde = { workspace = true, optional = true }
 thiserror = { workspace = true }
