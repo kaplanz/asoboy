@@ -1,7 +1,7 @@
 //! Generate support files.
 
 use anyhow::Context;
-use constcat::concat;
+use const_str::concat;
 use log::trace;
 
 use crate::err::Result;

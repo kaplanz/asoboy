@@ -82,7 +82,7 @@ asoboy-pal = { path = "extras/pal" }
 bfmt = { path = "crates/bfmt" }
 chex = { path = "crates/chex" }
 clap = { version = "4.6.4", features = ["derive"] }
-constcat = "0.6.1"
+const-str = "1.1.0"
 either = "1.16.0"
 facet = "0.46"
 hexd = { path = "crates/hexd" }

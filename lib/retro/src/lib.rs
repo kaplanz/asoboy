@@ -32,7 +32,7 @@ use asoboy::core::cart::Cartridge;
 use asoboy::core::chip::ppu::{self as ppu, LCD};
 use asoboy::core::dmg::GameBoy;
 use asoboy::core::dmg::soc::joy::Button;
-use constcat::concat;
+use const_str::concat;
 use log::{error, info, warn};
 use parking_lot::Mutex;
 

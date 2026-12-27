@@ -2,7 +2,7 @@
 
 use anyhow::{Context, anyhow};
 use asoboy::core::cart;
-use constcat::concat;
+use const_str::concat;
 use log::trace;
 
 use crate::app::{init, save};

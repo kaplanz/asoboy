@@ -15,6 +15,6 @@ crate-type = ["cdylib"]
 
 [dependencies]
 asoboy = { workspace = true, features = ["pal"] }
-constcat = { workspace = true }
+const-str = { workspace = true }
 log = { workspace = true }
 parking_lot = { workspace = true }

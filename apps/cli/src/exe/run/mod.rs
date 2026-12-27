@@ -1,7 +1,7 @@
 //! Emulate provided ROM.
 
 use anyhow::Context as _;
-use constcat::concat;
+use const_str::concat;
 use log::trace;
 use meld::Meld;
 

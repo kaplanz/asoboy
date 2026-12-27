@@ -23,7 +23,7 @@ clap = { workspace = true, features = ["cargo", "derive", "env", "wrap_help"] }
 clap-verbosity-flag = { version = "3.0.4", features = ["tracing"] }
 clap_complete = "4.6.7"
 clap_mangen = "0.3.0"
-constcat = { workspace = true }
+const-str = { workspace = true }
 ctrlc = { version = "3.5.2", features = ["termination"] }
 either = { workspace = true }
 facet-json = "0.46.1"

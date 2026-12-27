@@ -257,7 +257,7 @@ dependencies = [
  "clap-verbosity-flag",
  "clap_complete",
  "clap_mangen",
- "constcat",
+ "const-str",
  "ctrlc",
  "either",
  "facet-json",
@@ -710,10 +710,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32b13ea120a812beba79e34316b3942a857c86ec1593cb34f27bb28272ce2cca"
 
 [[package]]
-name = "constcat"
-version = "0.6.1"
+name = "const-str"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "136d3e02915a2cea4d74caa8681e2d44b1c3254bdbf17d11d41d587ff858832c"
+checksum = "18f12cc9948ed9604230cdddc7c86e270f9401ccbe3c2e98a4378c5e7632212f"
 
 [[package]]
 name = "core-foundation-sys"
@@ -1483,7 +1483,7 @@ name = "libretro"
 version = "0.1.0"
 dependencies = [
  "asoboy",
- "constcat",
+ "const-str",
  "log",
  "parking_lot",
 ]

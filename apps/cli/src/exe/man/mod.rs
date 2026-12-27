@@ -4,7 +4,7 @@ use std::process;
 
 use anyhow::Context;
 use clap::CommandFactory;
-use constcat::concat;
+use const_str::concat;
 use log::{debug, trace};
 
 use crate::err::Result;
