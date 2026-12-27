@@ -1,4 +1,4 @@
-//! Generate static files.
+//! Generate support files.
 
 use anyhow::Context;
 use constcat::concat;
@@ -11,9 +11,9 @@ pub mod cli;
 pub use self::cli::Cli;
 
 /// Subcommand name.
-pub const NAME: &str = concat!(crate::NAME, "-gen");
+pub const NAME: &str = concat!(crate::NAME, "-docs");
 
-/// [`Gen`](crate::cli::Command::Gen) entrypoint.
+/// [`Docs`](crate::cli::Command::Docs) entrypoint.
 #[expect(clippy::needless_pass_by_value)]
 pub fn main(args: Cli) -> Result<()> {
     // Initialize logger
@@ -112,7 +112,7 @@ pub mod man {
             None => crate::Cli::command(),
             Some(Subcommand::Chk) => crate::exe::chk::Cli::command(),
             Some(Subcommand::Run) => crate::exe::run::Cli::command(),
-            Some(Subcommand::Gen) => crate::exe::r#gen::Cli::command(),
+            Some(Subcommand::Docs) => crate::exe::docs::Cli::command(),
             Some(Subcommand::Man) => crate::exe::man::Cli::command(),
         }
         .flatten_help(true);

@@ -7,7 +7,7 @@ use asoboy::cfg::types::{model, speed};
 use super::NAME;
 use crate::cli::Settings;
 
-/// Run a cartridge ROM in the emulator.
+/// Run a cartridge ROM.
 #[derive(Debug)]
 #[derive(clap::Parser)]
 #[command(name = NAME)]
@@ -64,10 +64,11 @@ pub struct Opt {
     #[arg(short = 'x', long, help_heading = None)]
     pub exit: bool,
 
-    /// Run without video (command-line only).
+    /// Run without video.
     ///
     /// Starts without initializing or opening the UI. This is often useful when
-    /// debugging to prevent the GUI from taking focus in your OS.
+    /// debugging to prevent the GUI from taking focus in your OS. This option
+    /// is command-line only.
     #[arg(short = 'H', long, help_heading = "Video", display_order = 0)]
     pub headless: bool,
 
@@ -84,7 +85,7 @@ pub struct Opt {
 #[group(id = "run::Boot")]
 #[command(next_help_heading = "Boot")]
 pub struct Boot {
-    /// Skip running boot ROM.
+    /// Skip the boot ROM.
     ///
     /// Negates `-b/--boot`.
     #[arg(long = "no-boot")]

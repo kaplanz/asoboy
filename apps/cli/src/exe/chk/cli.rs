@@ -5,7 +5,7 @@ use asoboy::cfg;
 use super::NAME;
 use crate::exe::run::cli;
 
-/// Check a cartridge ROM and report errors.
+/// Check a cartridge ROM.
 #[derive(Debug)]
 #[derive(clap::Parser)]
 #[command(name = NAME)]
@@ -17,7 +17,7 @@ pub struct Cli {
     #[arg(help_heading = None)]
     pub head: bool,
 
-    /// Output header format.
+    /// Header output format.
     #[arg(long = "format")]
     #[arg(visible_alias = "fmt")]
     #[arg(value_name = "FORMAT")]

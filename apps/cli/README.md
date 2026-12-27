@@ -35,14 +35,14 @@ success, ROM information is printed to the console.
 Emulates the provided ROM. See options to customize emulation behaviour
 [below](#configuration).
 
-#### `gen`
+#### `docs`
 
 Generates static files for the command-line application which are printed to
 console. Currently implements the following subcommands:
 
-- `cfg`: Configuration file.
-- `cmp`: Shell completions.
-- `cfg`: Manual pages.
+- `config`: Configuration file.
+- `completions`: Shell completions.
+- `manual`: Manual pages.
 
 > [!NOTE]
 >
@@ -50,7 +50,7 @@ console. Currently implements the following subcommands:
 > e.g.:
 >
 > ```
-> asoboy gen cfg > ~/.config/asoboy/config.toml
+> asoboy docs config > ~/.config/asoboy/config.toml
 > ```
 
 #### `help`
@@ -78,7 +78,7 @@ The default configuration could either be found [here](./asoboy.toml), or
 generated with:
 
 ```
-asoboy gen cfg
+asoboy docs config
 ```
 
 > [!NOTE]

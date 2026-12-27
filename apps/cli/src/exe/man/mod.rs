@@ -8,7 +8,7 @@ use constcat::concat;
 use log::{debug, trace};
 
 use crate::err::Result;
-use crate::exe::r#gen::man;
+use crate::exe::docs::man;
 
 pub mod cli;
 
@@ -30,7 +30,7 @@ pub fn main(args: Cli) -> Result<()> {
         None => crate::Cli::command(),
         Some(cli::Command::Chk) => crate::exe::chk::Cli::command(),
         Some(cli::Command::Run) => crate::exe::run::Cli::command(),
-        Some(cli::Command::Gen) => crate::exe::r#gen::Cli::command(),
+        Some(cli::Command::Docs) => crate::exe::docs::Cli::command(),
         Some(cli::Command::Man) => crate::exe::man::Cli::command(),
     }
     .flatten_help(true);

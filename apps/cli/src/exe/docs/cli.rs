@@ -7,13 +7,13 @@ use clap_complete::Shell;
 
 use super::NAME;
 
-/// Generate application support files.
+/// Generate support files.
 #[derive(Debug)]
 #[derive(clap::Parser)]
 #[command(name = NAME)]
 #[command(arg_required_else_help = true)]
 #[command(flatten_help = true)]
-#[group(id = "gen::Cli")]
+#[group(id = "docs::Cli")]
 pub struct Cli {
     /// Document type.
     #[command(subcommand)]
@@ -26,12 +26,17 @@ pub struct Cli {
 #[command(disable_help_subcommand = true)]
 #[non_exhaustive]
 pub enum Document {
-    /// Configuration file.
+    /// Generate configuration file.
+    #[command(name = "config")]
+    #[command(visible_alias = "cfg")]
     #[command(disable_help_flag = true)]
     Cfg,
-    /// Shell completions.
+    /// Generate shell completions.
+    #[command(name = "completions")]
+    #[command(visible_alias = "cmp")]
     #[command(disable_help_flag = true)]
     Cmp {
+        /// Shell to generate completions for.
         #[arg(env = "SHELL")]
         #[arg(value_parser = |s: &str| {
             Shell::from_str(s, false).or_else(|_| {
@@ -44,9 +49,12 @@ pub enum Document {
         })]
         shell: Shell,
     },
-    /// Manual pages.
+    /// Generate manual pages.
+    #[command(name = "manual")]
+    #[command(visible_alias = "man")]
     #[command(disable_help_flag = true)]
     Man {
+        /// Subcommand to document.
         #[arg(value_name = "COMMAND")]
         cmd: Option<Command>,
     },
@@ -57,17 +65,17 @@ pub enum Document {
 #[derive(clap::ValueEnum)]
 #[non_exhaustive]
 pub enum Command {
-    /// Check header for ROM.
+    /// Check a cartridge ROM.
     #[value(name = "check")]
     #[value(alias = "c")]
     Chk,
-    /// Play ROM in emulator.
+    /// Run a cartridge ROM.
     #[value(alias = "r")]
     Run,
-    /// Generate application support files.
-    Gen,
-    /// Display docs for a command.
+    /// Generate support files.
+    Docs,
+    /// Open a command's manual page.
     #[value(name = "help")]
-    #[value(aliases = ["h", "man"])]
+    #[value(alias = "man")]
     Man,
 }

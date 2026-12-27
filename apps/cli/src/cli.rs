@@ -45,21 +45,20 @@ pub struct Cli {
 )]
 #[non_exhaustive]
 pub enum Command {
-    /// Check a cartridge ROM and report errors.
+    /// Check a cartridge ROM.
     #[command(name = "check")]
     #[command(visible_alias = "c")]
     Chk(Box<exe::chk::Cli>),
 
-    /// Run a cartridge ROM in the emulator.
+    /// Run a cartridge ROM.
     #[command(visible_alias = "r")]
     Run(Box<exe::run::Cli>),
 
-    /// Generate application support files.
-    Gen(Box<exe::r#gen::Cli>),
+    /// Generate support files.
+    Docs(Box<exe::docs::Cli>),
 
-    /// Display docs for a command.
+    /// Open a command's manual page.
     #[command(name = "help")]
-    #[command(visible_alias = "h")]
     #[command(alias = "man")]
     Man(Box<exe::man::Cli>),
 }

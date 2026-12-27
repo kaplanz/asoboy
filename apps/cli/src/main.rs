@@ -40,9 +40,9 @@ fn main() -> Exit {
             // asoboy run
             exe::run::main(*cli)
         }
-        Command::Gen(cli) => {
-            // asoboy gen
-            exe::r#gen::main(*cli)
+        Command::Docs(cli) => {
+            // asoboy docs
+            exe::docs::main(*cli)
         }
         Command::Man(cli) => {
             // asoboy help

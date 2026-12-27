@@ -1,6 +1,6 @@
 //! Application subcommands.
 
 pub mod chk;
-pub mod r#gen;
+pub mod docs;
 pub mod man;
 pub mod run;
