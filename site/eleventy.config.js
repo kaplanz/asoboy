@@ -17,7 +17,7 @@ import htmlnano from "htmlnano";
 // metadata
 const site = {
   title: "Asoboy | Game Boy Emulator",
-  about: "Cycle-accurate Game Boy emulation",
+  about: "Cycle-accurate Game Boy emulator",
   author: {
     name:  "Zakhary Kaplan",
     email: "me@zakhary.dev"

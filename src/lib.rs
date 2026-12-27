@@ -1,4 +1,4 @@
-//! A cycle-accurate Game Boy emulator.
+//! Asoboy: Cycle-accurate Game Boy emulator.
 //!
 //! This project emulator core implementations for the following Game Boy
 //! models:

@@ -4,7 +4,7 @@
 </h1>
 
 <p align="center">
-  A cycle accurate emulator of the original 1989 Nintendo Game Boy.
+  Cycle-accurate Game Boy emulator.
 </p>
 
 [![dependencies][dep.badge]][dep.hyper] [![cli frontend][cli.badge]](/apps/cli)

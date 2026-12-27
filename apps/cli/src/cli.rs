@@ -9,7 +9,7 @@ use clap_verbosity_flag::Verbosity;
 use crate::cfg::Config;
 use crate::{NAME, exe};
 
-/// A cycle-accurate Game Boy emulator.
+/// Cycle-accurate Game Boy emulator.
 ///
 /// Cycle-accurate emulation with support for custom palettes, configurable
 /// speed, interactive debugging, and more!

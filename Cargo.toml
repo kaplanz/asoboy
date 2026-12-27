@@ -4,7 +4,7 @@ version = { workspace = true }
 authors = { workspace = true }
 edition = "2024"
 description = """
-Cycle-accurate Game Boy emulation
+Cycle-accurate Game Boy emulator
 """
 homepage = { workspace = true }
 repository = { workspace = true }
