@@ -15,10 +15,10 @@ use std::io;
 use asoboy_arch::mem::{self, Memory};
 use asoboy_arch::{Block, Shared};
 
-use self::chip::Chip;
+use self::body::Body;
 use self::head::parts::Mapper;
 
-pub mod chip;
+pub mod body;
 pub mod head;
 
 pub use self::head::Header;
@@ -86,8 +86,8 @@ impl Memory for Slot {
 pub struct Cartridge {
     /// Cartridge header.
     pub(crate) head: Header,
-    /// Cartridge hardware.
-    pub(crate) chip: Chip,
+    /// Cartridge body.
+    pub(crate) body: Body,
 }
 
 impl Cartridge {
@@ -100,7 +100,7 @@ impl Cartridge {
     pub fn new(rom: &[u8]) -> Result<Self> {
         let head = Header::new(rom)?;
         Ok(Self {
-            chip: Chip::new(&head, rom)?,
+            body: Body::new(&head, rom)?,
             head,
         })
     }
@@ -116,7 +116,7 @@ impl Cartridge {
     /// cartridge type is unsupported.
     pub fn check(rom: &[u8]) -> Result<()> {
         let head = Header::new(rom)?;
-        Chip::check(&head, rom)
+        Body::check(&head, rom)
     }
 
     /// Constructs a new `Cartridge`, checking for cartridge integrity.
@@ -128,7 +128,7 @@ impl Cartridge {
     pub fn checked(rom: &[u8]) -> Result<Self> {
         let head = Header::checked(rom)?;
         Ok(Self {
-            chip: Chip::new(&head, rom)?,
+            body: Body::new(&head, rom)?,
             head,
         })
     }
@@ -142,7 +142,7 @@ impl Cartridge {
     pub fn unchecked(rom: &[u8]) -> Result<Self> {
         let head = Header::unchecked(rom)?;
         Ok(Self {
-            chip: Chip::new(&head, rom)?,
+            body: Body::new(&head, rom)?,
             head,
         })
     }
@@ -171,7 +171,7 @@ impl Cartridge {
     /// May generate an I/O error indicating that the operation could not be
     /// completed. If an error is returned then no bytes were read.
     pub fn flash(&mut self, buf: &mut impl io::Read) -> io::Result<usize> {
-        self.chip.flash(buf)
+        self.body.flash(buf)
     }
 
     /// Dumps contents of the cartridge's RAM.
@@ -181,23 +181,23 @@ impl Cartridge {
     /// May generate an I/O error indicating that the operation could not be
     /// completed. If an error is returned then no bytes were written.
     pub fn dump(&self, buf: &mut impl io::Write) -> io::Result<usize> {
-        self.chip.dump(buf)
+        self.body.dump(buf)
     }
 }
 
 impl Block for Cartridge {
     fn reset(&mut self) {
-        self.chip.reset();
+        self.body.reset();
     }
 }
 
 impl Memory for Cartridge {
     fn read(&self, addr: u16) -> mem::Result<u8> {
-        self.chip.read(addr)
+        self.body.read(addr)
     }
 
     fn write(&mut self, addr: u16, data: u8) -> mem::Result<()> {
-        self.chip.write(addr, data)
+        self.body.write(addr, data)
     }
 }
 

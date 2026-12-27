@@ -7,7 +7,7 @@ use self::soc::ppu::Ppu;
 use self::soc::tma::Timer;
 use super::*;
 use crate::cart::Cartridge;
-use crate::cart::chip::Mbc;
+use crate::cart::body::Mbc;
 
 /// Sample boot ROM.
 const BOOT: &[u8; 0x0100] = include_bytes!("../../../../roms/boot/sameboy/dmg_boot.bin");
@@ -66,7 +66,7 @@ fn bus_all_works() {
     // Cartridge ROM
     if let Some(cart) = emu.main.cart.get() {
         (0x0100..=0x7fff)
-            .map(|addr| cart.chip.rom().read(addr).unwrap())
+            .map(|addr| cart.body.rom().read(addr).unwrap())
             .zip(&GAME[0x0100..=0x7fff])
             .for_each(|(byte, &boot)| assert_eq!(byte, boot));
     }
@@ -81,14 +81,14 @@ fn bus_all_works() {
         bus.write(0x0100, 0x0a); // enable RAM
         (0xa400..=0xa7ff).for_each(|addr| bus.write(addr, 0x40));
         (0x0000..=0x03ff)
-            .map(|addr| cart.chip.ram().read(addr).unwrap())
+            .map(|addr| cart.body.ram().read(addr).unwrap())
             .for_each(|byte| assert_eq!(byte, 0x00));
         (0x0400..=0x07ff)
-            .map(|addr| cart.chip.ram().read(addr).unwrap())
+            .map(|addr| cart.body.ram().read(addr).unwrap())
             .for_each(|byte| assert_eq!(byte, 0x40));
         // NOTE: 2 KiB RAM is mirrored every $0800 bytes.
         (0x0800..=0x1fff)
-            .map(|addr| cart.chip.ram().read(addr).unwrap())
+            .map(|addr| cart.body.ram().read(addr).unwrap())
             .zip((0x0800..=0x1fff).map(|addr| u8::from(addr & 0x0400 != 0) * 0x40))
             .for_each(|(found, expected)| assert_eq!(found, expected));
     }

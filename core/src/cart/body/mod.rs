@@ -45,7 +45,7 @@ pub trait Mbc {
 /// Contains the cartridge's ROM and RAM, modelling cartridge-specific hardware.
 #[derive(Clone, Debug)]
 #[non_exhaustive]
-pub(crate) enum Chip {
+pub(crate) enum Body {
     None(None),
     Mbc1(Mbc1),
     Mbc2(Mbc2),
@@ -53,7 +53,7 @@ pub(crate) enum Chip {
     Mbc5(Mbc5),
 }
 
-impl Chip {
+impl Body {
     /// Constructs a new `Body`.
     ///
     /// # Errors
@@ -70,11 +70,11 @@ impl Chip {
         let ram = init::ram(head);
         // Construct body
         match &head.mapper {
-            &Mapper::None { .. } => Ok(Chip::None(None::new(rom, ram))),
-            &Mapper::Mbc1 { .. } => Ok(Chip::Mbc1(Mbc1::new(rom, ram))),
-            &Mapper::Mbc2 { .. } => Ok(Chip::Mbc2(Mbc2::new(rom, ram))),
-            &Mapper::Mbc3 { .. } => Ok(Chip::Mbc3(Mbc3::new(rom, ram))),
-            &Mapper::Mbc5 { .. } => Ok(Chip::Mbc5(Mbc5::new(rom, ram))),
+            &Mapper::None { .. } => Ok(Body::None(None::new(rom, ram))),
+            &Mapper::Mbc1 { .. } => Ok(Body::Mbc1(Mbc1::new(rom, ram))),
+            &Mapper::Mbc2 { .. } => Ok(Body::Mbc2(Mbc2::new(rom, ram))),
+            &Mapper::Mbc3 { .. } => Ok(Body::Mbc3(Mbc3::new(rom, ram))),
+            &Mapper::Mbc5 { .. } => Ok(Body::Mbc5(Mbc5::new(rom, ram))),
             kind => Err(Error::Unsupported(kind.clone())),
         }
     }
@@ -98,80 +98,80 @@ impl Chip {
     }
 }
 
-impl Block for Chip {
+impl Block for Body {
     fn ready(&self) -> bool {
         match self {
-            Chip::None(mbc) => mbc.ready(),
-            Chip::Mbc1(mbc) => mbc.ready(),
-            Chip::Mbc2(mbc) => mbc.ready(),
-            Chip::Mbc3(mbc) => mbc.ready(),
-            Chip::Mbc5(mbc) => mbc.ready(),
+            Body::None(mbc) => mbc.ready(),
+            Body::Mbc1(mbc) => mbc.ready(),
+            Body::Mbc2(mbc) => mbc.ready(),
+            Body::Mbc3(mbc) => mbc.ready(),
+            Body::Mbc5(mbc) => mbc.ready(),
         }
     }
 
     fn cycle(&mut self) {
         match self {
-            Chip::None(mbc) => mbc.cycle(),
-            Chip::Mbc1(mbc) => mbc.cycle(),
-            Chip::Mbc2(mbc) => mbc.cycle(),
-            Chip::Mbc3(mbc) => mbc.cycle(),
-            Chip::Mbc5(mbc) => mbc.cycle(),
+            Body::None(mbc) => mbc.cycle(),
+            Body::Mbc1(mbc) => mbc.cycle(),
+            Body::Mbc2(mbc) => mbc.cycle(),
+            Body::Mbc3(mbc) => mbc.cycle(),
+            Body::Mbc5(mbc) => mbc.cycle(),
         }
     }
 
     fn reset(&mut self) {
         match self {
-            Chip::None(mbc) => mbc.reset(),
-            Chip::Mbc1(mbc) => mbc.reset(),
-            Chip::Mbc2(mbc) => mbc.reset(),
-            Chip::Mbc3(mbc) => mbc.reset(),
-            Chip::Mbc5(mbc) => mbc.reset(),
+            Body::None(mbc) => mbc.reset(),
+            Body::Mbc1(mbc) => mbc.reset(),
+            Body::Mbc2(mbc) => mbc.reset(),
+            Body::Mbc3(mbc) => mbc.reset(),
+            Body::Mbc5(mbc) => mbc.reset(),
         }
     }
 }
 
-impl Mbc for Chip {
+impl Mbc for Body {
     fn rom(&self) -> Device {
         match self {
-            Chip::None(mbc) => mbc.rom(),
-            Chip::Mbc1(mbc) => mbc.rom(),
-            Chip::Mbc2(mbc) => mbc.rom(),
-            Chip::Mbc3(mbc) => mbc.rom(),
-            Chip::Mbc5(mbc) => mbc.rom(),
+            Body::None(mbc) => mbc.rom(),
+            Body::Mbc1(mbc) => mbc.rom(),
+            Body::Mbc2(mbc) => mbc.rom(),
+            Body::Mbc3(mbc) => mbc.rom(),
+            Body::Mbc5(mbc) => mbc.rom(),
         }
     }
 
     fn ram(&self) -> Device {
         match self {
-            Chip::None(mbc) => mbc.ram(),
-            Chip::Mbc1(mbc) => mbc.ram(),
-            Chip::Mbc2(mbc) => mbc.ram(),
-            Chip::Mbc3(mbc) => mbc.ram(),
-            Chip::Mbc5(mbc) => mbc.ram(),
+            Body::None(mbc) => mbc.ram(),
+            Body::Mbc1(mbc) => mbc.ram(),
+            Body::Mbc2(mbc) => mbc.ram(),
+            Body::Mbc3(mbc) => mbc.ram(),
+            Body::Mbc5(mbc) => mbc.ram(),
         }
     }
 }
 
-impl Memory for Chip {
+impl Memory for Body {
     fn read(&self, addr: u16) -> mem::Result<u8> {
         match addr {
             // Cartridge ROM
             0x0000..=0x7fff => match self {
-                Chip::None(mbc) => mbc.rom.read(addr),
-                Chip::Mbc1(mbc) => mbc.rom.read(addr),
-                Chip::Mbc2(mbc) => mbc.rom.read(addr),
-                Chip::Mbc3(mbc) => mbc.rom.read(addr),
-                Chip::Mbc5(mbc) => mbc.rom.read(addr),
+                Body::None(mbc) => mbc.rom.read(addr),
+                Body::Mbc1(mbc) => mbc.rom.read(addr),
+                Body::Mbc2(mbc) => mbc.rom.read(addr),
+                Body::Mbc3(mbc) => mbc.rom.read(addr),
+                Body::Mbc5(mbc) => mbc.rom.read(addr),
             },
             // Cartridge RAM
             0xa000..=0xbfff => {
                 let addr = addr & 0x1fff;
                 match self {
-                    Chip::None(mbc) => mbc.ram.read(addr),
-                    Chip::Mbc1(mbc) => mbc.ram.read(addr),
-                    Chip::Mbc2(mbc) => mbc.ram.read(addr),
-                    Chip::Mbc3(mbc) => mbc.ram.read(addr),
-                    Chip::Mbc5(mbc) => mbc.ram.read(addr),
+                    Body::None(mbc) => mbc.ram.read(addr),
+                    Body::Mbc1(mbc) => mbc.ram.read(addr),
+                    Body::Mbc2(mbc) => mbc.ram.read(addr),
+                    Body::Mbc3(mbc) => mbc.ram.read(addr),
+                    Body::Mbc5(mbc) => mbc.ram.read(addr),
                 }
             }
             _ => Err(mem::Error::Range),
@@ -182,21 +182,21 @@ impl Memory for Chip {
         match addr {
             // Cartridge ROM
             0x0000..=0x7fff => match self {
-                Chip::None(mbc) => mbc.rom.write(addr, data),
-                Chip::Mbc1(mbc) => mbc.rom.write(addr, data),
-                Chip::Mbc2(mbc) => mbc.rom.write(addr, data),
-                Chip::Mbc3(mbc) => mbc.rom.write(addr, data),
-                Chip::Mbc5(mbc) => mbc.rom.write(addr, data),
+                Body::None(mbc) => mbc.rom.write(addr, data),
+                Body::Mbc1(mbc) => mbc.rom.write(addr, data),
+                Body::Mbc2(mbc) => mbc.rom.write(addr, data),
+                Body::Mbc3(mbc) => mbc.rom.write(addr, data),
+                Body::Mbc5(mbc) => mbc.rom.write(addr, data),
             },
             // Cartridge RAM
             0xa000..=0xbfff => {
                 let addr = addr & 0x1fff;
                 match self {
-                    Chip::None(mbc) => mbc.ram.write(addr, data),
-                    Chip::Mbc1(mbc) => mbc.ram.write(addr, data),
-                    Chip::Mbc2(mbc) => mbc.ram.write(addr, data),
-                    Chip::Mbc3(mbc) => mbc.ram.write(addr, data),
-                    Chip::Mbc5(mbc) => mbc.ram.write(addr, data),
+                    Body::None(mbc) => mbc.ram.write(addr, data),
+                    Body::Mbc1(mbc) => mbc.ram.write(addr, data),
+                    Body::Mbc2(mbc) => mbc.ram.write(addr, data),
+                    Body::Mbc3(mbc) => mbc.ram.write(addr, data),
+                    Body::Mbc5(mbc) => mbc.ram.write(addr, data),
                 }
             }
             _ => Err(mem::Error::Range),
@@ -204,7 +204,7 @@ impl Memory for Chip {
     }
 }
 
-impl Chip {
+impl Body {
     /// Flashes data onto the cartridge's RAM.
     ///
     /// # Errors
@@ -219,11 +219,11 @@ impl Chip {
             })
         };
         match self {
-            Chip::None(mbc) => flash(mbc.ram.borrow_mut().inner_mut()),
-            Chip::Mbc1(mbc) => flash(mbc.ram.borrow_mut().mem.as_mut()),
-            Chip::Mbc2(mbc) => flash(mbc.ram.borrow_mut().mem.as_mut()),
-            Chip::Mbc3(mbc) => flash(mbc.ram.borrow_mut().mem.as_mut()),
-            Chip::Mbc5(mbc) => flash(mbc.ram.borrow_mut().mem.as_mut()),
+            Body::None(mbc) => flash(mbc.ram.borrow_mut().inner_mut()),
+            Body::Mbc1(mbc) => flash(mbc.ram.borrow_mut().mem.as_mut()),
+            Body::Mbc2(mbc) => flash(mbc.ram.borrow_mut().mem.as_mut()),
+            Body::Mbc3(mbc) => flash(mbc.ram.borrow_mut().mem.as_mut()),
+            Body::Mbc5(mbc) => flash(mbc.ram.borrow_mut().mem.as_mut()),
         }
     }
 
@@ -241,11 +241,11 @@ impl Chip {
             })
         };
         match self {
-            Chip::None(mbc) => dump(mbc.ram.borrow_mut().inner_mut()),
-            Chip::Mbc1(mbc) => dump(mbc.ram.borrow_mut().mem.as_mut()),
-            Chip::Mbc2(mbc) => dump(mbc.ram.borrow_mut().mem.as_mut()),
-            Chip::Mbc3(mbc) => dump(mbc.ram.borrow_mut().mem.as_mut()),
-            Chip::Mbc5(mbc) => dump(mbc.ram.borrow_mut().mem.as_mut()),
+            Body::None(mbc) => dump(mbc.ram.borrow_mut().inner_mut()),
+            Body::Mbc1(mbc) => dump(mbc.ram.borrow_mut().mem.as_mut()),
+            Body::Mbc2(mbc) => dump(mbc.ram.borrow_mut().mem.as_mut()),
+            Body::Mbc3(mbc) => dump(mbc.ram.borrow_mut().mem.as_mut()),
+            Body::Mbc5(mbc) => dump(mbc.ram.borrow_mut().mem.as_mut()),
         }
     }
 }
