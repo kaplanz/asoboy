@@ -7,7 +7,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::missing_panics_doc)]
 
-use asoboy::NAME;
+use asoboy::{NAME, VERSION};
 use clap::Parser;
 
 use crate::cli::{Cli, Command};

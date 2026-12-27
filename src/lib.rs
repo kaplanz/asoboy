@@ -61,3 +61,6 @@ pub mod emu;
 
 /// Name of this crate.
 pub const NAME: &str = env!("CARGO_CRATE_NAME");
+
+/// Version of this crate.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

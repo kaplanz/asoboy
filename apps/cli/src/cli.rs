@@ -7,7 +7,7 @@ use clap::builder::styling;
 use clap_verbosity_flag::Verbosity;
 
 use crate::cfg::Config;
-use crate::{NAME, exe};
+use crate::{NAME, VERSION, exe};
 
 /// Cycle-accurate Game Boy emulator.
 ///
@@ -15,7 +15,7 @@ use crate::{NAME, exe};
 /// speed, interactive debugging, and more!
 #[derive(Debug)]
 #[derive(clap::Parser)]
-#[command(name = NAME, author, version, about, long_about)]
+#[command(name = NAME, author, version = VERSION, about, long_about)]
 #[command(arg_required_else_help = true)]
 pub struct Cli {
     /// Execution mode.
