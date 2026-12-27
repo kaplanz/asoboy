@@ -1,7 +1,8 @@
-//! Swift bindings for `rugby`.
+//! Swift bindings for `asoboy`.
 //!
-//! This crate compiles to a static library and packaged for Swift as `RugbyKit`
-//! via [UniFFI]. It exposes the core emulator API to Swift on Apple platforms.
+//! This crate compiles to a static library and packaged for Swift as
+//! `AsoboyKit` via [UniFFI]. It exposes the core emulator API to Swift on Apple
+//! platforms.
 //!
 //! The public surface is generated from UniFFI scaffolding. Call
 //! [`initialize`](init) once before using any other API to set up the logging

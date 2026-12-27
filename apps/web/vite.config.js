@@ -27,7 +27,7 @@ export default defineConfig({
     lib: {
       entry: "src/lib.ts",
       formats: ["es"],
-      fileName: "rugby",
+      fileName: "asoboy",
     },
   },
 });

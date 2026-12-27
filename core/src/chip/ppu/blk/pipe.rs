@@ -1,8 +1,8 @@
 use std::collections::VecDeque;
 
+use asoboy_arch::Block;
+use asoboy_arch::reg::Register;
 use log::trace;
-use rugby_arch::Block;
-use rugby_arch::reg::Register;
 
 use super::Ppu;
 use super::fetch::{self, Step};

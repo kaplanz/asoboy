@@ -1,6 +1,6 @@
 //! Bus driver views.
 
-use rugby_arch::mem::Memory;
+use asoboy_arch::mem::Memory;
 
 use super::{Ebus, Ibus, Vbus};
 

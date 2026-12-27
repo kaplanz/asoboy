@@ -7,8 +7,8 @@
 
 #![allow(clippy::unnecessary_wraps)]
 
+use asoboy_arch::reg::Register;
 use log::{debug, trace};
-use rugby_arch::reg::Register;
 
 use super::{Cpu, Ime, Instruction};
 

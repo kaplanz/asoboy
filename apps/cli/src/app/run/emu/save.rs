@@ -5,10 +5,10 @@ use std::io::Read;
 use std::path::PathBuf;
 
 use anyhow::{Context, Result};
+use asoboy::cfg;
+use asoboy::cfg::types::When;
+use asoboy::core::cart::Cartridge;
 use log::{debug, error, info, trace};
-use rugby::cfg;
-use rugby::cfg::types::When;
-use rugby::core::cart::Cartridge;
 
 /// Loads the cartridge RAM from a save file.
 pub fn load(rom: Option<&PathBuf>, args: &cfg::Cart, cart: &mut Cartridge) -> Result<()> {

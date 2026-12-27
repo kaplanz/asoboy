@@ -1,4 +1,4 @@
-use rugby_arch::reg::Register;
+use asoboy_arch::reg::Register;
 
 use super::{Cpu, Exec, Instruction, Status};
 

@@ -6,9 +6,9 @@
 
 use std::fmt::{Debug, Display};
 
-use rugby_arch::mem::{Memory, Ram};
-use rugby_arch::reg::{Port, Register};
-use rugby_arch::{Block, Shared};
+use asoboy_arch::mem::{Memory, Ram};
+use asoboy_arch::reg::{Port, Register};
+use asoboy_arch::{Block, Shared};
 
 use self::blk::Hardware;
 use self::insn::Instruction;

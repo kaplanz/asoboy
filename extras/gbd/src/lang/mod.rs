@@ -2,8 +2,8 @@ use std::collections::VecDeque;
 use std::ops::{Deref, DerefMut};
 use std::path::PathBuf;
 
+use asoboy_core::chip::{apu, cpu, irq, ppu, sio, tma};
 use orng::Orange;
-use rugby_core::chip::{apu, cpu, irq, ppu, sio, tma};
 
 use super::Tick;
 

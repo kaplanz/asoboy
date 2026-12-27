@@ -1,6 +1,6 @@
+use asoboy_arch::mem::Memory;
+use asoboy_arch::reg::Register;
 use log::{debug, trace};
-use rugby_arch::mem::Memory;
-use rugby_arch::reg::Register;
 
 use super::hblank::HBlank;
 use super::ppu::meta::Sprite;

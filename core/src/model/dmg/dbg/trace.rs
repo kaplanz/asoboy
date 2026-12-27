@@ -1,7 +1,7 @@
 //! Introspective tracing.
 
-use rugby_arch::Block;
-use rugby_arch::reg::Register;
+use asoboy_arch::Block;
+use asoboy_arch::reg::Register;
 
 use super::GameBoy;
 use crate::rev::Revision;

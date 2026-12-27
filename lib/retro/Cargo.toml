@@ -14,7 +14,7 @@ name = "retro"
 crate-type = ["cdylib"]
 
 [dependencies]
+asoboy = { workspace = true, features = ["pal"] }
 constcat = { workspace = true }
 log = { workspace = true }
 parking_lot = { workspace = true }
-rugby = { workspace = true, features = ["pal"] }

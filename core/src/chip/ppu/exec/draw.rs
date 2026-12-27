@@ -1,5 +1,5 @@
+use asoboy_arch::reg::Register;
 use log::{debug, trace};
-use rugby_arch::reg::Register;
 
 use super::ppu::Color;
 use super::ppu::blk::pipe::Pipeline;

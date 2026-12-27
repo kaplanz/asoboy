@@ -1,4 +1,4 @@
-//! Interactive debugger for `rugby`.
+//! Interactive debugger for `asoboy`.
 //!
 //! This crate provides GBD (Game Boy Debugger), a [`Debugger`] that can be
 //! attached to a running [`GameBoy`] instance to pause, inspect, and step
@@ -11,7 +11,7 @@
 //! into the debugger each cycle. The debugger handles breakpoints, single-step,
 //! and user commands.
 //!
-//! This crate requires the `debug` feature to be enabled on `rugby-core`.
+//! This crate requires the `debug` feature to be enabled on `asoboy-core`.
 
 #![warn(clippy::pedantic)]
 // Allowed lints: clippy
@@ -19,12 +19,12 @@
 
 use std::fmt::{Debug, Display, Write};
 
+use asoboy_arch::Block;
+use asoboy_arch::reg::Port;
+use asoboy_core::chip::{cpu, ppu};
+use asoboy_core::dmg::GameBoy;
 use indexmap::IndexMap;
 use log::debug;
-use rugby_arch::Block;
-use rugby_arch::reg::Port;
-use rugby_core::chip::{cpu, ppu};
-use rugby_core::dmg::GameBoy;
 
 use self::lang::Program;
 use self::prompt::Prompt;

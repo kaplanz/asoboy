@@ -1,11 +1,11 @@
-use rugby_arch::{Block, Shared};
+use asoboy_arch::{Block, Shared};
 
 use super::{Data, Device, Mbc};
 
 /// Cartridge ROM.
-type Rom = rugby_arch::mem::Rom<Data>;
+type Rom = asoboy_arch::mem::Rom<Data>;
 /// Cartridge RAM.
-type Ram = rugby_arch::mem::Ram<Data>;
+type Ram = asoboy_arch::mem::Ram<Data>;
 
 /// [No MBC][none] cartridge type.
 ///

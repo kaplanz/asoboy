@@ -3,9 +3,9 @@
 use std::io::{BufRead, Write};
 use std::marker::PhantomData;
 
+use asoboy_arch::Block;
+use asoboy_arch::reg::Port;
 use log::warn;
-use rugby_arch::Block;
-use rugby_arch::reg::Port;
 
 use self::pcb::Motherboard;
 use self::soc::cpu::Cpu;

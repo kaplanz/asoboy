@@ -1,6 +1,6 @@
 //! Command-line interface.
 
-use rugby::cfg;
+use asoboy::cfg;
 
 use super::NAME;
 use crate::exe::run::cli;

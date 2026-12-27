@@ -4,12 +4,12 @@
   "workspaces": {
     "": {},
     "apps/web": {
-      "name": "rugby-web",
+      "name": "asoboy-web",
       "dependencies": {
         "@shoelace-style/shoelace": "^2.20.1",
+        "asoboy-wasm": "workspace:*",
         "lit": "^3.3.2",
         "lucide": "^0.577.0",
-        "rugby-wasm": "workspace:*",
         "vite-plugin-wasm": "^3.6.0",
       },
       "devDependencies": {
@@ -19,7 +19,7 @@
       },
     },
     "bind/wasm": {
-      "name": "rugby-wasm",
+      "name": "asoboy-wasm",
       "devDependencies": {
         "wasm-pack": "^0.15.0",
       },
@@ -29,6 +29,7 @@
       "dependencies": {
         "@11ty/eleventy": "^3.0.0",
         "@mdit/plugin-tasklist": "^0.23.2",
+        "asoboy-web": "workspace:*",
         "htmlnano": "^3.0.0",
         "lightningcss": "^1.30.2",
         "markdown-it": "^14.1.0",
@@ -36,7 +37,6 @@
         "markdown-it-deflist": "^3.0.0",
         "markdown-it-github-alerts": "^1.0.0",
         "markdown-it-inline-footnotes": "workspace:*",
-        "rugby-web": "workspace:*",
       },
     },
     "site/pkg/markdown-it-inline-footnotes": {
@@ -182,6 +182,10 @@
     "argparse": ["argparse@2.0.1", "", {}, "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="],
 
     "asap": ["asap@2.0.6", "", {}, "sha512-BSHWgDSAiKs50o2Re8ppvp3seVHXSRM44cdSsT9FfNEUUZLOGWVCsiWaRPWM1Znn+mqZ1OfVZ3z3DWEzSp7hRA=="],
+
+    "asoboy-wasm": ["asoboy-wasm@workspace:bind/wasm"],
+
+    "asoboy-web": ["asoboy-web@workspace:apps/web"],
 
     "balanced-match": ["balanced-match@1.0.2", "", {}, "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw=="],
 
@@ -440,10 +444,6 @@
     "resolve-from": ["resolve-from@4.0.0", "", {}, "sha512-pb/MYmXstAkysRFx8piNI1tGFNQIFA3vkE3Gq4EuA1dF6gHp/+vgZqsCGJapvy8N3Q+4o7FwvquPJcnZ7RYy4g=="],
 
     "rolldown": ["rolldown@1.0.0-rc.12", "", { "dependencies": { "@oxc-project/types": "=0.122.0", "@rolldown/pluginutils": "1.0.0-rc.12" }, "optionalDependencies": { "@rolldown/binding-android-arm64": "1.0.0-rc.12", "@rolldown/binding-darwin-arm64": "1.0.0-rc.12", "@rolldown/binding-darwin-x64": "1.0.0-rc.12", "@rolldown/binding-freebsd-x64": "1.0.0-rc.12", "@rolldown/binding-linux-arm-gnueabihf": "1.0.0-rc.12", "@rolldown/binding-linux-arm64-gnu": "1.0.0-rc.12", "@rolldown/binding-linux-arm64-musl": "1.0.0-rc.12", "@rolldown/binding-linux-ppc64-gnu": "1.0.0-rc.12", "@rolldown/binding-linux-s390x-gnu": "1.0.0-rc.12", "@rolldown/binding-linux-x64-gnu": "1.0.0-rc.12", "@rolldown/binding-linux-x64-musl": "1.0.0-rc.12", "@rolldown/binding-openharmony-arm64": "1.0.0-rc.12", "@rolldown/binding-wasm32-wasi": "1.0.0-rc.12", "@rolldown/binding-win32-arm64-msvc": "1.0.0-rc.12", "@rolldown/binding-win32-x64-msvc": "1.0.0-rc.12" }, "bin": { "rolldown": "bin/cli.mjs" } }, "sha512-yP4USLIMYrwpPHEFB5JGH1uxhcslv6/hL0OyvTuY+3qlOSJvZ7ntYnoWpehBxufkgN0cvXxppuTu5hHa/zPh+A=="],
-
-    "rugby-wasm": ["rugby-wasm@workspace:bind/wasm"],
-
-    "rugby-web": ["rugby-web@workspace:apps/web"],
 
     "section-matter": ["section-matter@1.0.0", "", { "dependencies": { "extend-shallow": "^2.0.1", "kind-of": "^6.0.0" } }, "sha512-vfD3pmTzGpufjScBh50YHKzEu2lxBWhVEHsNGoEXmCmn2hKGfeNLYMzCJpe8cD7gqX7TJluOVpBkAequ6dgMmA=="],
 

@@ -1,5 +1,5 @@
 [package]
-name = "rugby-wasm"
+name = "asoboy-wasm"
 version = { workspace = true }
 authors = { workspace = true }
 edition = "2024"
@@ -13,12 +13,12 @@ publish = false
 ignored = ["getrandom"]
 
 [lib]
-name = "rugby"
+name = "asoboy"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+asoboy = { workspace = true }
 console_log = "1.1.0"
 getrandom = { version = "0.4.3", features = ["wasm_js"] }
 js-sys = "0.3.103"
-rugby = { workspace = true }
 wasm-bindgen = "0.2.126"

@@ -16,13 +16,13 @@ import htmlnano from "htmlnano";
 
 // metadata
 const site = {
-  title: "Rugby | Game Boy Emulator",
+  title: "Asoboy | Game Boy Emulator",
   about: "Cycle-accurate Game Boy emulation",
   author: {
     name:  "Zakhary Kaplan",
     email: "me@zakhary.dev"
   },
-  url: "https://rugby.zakhary.dev",
+  url: "https://asoboy.zakhary.dev",
   lang: "en-CA",
 };
 
@@ -128,7 +128,7 @@ export default async function(cfg) {
   // Copy static assets
   cfg.addPassthroughCopy({ "src/www": "/" });
   // Copy web app demo
-  cfg.addPassthroughCopy({ "node_modules/rugby-web/dist": "/demo" });
+  cfg.addPassthroughCopy({ "node_modules/asoboy-web/dist": "/demo" });
 
   // HTML base plugin
   cfg.addPlugin(HtmlBasePlugin);

@@ -1,9 +1,9 @@
-//! Emulation cores for `rugby`.
+//! Emulation cores for `asoboy`.
 //!
 //! This crate implements cycle-accurate emulation for the Nintendo Game Boy
-//! family of systems. It is the engine beneath the top-level [`rugby`] crate
+//! family of systems. It is the engine beneath the top-level [`asoboy`] crate
 //! and is not intended for direct use by application code. Frontend developers
-//! should prefer [`rugby`] instead.
+//! should prefer [`asoboy`] instead.
 //!
 //! # Revisions
 //!
@@ -15,7 +15,7 @@
 //! - [DMG-CPU-B](model::dmg::rev::B).
 //! - [DMG-CPU-C](model::dmg::rev::C).
 //!
-//! [`rugby`]: https://docs.rs/rugby
+//! [`asoboy`]: https://docs.rs/asoboy
 
 #![warn(clippy::pedantic)]
 // Allowed lints: rustc

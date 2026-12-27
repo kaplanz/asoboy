@@ -1,6 +1,6 @@
-# rugby-swift
+# asoboy-swift
 
-Swift bindings for `rugby`.
+Swift bindings for `asoboy`.
 
 ## Build
 
@@ -13,7 +13,7 @@ make
 
 > [!IMPORTANT]
 >
-> In order to compile [`rugby-ios`](../../apps/ios), you must first compile
+> In order to compile [`asoboy-ios`](../../apps/ios), you must first compile
 > these bindings. This may eventually become automated within Xcode as a build
 > step in the future.
 

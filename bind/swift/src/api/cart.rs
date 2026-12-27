@@ -3,8 +3,8 @@
 use std::io;
 use std::sync::Arc;
 
+use asoboy::core::cart;
 use parking_lot::Mutex;
-use rugby::core::cart;
 
 use super::GameBoy;
 use crate::Result;
@@ -128,7 +128,7 @@ use self::parts::{About, Board, Check, Compat, Memory};
 
 /// Cartridge header.
 ///
-/// See [`rugby::core::cart::Header`]
+/// See [`asoboy::core::cart::Header`]
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[derive(uniffi::Record)]
 pub struct Header {
@@ -190,12 +190,12 @@ impl From<cart::Header> for Header {
 
 /// Header fields.
 pub mod parts {
+    use asoboy::core::cart::head::parts;
     pub use parts::About;
-    use rugby::core::cart::head::parts;
 
     /// Game information.
     ///
-    /// See [`rugby::core::cart::head::parts::About`]
+    /// See [`asoboy::core::cart::head::parts::About`]
     #[uniffi::remote(Record)]
     pub struct About {
         pub title: Option<String>,
@@ -207,7 +207,7 @@ pub mod parts {
 
     /// Data integrity.
     ///
-    /// See [`rugby::core::cart::head::parts::Check`]
+    /// See [`asoboy::core::cart::head::parts::Check`]
     #[uniffi::remote(Record)]
     pub struct Check {
         pub logo: bool,
@@ -217,7 +217,7 @@ pub mod parts {
 
     /// Memory hardware.
     ///
-    /// See [`rugby::core::cart::head::parts::Memory`]
+    /// See [`asoboy::core::cart::head::parts::Memory`]
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[derive(uniffi::Record)]
     pub struct Memory {
@@ -238,7 +238,7 @@ pub mod parts {
 
     /// Model compatibility.
     ///
-    /// See [`rugby::core::cart::head::parts::Compat`]
+    /// See [`asoboy::core::cart::head::parts::Compat`]
     #[uniffi::remote(Record)]
     pub struct Compat {
         pub dmg: bool,
@@ -250,7 +250,7 @@ pub mod parts {
 
     /// Mapper hardware.
     ///
-    /// See [`rugby::core::cart::head::parts::Board`]
+    /// See [`asoboy::core::cart::head::parts::Board`]
     #[uniffi::remote(Enum)]
     pub enum Board {
         None {
@@ -290,7 +290,7 @@ pub mod parts {
 
     /// Destination code.
     ///
-    /// See [`rugby::core::cart::head::parts::Region`]
+    /// See [`asoboy::core::cart::head::parts::Region`]
     #[uniffi::remote(Enum)]
     pub enum Region {
         World,

@@ -1,7 +1,7 @@
 //! Emulator teardown.
 
 use anyhow::{Context, Result};
-use rugby::GameBoy;
+use asoboy::GameBoy;
 
 use super::save;
 use crate::exe::run::Cli;

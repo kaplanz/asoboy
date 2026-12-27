@@ -2,12 +2,12 @@
 
 use std::fmt::{Debug, Display};
 
-use rugby::arch::Block;
-use rugby::arch::reg::Port;
-use rugby::core::Revision;
-use rugby::core::cart::Cartridge;
-use rugby::core::dmg::soc::cpu::Cpu;
-use rugby::core::dmg::{GameBoy, rev};
+use asoboy::arch::Block;
+use asoboy::arch::reg::Port;
+use asoboy::core::Revision;
+use asoboy::core::cart::Cartridge;
+use asoboy::core::dmg::soc::cpu::Cpu;
+use asoboy::core::dmg::{GameBoy, rev};
 
 /// Number of cycles after which the test is considered to have failed due to a
 /// timeout error.

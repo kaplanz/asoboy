@@ -2,9 +2,9 @@
 
 use std::ops::BitAnd;
 
+use asoboy_arch::{Block, Shared};
 use bitfield_struct::bitfield;
 use log::{debug, trace};
-use rugby_arch::{Block, Shared};
 
 pub use super::reg::{Nr41, Nr42, Nr43, Nr44};
 

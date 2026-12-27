@@ -1,4 +1,4 @@
-//! Architecture primitives for `rugby`.
+//! Architecture primitives for `asoboy`.
 //!
 //! This crate defines the foundational building blocks used throughout the
 //! emulator. It is hardware-agnostic: nothing here is specific to the Game

@@ -1,5 +1,5 @@
 [package]
-name = "rugby"
+name = "asoboy"
 version = { workspace = true }
 authors = { workspace = true }
 edition = "2024"
@@ -15,36 +15,36 @@ categories = ["emulators"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-rugby-arch = { workspace = true }
-rugby-core = { workspace = true }
-rugby-cfg = { workspace = true, optional = true }
-rugby-gbd = { workspace = true, optional = true }
-rugby-pal = { workspace = true, optional = true }
+asoboy-arch = { workspace = true }
+asoboy-core = { workspace = true }
+asoboy-cfg = { workspace = true, optional = true }
+asoboy-gbd = { workspace = true, optional = true }
+asoboy-pal = { workspace = true, optional = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
+asoboy = { workspace = true, features = ["debug"] }
 png = { workspace = true }
-rugby = { workspace = true, features = ["debug"] }
 
 [features]
 default = []
 debug = [
-  "rugby-core/debug",
+  "asoboy-core/debug",
 ]
 facet = [
-  "rugby-core/facet",
+  "asoboy-core/facet",
 ]
 serde = [
-  "rugby-core/serde"
+  "asoboy-core/serde"
 ]
 extra = [
   "cfg",
   "gbd",
   "pal",
 ]
-cfg = ["dep:rugby-cfg"]
-gbd = ["dep:rugby-gbd"]
-pal = ["dep:rugby-pal"]
+cfg = ["dep:asoboy-cfg"]
+gbd = ["dep:asoboy-gbd"]
+pal = ["dep:asoboy-pal"]
 
 [profile.dev]
 opt-level = 3
@@ -64,13 +64,20 @@ members = [
 [workspace.package]
 version = "0.1.0"
 authors = ["Zakhary Kaplan <me@zakhary.dev>"]
-homepage = "https://rugby.zakhary.dev"
-repository = "https://github.com/kaplanz/rugby"
+homepage = "https://asoboy.zakhary.dev"
+repository = "https://github.com/kaplanz/asoboy"
 license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
 advise = "0.1.0"
 anyhow = "1.0.104"
+asoboy = { path = "." }
+asoboy-arch = { path = "arch" }
+asoboy-arch-macros = { path = "arch/macros" }
+asoboy-cfg = { path = "extras/cfg" }
+asoboy-core = { path = "core" }
+asoboy-gbd = { path = "extras/gbd" }
+asoboy-pal = { path = "extras/pal" }
 bfmt = { path = "crates/bfmt" }
 chex = { path = "crates/chex" }
 clap = { version = "4.6.4", features = ["derive"] }
@@ -85,13 +92,6 @@ parse-display = "0.11.0"
 num = "0.4.3"
 parking_lot = "0.12.5"
 png = "0.18.1"
-rugby = { path = "." }
-rugby-arch = { path = "arch" }
-rugby-arch-macros = { path = "arch/macros" }
-rugby-cfg = { path = "extras/cfg" }
-rugby-core = { path = "core" }
-rugby-gbd = { path = "extras/gbd" }
-rugby-pal = { path = "extras/pal" }
 serde = { version = "1.0.229", features = ["derive"] }
 thiserror = "2.0.19"
 toml = "1.1.3"

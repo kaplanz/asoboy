@@ -1,6 +1,6 @@
 //! Video API.
 
-use rugby::api::video::Video;
+use asoboy::api::video::Video;
 
 use super::GameBoy;
 

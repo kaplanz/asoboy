@@ -4,13 +4,13 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use anyhow::{Context as _, Result};
+use asoboy::api::audio::Audio;
+use asoboy::api::input::Input;
+use asoboy::api::video::Video;
+use asoboy::arch::Block;
+use asoboy::core::chip::ppu;
+use asoboy::core::dmg;
 use log::{debug, info};
-use rugby::api::audio::Audio;
-use rugby::api::input::Input;
-use rugby::api::video::Video;
-use rugby::arch::Block;
-use rugby::core::chip::ppu;
-use rugby::core::dmg;
 
 use crate::app;
 #[cfg(feature = "trace")]
@@ -123,10 +123,10 @@ pub fn main(args: &Cli) -> Result<()> {
             #[cfg(feature = "gfx")]
             if args.dbg.vram {
                 let debug = match &emu {
-                    rugby::GameBoy::Dmg0(dmg) => dmg::dbg::ppu(dmg),
-                    rugby::GameBoy::DmgA(dmg)
-                    | rugby::GameBoy::DmgB(dmg)
-                    | rugby::GameBoy::DmgC(dmg) => dmg::dbg::ppu(dmg),
+                    asoboy::GameBoy::Dmg0(dmg) => dmg::dbg::ppu(dmg),
+                    asoboy::GameBoy::DmgA(dmg)
+                    | asoboy::GameBoy::DmgB(dmg)
+                    | asoboy::GameBoy::DmgC(dmg) => dmg::dbg::ppu(dmg),
                     _ => unreachable!(),
                 };
                 app::data::debug::gfx::draw(debug);
@@ -142,10 +142,10 @@ pub fn main(args: &Cli) -> Result<()> {
             && ctx.total % 4 == 0
         {
             let busy = match &emu {
-                rugby::GameBoy::Dmg0(dmg) => dmg.inner().soc.cpu.busy(),
-                rugby::GameBoy::DmgA(dmg)
-                | rugby::GameBoy::DmgB(dmg)
-                | rugby::GameBoy::DmgC(dmg) => dmg.inner().soc.cpu.busy(),
+                asoboy::GameBoy::Dmg0(dmg) => dmg.inner().soc.cpu.busy(),
+                asoboy::GameBoy::DmgA(dmg)
+                | asoboy::GameBoy::DmgB(dmg)
+                | asoboy::GameBoy::DmgC(dmg) => dmg.inner().soc.cpu.busy(),
                 _ => unreachable!(),
             };
             if !busy {

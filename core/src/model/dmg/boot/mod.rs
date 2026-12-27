@@ -2,13 +2,13 @@
 
 use std::fmt::Debug;
 
+use asoboy_arch::mem::{Error, Memory, Result};
+use asoboy_arch::reg::Register;
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::mem::{Error, Memory, Result};
-use rugby_arch::reg::Register;
-use rugby_arch::{Block, Shared};
 
 /// Boot ROM.
-pub type Boot = rugby_arch::mem::Rom<[u8; 0x100]>;
+pub type Boot = asoboy_arch::mem::Rom<[u8; 0x100]>;
 
 /// Boot ROM slot.
 ///

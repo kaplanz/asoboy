@@ -2,9 +2,9 @@
 
 use std::ops::BitAnd;
 
+use asoboy_arch::mem::Memory;
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::mem::Memory;
-use rugby_arch::{Block, Shared};
 
 use super::Bank;
 pub use super::reg::{Nr30, Nr31, Nr32, Nr33, Nr34};

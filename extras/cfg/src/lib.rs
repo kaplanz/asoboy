@@ -1,4 +1,4 @@
-//! Configuration schema for `rugby`.
+//! Configuration schema for `asoboy`.
 //!
 //! This crate defines [`Config`], a common configuration schema for emulator
 //! frontends.

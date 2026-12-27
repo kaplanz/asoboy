@@ -10,7 +10,7 @@ pub use crate::exe::r#gen::cli::Command;
 #[command(flatten_help = true)]
 #[group(id = "man::Cli")]
 pub struct Cli {
-    /// Rugby subcommand.
+    /// Asoboy subcommand.
     #[arg(value_name = "COMMAND")]
     pub cmd: Option<Command>,
 }

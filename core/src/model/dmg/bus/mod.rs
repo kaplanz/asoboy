@@ -27,8 +27,8 @@
 //!
 //! [mmap]: https://gbdev.io/pandocs/Memory_Map.html
 
-use rugby_arch::Shared;
-use rugby_arch::mem::Memory;
+use asoboy_arch::Shared;
+use asoboy_arch::mem::Memory;
 
 use super::boot;
 use super::pcb::{Vram, Wram};

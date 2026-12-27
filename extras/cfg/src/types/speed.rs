@@ -1,8 +1,8 @@
 //! Clock speed values.
 
+use asoboy_core::chip::ppu;
+use asoboy_core::dmg::CLOCK;
 use parse_display::{Display, FromStr};
-use rugby_core::chip::ppu;
-use rugby_core::dmg::CLOCK;
 
 /// Simulated clock frequency.
 ///

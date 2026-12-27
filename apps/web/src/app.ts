@@ -1,4 +1,4 @@
-import { GameBoy } from "rugby-wasm";
+import { GameBoy } from "asoboy-wasm";
 
 import type { Screen } from "./parts/screen";
 import type { Stereo } from "./parts/stereo";

@@ -1,7 +1,7 @@
 //! Processor registers.
 
+use asoboy_arch::reg::Register;
 use bitfield_struct::bitfield;
-use rugby_arch::reg::Register;
 
 /// `A`: Accumulator register.
 pub type A = u8;

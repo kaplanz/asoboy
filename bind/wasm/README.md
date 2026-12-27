@@ -1,6 +1,6 @@
- # rugby-wasm
+ # asoboy-wasm
 
- WebAssembly bindings for `rugby`.
+ WebAssembly bindings for `asoboy`.
 
 ## Build
 

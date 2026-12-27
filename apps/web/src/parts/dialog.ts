@@ -3,7 +3,7 @@ import { Code, FileUp, Link, Play, Trash2, X } from "lucide";
 import { css, html, LitElement, unsafeCSS } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 
-import { Cartridge } from "rugby-wasm";
+import { Cartridge } from "asoboy-wasm";
 import type { App } from "../app";
 
 import "@shoelace-style/shoelace/dist/components/badge/badge";
@@ -335,7 +335,7 @@ export class Dialog extends LitElement {
             <article>
               <h3>Welcome</h3>
               <p>
-                Rugby is an open-source Game Boy emulator, focused on
+                Asoboy is an open-source Game Boy emulator, focused on
                 cycle-accuracy and ease of use. It aims to support advanced
                 emulation features including extensive debugging support and
                 eventually tool-assisted speedrun capabilities.
@@ -353,7 +353,7 @@ export class Dialog extends LitElement {
             </article>
             <footer>
               <nav>
-                <a href="https://github.com/kaplanz/rugby/tree/${
+                <a href="https://github.com/kaplanz/asoboy/tree/${
                   // @ts-expect-error
                   BUILD.COMMIT
                 }" target="_blank">

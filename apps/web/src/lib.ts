@@ -8,7 +8,7 @@ import { customElement, query, state } from "lit/decorators.js";
 
 import { Settings, Volume2, VolumeX } from "lucide";
 
-import { Cartridge, demo } from "rugby-wasm";
+import { Cartridge, demo } from "asoboy-wasm";
 
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.0/cdn/",
@@ -115,7 +115,7 @@ export class GameBoy extends LitElement {
             <gb-screen></gb-screen>
           </div>
           <div class="logo">
-            <span class="brand">Rugby</span>
+            <span class="brand">Asoboy</span>
             <span class="model">Game Boy</span>
             <span class="tmark">web</span>
           </div>

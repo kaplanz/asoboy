@@ -1,7 +1,7 @@
 //! Joypad API.
 
-use rugby::api::input::{Input, State};
-use rugby::core::dmg;
+use asoboy::api::input::{Input, State};
+use asoboy::core::dmg;
 use wasm_bindgen::prelude::*;
 
 use crate::api::GameBoy;

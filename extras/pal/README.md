@@ -1,7 +1,7 @@
-# rugby-pal
+# asoboy-pal
 
 This library contains primitives and presets for managing color palettes in
-`rugby` frontends.
+`asoboy` frontends.
 
 ## Palettes
 

@@ -1,9 +1,9 @@
 //! Analyze provided ROM.
 
 use anyhow::{Context, anyhow};
+use asoboy::core::cart;
 use constcat::concat;
 use log::trace;
-use rugby::core::cart;
 
 use crate::app::{init, save};
 use crate::err::Result;

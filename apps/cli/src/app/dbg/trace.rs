@@ -6,9 +6,9 @@ use std::io::{BufReader, BufWriter};
 use std::path::Path;
 
 use anyhow::{Context, bail};
+use asoboy::GameBoy;
+use asoboy::core::{Revision, dmg};
 use either::Either;
-use rugby::GameBoy;
-use rugby::core::{Revision, dmg};
 
 use self::cmp::Tracer as Tracecmp;
 use self::log::Tracer as Tracelog;
@@ -102,8 +102,8 @@ mod cmp {
     use std::fmt::Display;
     use std::io::{self, BufRead, BufReader, Read};
 
-    use rugby::core::Revision;
-    use rugby::core::dmg::{self, GameBoy};
+    use asoboy::core::Revision;
+    use asoboy::core::dmg::{self, GameBoy};
 
     use super::{Error, Format};
 
@@ -189,8 +189,8 @@ mod cmp {
 mod log {
     use std::io::{BufWriter, Write};
 
-    use rugby::core::Revision;
-    use rugby::core::dmg::{self, GameBoy};
+    use asoboy::core::Revision;
+    use asoboy::core::dmg::{self, GameBoy};
 
     use super::Format;
 

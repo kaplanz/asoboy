@@ -1,8 +1,8 @@
 //! Graphics assembly.
 
 use anyhow::{Context as _, Result};
-use rugby::core::chip::ppu::LCD;
-use rugby::pal::Palette;
+use asoboy::core::chip::ppu::LCD;
+use asoboy::pal::Palette;
 
 use super::util;
 use crate::app::gui::Frontend;

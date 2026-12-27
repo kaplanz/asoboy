@@ -2,9 +2,9 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use rugby::arch::Block;
-use rugby::core::cart::Cartridge;
-use rugby::core::dmg::{CLOCK, GameBoy};
+use asoboy::arch::Block;
+use asoboy::core::cart::Cartridge;
+use asoboy::core::dmg::{CLOCK, GameBoy};
 
 #[allow(unused)]
 #[path = "../apps/cli/src/app/run/emu/perf.rs"]

@@ -1,6 +1,6 @@
 <h1 align="center">
   <img width="128" height="128" src="./site/src/www/assets/img/logo.png"/>
-  <p>Rugby</p>
+  <p>Asoboy · 遊ボーイ</p>
 </h1>
 
 <p align="center">
@@ -10,8 +10,8 @@
 [![dependencies][dep.badge]][dep.hyper] [![cli frontend][cli.badge]](/apps/cli)
 [![web frontend][web.badge]](/apps/web)
 
-[dep.badge]: https://deps.rs/repo/github/kaplanz/rugby/status.svg
-[dep.hyper]: https://deps.rs/repo/github/kaplanz/rugby
+[dep.badge]: https://deps.rs/repo/github/kaplanz/asoboy/status.svg
+[dep.hyper]: https://deps.rs/repo/github/kaplanz/asoboy
 [cli.badge]: https://img.shields.io/badge/frontend-cli-blue
 [web.badge]: https://img.shields.io/badge/frontend-web-orange
 
@@ -87,38 +87,38 @@ crates are used with the structure as follows:
 
 > [!TIP]
 >
-> For downstream library users, I recommend using the top-level `rugby` crate
-> rather than directly using `rugby-core`, as it better structured for end
+> For downstream library users, I recommend using the top-level `asoboy` crate
+> rather than directly using `asoboy-core`, as it better structured for end
 > users and includes useful supporting modules.
 
 ### Modules
 
-Main components of `rugby` are outlined below.
+Main components of `asoboy` are outlined below.
 
-- [`rugby`](./): is the high-level library that provides the public API.
-- [`rugby-arch`](/arch): defines the architecture primitives for emulation.
-- [`rugby-core`](/core): contains the implementation of emulator cores.
+- [`asoboy`](./): is the high-level library that provides the public API.
+- [`asoboy-arch`](/arch): defines the architecture primitives for emulation.
+- [`asoboy-core`](/core): contains the implementation of emulator cores.
 
 #### Extras
 
-- [`rugby-cfg`](/extras/cfg): definition of app configuration options.
-- [`rugby-gbd`](/extras/gbd): provides an interactive prompt debugger.
-- [`rugby-pal`](/extras/pal): collection of DMG color palette presets.
+- [`asoboy-cfg`](/extras/cfg): definition of app configuration options.
+- [`asoboy-gbd`](/extras/gbd): provides an interactive prompt debugger.
+- [`asoboy-pal`](/extras/pal): collection of DMG color palette presets.
 
 #### Frontends
 
-- [`rugby-cli`](/apps/cli): a command-line interface application with rich
+- [`asoboy-cli`](/apps/cli): a command-line interface application with rich
   configuration and comprehensive debugging.
-- [`rugby-ios`](/apps/ios): a native iOS application built with [SwiftUI].
-- [`rugby-web`](/apps/web): an online web application powered by [Wasm].
+- [`asoboy-ios`](/apps/ios): a native iOS application built with [SwiftUI].
+- [`asoboy-web`](/apps/web): an online web application powered by [Wasm].
 
 [swiftui]: https://developer.apple.com/xcode/swiftui/
 [wasm]:    https://webassembly.org
 
 #### Bindings
 
-- [`rugby-swift`](/bind/swift): foreign function interface to Swift (UniFFI).
-- [`rugby-wasm`](/bind/wasm): cross-compilation with bindings to WebAssembly.
+- [`asoboy-swift`](/bind/swift): foreign function interface to Swift (UniFFI).
+- [`asoboy-wasm`](/bind/wasm): cross-compilation with bindings to WebAssembly.
 
 #### Libraries
 

@@ -1,6 +1,6 @@
 //! Error types.
 
-use rugby::core::cart;
+use asoboy::core::cart;
 
 /// A convenient type alias for [`Result`](std::result::Result).
 pub type Result<T, E = Error> = std::result::Result<T, E>;

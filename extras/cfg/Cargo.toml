@@ -1,5 +1,5 @@
 [package]
-name = "rugby-cfg"
+name = "asoboy-cfg"
 version = "0.1.0"
 authors = { workspace = true }
 edition = "2024"
@@ -10,12 +10,12 @@ publish = false
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
+asoboy-core = { workspace = true }
+asoboy-pal = { workspace = true }
 clap = { workspace = true, optional = true, features = ["env", "string"] }
 facet = { workspace = true, optional = true }
 merge = { workspace = true }
 parse-display = { workspace = true }
-rugby-core = { workspace = true }
-rugby-pal = { workspace = true }
 serde = { workspace = true, optional = true }
 thiserror = { workspace = true }
 toml = { workspace = true, optional = true }
@@ -27,11 +27,11 @@ default = [
 ]
 clap = ["dep:clap"]
 facet = [
-  "rugby-pal/facet",
+  "asoboy-pal/facet",
   "dep:facet",
 ]
 serde = [
-  "rugby-pal/serde",
+  "asoboy-pal/serde",
   "dep:serde",
 ]
 toml = [

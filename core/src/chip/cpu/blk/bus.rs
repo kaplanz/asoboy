@@ -1,7 +1,7 @@
 //! Processor bus.
 
+use asoboy_arch::mem::Memory;
 use log::warn;
-use rugby_arch::mem::Memory;
 
 use crate::dmg::bus;
 

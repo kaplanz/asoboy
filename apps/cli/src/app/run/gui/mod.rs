@@ -1,8 +1,8 @@
 //! Frontend thread.
 
 use anyhow::Result;
+use asoboy::core::chip::ppu;
 use log::debug;
-use rugby::core::chip::ppu;
 
 use crate::app::{self, Exit};
 use crate::exe::run::Cli;

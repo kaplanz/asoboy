@@ -1,8 +1,8 @@
 use std::fmt::{Debug, Display};
 
-use rugby::arch::Block;
-use rugby::core::cart::Cartridge;
-use rugby::core::dmg::GameBoy;
+use asoboy::arch::Block;
+use asoboy::core::cart::Cartridge;
+use asoboy::core::dmg::GameBoy;
 
 /// Number of cycles after which the test is considered to have failed due to a
 /// timeout error.
@@ -41,8 +41,8 @@ fn emulate(rom: &[u8], check: fn(&mut GameBoy) -> Result<()>) -> Result<()> {
 
 /// Check for test results.
 mod check {
-    use rugby::api::cable::Cable;
-    use rugby::core::dmg::GameBoy;
+    use asoboy::api::cable::Cable;
+    use asoboy::core::dmg::GameBoy;
 
     use super::{Error, Result};
 

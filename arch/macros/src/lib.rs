@@ -1,4 +1,4 @@
-//! Derive macros for `rugby-arch`.
+//! Derive macros for `asoboy-arch`.
 
 #![warn(clippy::pedantic)]
 
@@ -77,12 +77,12 @@ fn expand(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
             let cond = arm.gate.as_ref().map(|gate| quote!(if self.#name.#gate()));
             read.push(quote! {
                 #pat #cond => {
-                    ::rugby_arch::mem::Memory::read(&self.#name, #addr)
+                    ::asoboy_arch::mem::Memory::read(&self.#name, #addr)
                 }
             });
             write.push(quote! {
                 #pat #cond => {
-                    ::rugby_arch::mem::Memory::write(&mut self.#name, #addr, data)
+                    ::asoboy_arch::mem::Memory::write(&mut self.#name, #addr, data)
                 }
             });
         }
@@ -97,18 +97,18 @@ fn expand(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
     };
     Ok(quote! {
         #[automatically_derived]
-        impl ::rugby_arch::mem::Memory for #name {
-            fn read(&self, addr: u16) -> ::rugby_arch::mem::Result<u8> {
+        impl ::asoboy_arch::mem::Memory for #name {
+            fn read(&self, addr: u16) -> ::asoboy_arch::mem::Result<u8> {
                 match addr {
                     #(#read)*
-                    _ => Err(::rugby_arch::mem::Error::Range),
+                    _ => Err(::asoboy_arch::mem::Error::Range),
                 }
             }
 
-            fn write(&mut self, addr: u16, #data: u8) -> ::rugby_arch::mem::Result<()> {
+            fn write(&mut self, addr: u16, #data: u8) -> ::asoboy_arch::mem::Result<()> {
                 match addr {
                     #(#write)*
-                    _ => Err(::rugby_arch::mem::Error::Range),
+                    _ => Err(::asoboy_arch::mem::Error::Range),
                 }
             }
         }

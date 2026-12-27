@@ -47,7 +47,7 @@ pub mod cfg {
 
     /// Generate configuration file.
     pub fn r#gen(mut buf: impl Write) -> Result<()> {
-        buf.write_all(include_str!("../../../rugby.toml").as_bytes())
+        buf.write_all(include_str!("../../../asoboy.toml").as_bytes())
             .context("could not generate config file")
             .map_err(Into::into)
     }

@@ -2,8 +2,8 @@
 
 use std::fmt::{Debug, Display};
 
+use asoboy_arch::Block;
 use log::trace;
-use rugby_arch::Block;
 
 use self::exec::Exec;
 use super::{Cpu, Ime, Status};
@@ -139,7 +139,7 @@ impl From<Interrupt> for Instruction {
 
 /// Helper functions.
 mod help {
-    use rugby_arch::reg::Register;
+    use asoboy_arch::reg::Register;
 
     use super::Cpu;
 

@@ -1,4 +1,4 @@
-# [rugby-web][website]
+# [asoboy-web][website]
 
 [![bun runtime][bun.badge]][bun.hyper]
 [![lit element][lit.badge]][lit.hyper]
@@ -16,7 +16,7 @@ be hosted as static files (no server code). It supports uploading games from a
 file, which persist locally as temporary storage (similar to cookies). You can
 play use it live [here][website].
 
-[website]: https://rugby.zakhary.dev
+[website]: https://asoboy.zakhary.dev
 
 ## Build
 
@@ -25,7 +25,7 @@ dependencies. Afterwards, the application can be built with `bun run build`.
 
 > [!NOTE]
 >
-> The build scripts will automatically compile [`rugby-wasm`](../../bind/wasm).
+> The build scripts will automatically compile [`asoboy-wasm`](../../bind/wasm).
 
 ### Development
 

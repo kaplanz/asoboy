@@ -1,9 +1,9 @@
 {
-  "name": "rugby-wasm",
+  "name": "asoboy-wasm",
   "type": "module",
   "private": true,
-  "main": "pkg/rugby.js",
-  "types": "pkg/rugby.d.ts",
+  "main": "pkg/asoboy.js",
+  "types": "pkg/asoboy.d.ts",
   "scripts": {
     "prepare": "bun run build",
     "build": "wasm-pack build"

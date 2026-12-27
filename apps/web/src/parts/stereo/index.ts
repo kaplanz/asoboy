@@ -1,7 +1,6 @@
+import type { Chiptune } from "asoboy-wasm";
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
-
-import type { Chiptune } from "rugby-wasm";
 
 import worklet from "./worklet.js?raw";
 

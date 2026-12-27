@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "prebuild": "bun run -Frugby-web build",
+    "prebuild": "bun run -Fasoboy-web build",
     "predev": "bun run prebuild",
     "build": "eleventy",
     "start": "eleventy --serve --quiet",
@@ -12,13 +12,13 @@
   "dependencies": {
     "@11ty/eleventy": "^3.0.0",
     "@mdit/plugin-tasklist": "^0.23.2",
+    "asoboy-web": "workspace:*",
     "htmlnano": "^3.0.0",
     "lightningcss": "^1.30.2",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.2.0",
     "markdown-it-deflist": "^3.0.0",
     "markdown-it-github-alerts": "^1.0.0",
-    "markdown-it-inline-footnotes": "workspace:*",
-    "rugby-web": "workspace:*"
+    "markdown-it-inline-footnotes": "workspace:*"
   }
 }

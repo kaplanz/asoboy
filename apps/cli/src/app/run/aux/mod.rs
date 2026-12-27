@@ -4,9 +4,9 @@ use std::thread;
 use std::time::Duration;
 
 use anyhow::{Result, anyhow};
+use asoboy::api::audio::Sample;
+use asoboy::core::dmg;
 use log::debug;
-use rugby::api::audio::Sample;
-use rugby::core::dmg;
 
 use crate::app;
 use crate::exe::run::Cli;

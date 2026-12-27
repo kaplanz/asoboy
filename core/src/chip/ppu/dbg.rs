@@ -1,7 +1,7 @@
 //! Debugging the [PPU](super).
 
+use asoboy_arch::mem::Memory;
 use itertools::Itertools;
-use rugby_arch::mem::Memory;
 
 use super::meta::{Layer, Meta, Pixel, Tile};
 use super::{Color, Ppu};

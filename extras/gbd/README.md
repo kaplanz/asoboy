@@ -1,7 +1,7 @@
-# rugby-gbd
+# asoboy-gbd
 
 The Game Boy Debugger, or GBD (a play on GDB, the GNU Debugger), is a debugging
-framework for the `rugby` emulator. It provides an interactive command-line
+framework for the `asoboy` emulator. It provides an interactive command-line
 debugging interface similar to its inspiration. When active, emulation will be
 paused, and commands can be provided at the prompt.
 

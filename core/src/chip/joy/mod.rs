@@ -3,10 +3,10 @@
 use std::collections::HashSet;
 use std::ops::BitOr;
 
+use asoboy_arch::mem::Memory;
+use asoboy_arch::reg::Register;
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::mem::Memory;
-use rugby_arch::reg::Register;
-use rugby_arch::{Block, Shared};
 
 use super::irq::{self, Interrupt};
 use crate::api::input::{Event, Input as Api, State};
@@ -137,11 +137,11 @@ impl Block for Control {
 }
 
 impl Memory for Control {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }

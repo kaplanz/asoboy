@@ -1,7 +1,7 @@
 //! Environment variable names.
 
 /// Configuration file.
-pub const CFG: &str = "RUGBY_CFG";
+pub const CFG: &str = "ASOBOY_CFG";
 
 /// Logging level.
-pub const LOG: &str = "RUGBY_LOG";
+pub const LOG: &str = "ASOBOY_LOG";

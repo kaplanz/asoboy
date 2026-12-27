@@ -1,4 +1,4 @@
-use rugby_arch::Block;
+use asoboy_arch::Block;
 
 use super::{Cpu, Exec, Instruction, Status};
 

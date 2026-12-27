@@ -3,9 +3,9 @@
 use std::collections::HashSet;
 use std::marker::PhantomData;
 
+use asoboy::api::input::{Event, State};
 pub use minifb::Key;
 use minifb::{Result, Scale, ScaleMode, WindowOptions};
-use rugby::api::input::{Event, State};
 
 /// Color value of an individual pixel.
 pub type Pixel = u32;

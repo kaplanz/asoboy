@@ -1,4 +1,4 @@
-Welcome to the iOS port of Rugby, my Game Boy emulator core. This project has
+Welcome to the iOS port of Asoboy, my Game Boy emulator core. This project has
 been in development for over five years, and it's exciting to be so close to
 release.
 
@@ -15,7 +15,7 @@ FEATURES
 • Fully open source and permissively licensed.
 
 This is an early preview build and not yet feature-complete. By joining the
-TestFlight, you'll help identify bugs and provide feedback to make Rugby the
+TestFlight, you'll help identify bugs and provide feedback to make Asoboy the
 best it can be.
 
 Thank you for testing!

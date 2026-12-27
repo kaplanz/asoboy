@@ -94,9 +94,9 @@ pub mod data {
     pub mod audio {
         use std::sync::OnceLock;
 
+        use asoboy::api::audio::Sample;
         use log::debug;
         use parking_lot::Mutex;
-        use rugby::api::audio::Sample;
 
         use crate::app::run::aux::Stream;
 
@@ -154,8 +154,8 @@ pub mod data {
         /// Graphics debug windows.
         #[cfg(feature = "gfx")]
         pub mod gfx {
+            use asoboy::core::chip::ppu;
             use parking_lot::Mutex;
-            use rugby::core::chip::ppu;
 
             /// Debug graphics.
             static FRAME: Mutex<Option<ppu::dbg::Debug>> = Mutex::new(None);
@@ -178,9 +178,9 @@ pub mod data {
 
     /// Input state.
     pub mod input {
+        use asoboy::api::input::Event;
+        use asoboy::core::dmg::soc::joy::Button;
         use parking_lot::Mutex;
-        use rugby::api::input::Event;
-        use rugby::core::dmg::soc::joy::Button;
 
         /// Input queue.
         static INPUT: Mutex<Vec<Event<Button>>> = Mutex::new(Vec::new());
@@ -204,8 +204,8 @@ pub mod data {
 
     /// Video state.
     pub mod video {
+        use asoboy::core::chip::ppu::Frame;
         use parking_lot::Mutex;
-        use rugby::core::chip::ppu::Frame;
 
         /// Video framebuffer.
         static FRAME: Mutex<Option<Frame>> = Mutex::new(None);

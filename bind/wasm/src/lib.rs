@@ -1,6 +1,6 @@
-//! WebAssembly bindings for `rugby`.
+//! WebAssembly bindings for `asoboy`.
 //!
-//! This crate compiles to a `cdylib` and is packaged for WASM as `rugby-wasm`
+//! This crate compiles to a `cdylib` and is packaged for WASM as `asoboy-wasm`
 //! via `[wasm-bindgen]`. It exposes the core emulator API to JavaScript on
 //! browsers.
 //!

@@ -1,4 +1,4 @@
-use rugby_arch::reg::Register;
+use asoboy_arch::reg::Register;
 
 use super::Ppu;
 use super::fifo::Fifo;

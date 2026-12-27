@@ -1,4 +1,4 @@
-# rugby-cli
+# asoboy-cli
 
 [![supports Linux][nix.badge]](#)
 [![supports macOS][mac.badge]](#)
@@ -14,14 +14,14 @@ main features, including a full interactive debugger.
 
 ## Build
 
-Invoke `cargo build --release -prugby-cli` from anywhere within the repository
+Invoke `cargo build --release -pasoboy-cli` from anywhere within the repository
 to build this frontend.
 
 ## Usage
 
 ### Commands
 
-As a single-binary application, `rugby` provides several useful commands
+As a single-binary application, `asoboy` provides several useful commands
 (outlined below). To see usage information, run the executable with the `-h`
 flag (use `--help` for more detailed descriptions).
 
@@ -50,7 +50,7 @@ console. Currently implements the following subcommands:
 > e.g.:
 >
 > ```
-> rugby gen cfg > ~/.config/rugby/config.toml
+> asoboy gen cfg > ~/.config/asoboy/config.toml
 > ```
 
 #### `help`
@@ -63,8 +63,8 @@ the alias `man`.
 When run, the program will load persistent configuration options from the first
 file found according to following precedence rules:
 1. Command-line option `--config=<PATH>`.
-1. Environment variable `RUGBY_CFG`.
-1. Default path `$XDG_CONFIG_HOME/rugby/config.toml`.
+1. Environment variable `ASOBOY_CFG`.
+1. Default path `$XDG_CONFIG_HOME/asoboy/config.toml`.
 
 When options are specified in multiple locations, they will be applied with the
 following precedence: cli > env > file. This means these options may be
@@ -74,20 +74,20 @@ Any relative paths specified in this file are resolved relative to this file's
 parent directory. Use `--config` on the command-line to provide an alternate
 location for this file.
 
-The default configuration could either be found [here](./rugby.toml), or
+The default configuration could either be found [here](./asoboy.toml), or
 generated with:
 
 ```
-rugby gen cfg
+asoboy gen cfg
 ```
 
 > [!NOTE]
 >
-> Configuration options are [documented](/extras/cfg/README.md) in the `rugby-cfg` crate.
+> Configuration options are [documented](/extras/cfg/README.md) in the `asoboy-cfg` crate.
 
 ### Debugging
 
-If `rugby` is launched with `-i/--gbd`, the program will instead present the
+If `asoboy` is launched with `-i/--gbd`, the program will instead present the
 Game Boy Debugger (GBD) prompt after initialization. In this mode, commands can
 be run to control and monitor execution of the console. While running with GBD
 enabled, CTRL-C could be used to interrupt emulation and present the prompt.

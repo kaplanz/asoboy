@@ -1,7 +1,6 @@
+import type { Button as Kind } from "asoboy-wasm";
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
-
-import type { Button as Kind } from "rugby-wasm";
 
 @customElement("gb-button")
 export class Button extends LitElement {

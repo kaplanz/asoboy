@@ -1,9 +1,9 @@
 //! Direct memory access.
 
+use asoboy_arch::mem::Memory;
+use asoboy_arch::reg::Register;
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::mem::Memory;
-use rugby_arch::reg::Register;
-use rugby_arch::{Block, Shared};
 
 pub use super::ppu::Oam;
 use crate::dmg::bus;
@@ -99,11 +99,11 @@ impl Block for Control {
 }
 
 impl Memory for Control {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }
@@ -142,7 +142,7 @@ pub struct Gate {
 }
 
 impl Memory for Gate {
-    fn read(&self, addr: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, addr: u16) -> asoboy_arch::mem::Result<u8> {
         if self.reg.borrow().blocking() {
             // Blocked during transfer
             Ok(0xff)
@@ -151,7 +151,7 @@ impl Memory for Gate {
         }
     }
 
-    fn write(&mut self, addr: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, addr: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         if self.reg.borrow().blocking() {
             // Dropped during transfer
             Ok(())

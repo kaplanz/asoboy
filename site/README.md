@@ -1,6 +1,6 @@
 # site
 
-Homepage website for Rugby. Built with [Eleventy][11ty].
+Homepage website for Asoboy. Built with [Eleventy][11ty].
 
 [11ty]: https://www.11ty.dev
 

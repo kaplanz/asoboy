@@ -1,8 +1,8 @@
 //! Video processor.
 
-use rugby_arch::mem::{Memory, Ram};
-use rugby_arch::reg::{Port, Register};
-use rugby_arch::{Block, Shared};
+use asoboy_arch::mem::{Memory, Ram};
+use asoboy_arch::reg::{Port, Register};
+use asoboy_arch::{Block, Shared};
 
 use self::exec::hblank::HBlank;
 use self::exec::vblank::VBlank;

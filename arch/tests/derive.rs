@@ -1,5 +1,5 @@
-use rugby_arch::Shared;
-use rugby_arch::mem::{Error, Memory, Ram};
+use asoboy_arch::Shared;
+use asoboy_arch::mem::{Error, Memory, Ram};
 
 /// Sample memory map.
 #[derive(Debug)]
@@ -111,11 +111,11 @@ impl Overlay {
 }
 
 impl Memory for Overlay {
-    fn read(&self, addr: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, addr: u16) -> asoboy_arch::mem::Result<u8> {
         self.mem.read(addr)
     }
 
-    fn write(&mut self, addr: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, addr: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.mem.write(addr, data)
     }
 }

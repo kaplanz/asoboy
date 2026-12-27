@@ -28,7 +28,7 @@ pub struct Boot {
     /// Path to the boot ROM image.
     ///
     /// Relative paths are resolved relative to the application's data directory
-    /// (`$XDG_DATA_HOME/rugby`), typically `~/.local/share/rugby/`. Absolute
+    /// (`$XDG_DATA_HOME/asoboy`), typically `~/.local/share/asoboy/`. Absolute
     /// paths are used as-is.
     ///
     /// If the path to the image file is specified within the configuration, it

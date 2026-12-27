@@ -1,6 +1,6 @@
 //! Audio API.
 
-use rugby::api::audio::{Audio, Chiptune, Sample};
+use asoboy::api::audio::{Audio, Chiptune, Sample};
 
 use super::GameBoy;
 
@@ -31,7 +31,7 @@ impl GameBoy {
 
 /// Rich audio sample.
 ///
-/// See [`rugby::api::audio::Chiptune`]
+/// See [`asoboy::api::audio::Chiptune`]
 #[uniffi::remote(Record)]
 pub struct Chiptune {
     /// Master volume.
@@ -50,7 +50,7 @@ pub struct Chiptune {
 
 /// Audio sample.
 ///
-/// See [`rugby::api::audio::Sample`]
+/// See [`asoboy::api::audio::Sample`]
 #[uniffi::remote(Record)]
 pub struct Sample {
     /// Left channel.

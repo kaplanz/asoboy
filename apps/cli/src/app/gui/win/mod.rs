@@ -1,6 +1,6 @@
 //! Video frontend.
 
-use rugby::core::chip::ppu;
+use asoboy::core::chip::ppu;
 
 mod imp;
 

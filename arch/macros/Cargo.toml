@@ -1,5 +1,5 @@
 [package]
-name = "rugby-arch-macros"
+name = "asoboy-arch-macros"
 version = "0.1.0"
 authors = { workspace = true }
 edition = "2024"

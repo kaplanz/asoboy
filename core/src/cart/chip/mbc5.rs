@@ -1,7 +1,7 @@
+use asoboy_arch::mem::{Error, Memory, Result};
+use asoboy_arch::reg::Register;
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::mem::{Error, Memory, Result};
-use rugby_arch::reg::Register;
-use rugby_arch::{Block, Shared};
 
 use super::{Data, Device, Mbc};
 

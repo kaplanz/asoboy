@@ -3,8 +3,8 @@
 # --------------------
 
 # Package
-CRATE ?= rugby
-XCODE ?= RugbyKit
+CRATE ?= asoboy
+XCODE ?= AsoboyKit
 
 
 # --------------------

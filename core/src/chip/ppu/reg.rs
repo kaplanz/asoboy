@@ -2,9 +2,9 @@
 
 #![expect(clippy::doc_markdown)]
 
+use asoboy_arch::mem::Memory;
+use asoboy_arch::reg::Register;
 use bitfield_struct::bitfield;
-use rugby_arch::mem::Memory;
-use rugby_arch::reg::Register;
 
 /// `LCDC`: LCD control register.
 ///
@@ -52,11 +52,11 @@ pub struct Lcdc {
 }
 
 impl Memory for Lcdc {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }
@@ -115,11 +115,11 @@ pub struct Stat {
 }
 
 impl Memory for Stat {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }
@@ -172,11 +172,11 @@ pub struct Pal {
 }
 
 impl Memory for Pal {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }
@@ -205,11 +205,11 @@ pub type Scx = u8;
 pub struct Ly(u8);
 
 impl Memory for Ly {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, _: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, _: u8) -> asoboy_arch::mem::Result<()> {
         Ok(())
     }
 }

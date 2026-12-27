@@ -2,10 +2,10 @@
 
 use std::fmt::Display;
 
+use asoboy_arch::mem::Memory;
+use asoboy_arch::reg::{Port, Register as _};
+use asoboy_arch::{Block, Shared};
 use log::trace;
-use rugby_arch::mem::Memory;
-use rugby_arch::reg::{Port, Register as _};
-use rugby_arch::{Block, Shared};
 
 /// Interrupt source.
 ///
@@ -227,17 +227,17 @@ impl Flag {
 }
 
 impl Memory for Flag {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }
 }
 
-impl rugby_arch::reg::Register for Flag {
+impl asoboy_arch::reg::Register for Flag {
     type Value = u8;
 
     fn load(&self) -> Self::Value {

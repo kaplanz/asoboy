@@ -1,6 +1,6 @@
 //! Sharp LR35902.
 
-use rugby_arch::{Block, Shared};
+use asoboy_arch::{Block, Shared};
 
 use super::pcb::{Vram, Wram};
 use super::{boot, bus};

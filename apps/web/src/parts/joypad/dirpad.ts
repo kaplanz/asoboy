@@ -1,7 +1,6 @@
+import { Button as Kind } from "asoboy-wasm";
 import { css, html, svg } from "lit";
 import { customElement } from "lit/decorators.js";
-
-import { Button as Kind } from "rugby-wasm";
 
 import { Button } from "./button";
 

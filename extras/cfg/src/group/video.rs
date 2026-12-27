@@ -1,7 +1,7 @@
 //! Video options.
 
+use asoboy_pal as pal;
 use merge::Merge;
-use rugby_pal as pal;
 
 /// Video options.
 #[derive(Debug, Default, Merge)]

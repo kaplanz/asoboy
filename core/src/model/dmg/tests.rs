@@ -1,5 +1,5 @@
-use rugby_arch::mem::Memory;
-use rugby_arch::reg::Port;
+use asoboy_arch::mem::Memory;
+use asoboy_arch::reg::Port;
 
 use self::boot::Boot;
 use self::soc::irq::Irq;

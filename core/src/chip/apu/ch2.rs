@@ -2,8 +2,8 @@
 
 use std::ops::BitAnd;
 
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::{Block, Shared};
 
 pub use super::ch1::WAVE;
 pub use super::reg::{Nr21, Nr22, Nr23, Nr24};

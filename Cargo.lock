@@ -198,6 +198,156 @@ dependencies = [
 ]
 
 [[package]]
+name = "asoboy"
+version = "0.1.0"
+dependencies = [
+ "asoboy",
+ "asoboy-arch",
+ "asoboy-cfg",
+ "asoboy-core",
+ "asoboy-gbd",
+ "asoboy-pal",
+ "png",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "asoboy-arch"
+version = "0.1.0"
+dependencies = [
+ "asoboy-arch-macros",
+ "rand",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "asoboy-arch-macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+]
+
+[[package]]
+name = "asoboy-cfg"
+version = "0.1.0"
+dependencies = [
+ "asoboy-core",
+ "asoboy-pal",
+ "clap",
+ "facet",
+ "merge",
+ "parse-display",
+ "serde",
+ "thiserror 2.0.19",
+ "toml",
+]
+
+[[package]]
+name = "asoboy-cli"
+version = "0.1.0"
+dependencies = [
+ "advise",
+ "annotate-snippets",
+ "anyhow",
+ "asoboy",
+ "bfmt",
+ "clap",
+ "clap-verbosity-flag",
+ "clap_complete",
+ "clap_mangen",
+ "constcat",
+ "ctrlc",
+ "either",
+ "facet-json",
+ "log",
+ "merge",
+ "minifb",
+ "num_enum",
+ "parking_lot",
+ "prettydiff",
+ "ringbuf",
+ "rubato",
+ "rustyline",
+ "supports-color",
+ "sysexits",
+ "tempfile",
+ "thiserror 2.0.19",
+ "tinyaudio",
+ "tracing-subscriber",
+ "xdir",
+]
+
+[[package]]
+name = "asoboy-core"
+version = "0.1.0"
+dependencies = [
+ "asoboy-arch",
+ "bfmt",
+ "bitfield-struct",
+ "facet",
+ "hexd",
+ "itertools 0.15.0",
+ "log",
+ "serde",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "asoboy-gbd"
+version = "0.1.0"
+dependencies = [
+ "advise",
+ "asoboy-arch",
+ "asoboy-core",
+ "bfmt",
+ "bytecount",
+ "displaydoc",
+ "hexd",
+ "indexmap 2.14.0",
+ "itertools 0.15.0",
+ "log",
+ "num",
+ "orng",
+ "pest",
+ "pest_derive",
+ "png",
+ "thiserror 2.0.19",
+]
+
+[[package]]
+name = "asoboy-pal"
+version = "0.1.0"
+dependencies = [
+ "chex",
+ "facet",
+ "serde",
+]
+
+[[package]]
+name = "asoboy-swift"
+version = "0.1.0"
+dependencies = [
+ "asoboy",
+ "log",
+ "parking_lot",
+ "thiserror 2.0.19",
+ "uniffi",
+]
+
+[[package]]
+name = "asoboy-wasm"
+version = "0.1.0"
+dependencies = [
+ "asoboy",
+ "console_log",
+ "getrandom 0.4.3",
+ "js-sys",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "audio-core"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1332,10 +1482,10 @@ dependencies = [
 name = "libretro"
 version = "0.1.0"
 dependencies = [
+ "asoboy",
  "constcat",
  "log",
  "parking_lot",
- "rugby",
 ]
 
 [[package]]
@@ -2111,156 +2261,6 @@ dependencies = [
  "realfft",
  "visibility",
  "windowfunctions",
-]
-
-[[package]]
-name = "rugby"
-version = "0.1.0"
-dependencies = [
- "png",
- "rugby",
- "rugby-arch",
- "rugby-cfg",
- "rugby-core",
- "rugby-gbd",
- "rugby-pal",
- "thiserror 2.0.19",
-]
-
-[[package]]
-name = "rugby-arch"
-version = "0.1.0"
-dependencies = [
- "rand",
- "rugby-arch-macros",
- "thiserror 2.0.19",
-]
-
-[[package]]
-name = "rugby-arch-macros"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.3",
-]
-
-[[package]]
-name = "rugby-cfg"
-version = "0.1.0"
-dependencies = [
- "clap",
- "facet",
- "merge",
- "parse-display",
- "rugby-core",
- "rugby-pal",
- "serde",
- "thiserror 2.0.19",
- "toml",
-]
-
-[[package]]
-name = "rugby-cli"
-version = "0.1.0"
-dependencies = [
- "advise",
- "annotate-snippets",
- "anyhow",
- "bfmt",
- "clap",
- "clap-verbosity-flag",
- "clap_complete",
- "clap_mangen",
- "constcat",
- "ctrlc",
- "either",
- "facet-json",
- "log",
- "merge",
- "minifb",
- "num_enum",
- "parking_lot",
- "prettydiff",
- "ringbuf",
- "rubato",
- "rugby",
- "rustyline",
- "supports-color",
- "sysexits",
- "tempfile",
- "thiserror 2.0.19",
- "tinyaudio",
- "tracing-subscriber",
- "xdir",
-]
-
-[[package]]
-name = "rugby-core"
-version = "0.1.0"
-dependencies = [
- "bfmt",
- "bitfield-struct",
- "facet",
- "hexd",
- "itertools 0.15.0",
- "log",
- "rugby-arch",
- "serde",
- "thiserror 2.0.19",
-]
-
-[[package]]
-name = "rugby-gbd"
-version = "0.1.0"
-dependencies = [
- "advise",
- "bfmt",
- "bytecount",
- "displaydoc",
- "hexd",
- "indexmap 2.14.0",
- "itertools 0.15.0",
- "log",
- "num",
- "orng",
- "pest",
- "pest_derive",
- "png",
- "rugby-arch",
- "rugby-core",
- "thiserror 2.0.19",
-]
-
-[[package]]
-name = "rugby-pal"
-version = "0.1.0"
-dependencies = [
- "chex",
- "facet",
- "serde",
-]
-
-[[package]]
-name = "rugby-swift"
-version = "0.1.0"
-dependencies = [
- "log",
- "parking_lot",
- "rugby",
- "thiserror 2.0.19",
- "uniffi",
-]
-
-[[package]]
-name = "rugby-wasm"
-version = "0.1.0"
-dependencies = [
- "console_log",
- "getrandom 0.4.3",
- "js-sys",
- "rugby",
- "wasm-bindgen",
 ]
 
 [[package]]

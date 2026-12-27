@@ -12,8 +12,8 @@
 
 use std::io;
 
-use rugby_arch::mem::{self, Memory};
-use rugby_arch::{Block, Shared};
+use asoboy_arch::mem::{self, Memory};
+use asoboy_arch::{Block, Shared};
 
 use self::chip::Chip;
 use self::head::parts::Board;

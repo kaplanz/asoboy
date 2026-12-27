@@ -1,9 +1,9 @@
 //! Timer registers.
 
+use asoboy_arch::mem::Memory;
+use asoboy_arch::reg::Register;
 use bitfield_struct::bitfield;
 use log::debug;
-use rugby_arch::mem::Memory;
-use rugby_arch::reg::Register;
 
 /// Divider register.
 #[derive(Debug, Default)]
@@ -31,11 +31,11 @@ impl Div {
 }
 
 impl Memory for Div {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }
@@ -116,11 +116,11 @@ impl Tima {
 }
 
 impl Memory for Tima {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }
@@ -191,11 +191,11 @@ impl Tac {
 }
 
 impl Memory for Tac {
-    fn read(&self, _: u16) -> rugby_arch::mem::Result<u8> {
+    fn read(&self, _: u16) -> asoboy_arch::mem::Result<u8> {
         Ok(self.load())
     }
 
-    fn write(&mut self, _: u16, data: u8) -> rugby_arch::mem::Result<()> {
+    fn write(&mut self, _: u16, data: u8) -> asoboy_arch::mem::Result<()> {
         self.store(data);
         Ok(())
     }

@@ -1,9 +1,9 @@
 //! DMG-01 motherboard.
 
+use asoboy_arch::mem::Ram;
+use asoboy_arch::reg::Register;
+use asoboy_arch::{Block, Shared};
 use log::warn;
-use rugby_arch::mem::Ram;
-use rugby_arch::reg::Register;
-use rugby_arch::{Block, Shared};
 
 use super::soc::SoC;
 use crate::cart;

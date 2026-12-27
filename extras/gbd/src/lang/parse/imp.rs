@@ -3,12 +3,12 @@ use std::ops::RangeInclusive;
 use std::panic;
 use std::path::PathBuf;
 
+use asoboy_core::chip::{apu, cpu, irq, ppu, sio, tma};
 use log::trace;
 use num::traits::{WrappingAdd, WrappingSub};
 use num::{Bounded, Integer};
 use orng::Orange;
 use pest::iterators::Pair;
-use rugby_core::chip::{apu, cpu, irq, ppu, sio, tma};
 
 use super::{Command, Keyword, Result, Rule, Select, Serial, Tick, Value};
 

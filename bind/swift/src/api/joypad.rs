@@ -1,7 +1,7 @@
 //! Joypad API.
 
-use rugby::api::input::{Input, State};
-use rugby::core::dmg::soc::joy::Button;
+use asoboy::api::input::{Input, State};
+use asoboy::core::dmg::soc::joy::Button;
 
 use super::GameBoy;
 
@@ -28,7 +28,7 @@ impl GameBoy {
 
 /// Joypad inputs.
 ///
-/// See [`rugby::core::dmg::Button`].
+/// See [`asoboy::core::dmg::Button`].
 #[uniffi::remote(Enum)]
 pub enum Button {
     A,

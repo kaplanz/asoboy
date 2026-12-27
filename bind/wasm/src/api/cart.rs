@@ -1,6 +1,6 @@
 //! Cartridge API.
 
-use rugby::core::cart;
+use asoboy::core::cart;
 use wasm_bindgen::prelude::*;
 
 use super::GameBoy;

@@ -1,5 +1,5 @@
 [package]
-name = "rugby-core"
+name = "asoboy-core"
 version = { workspace = true }
 authors = { workspace = true }
 edition = "2024"
@@ -10,13 +10,13 @@ publish = false
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
+asoboy-arch = { workspace = true }
 bfmt = { workspace = true }
 bitfield-struct = "0.13.0"
 facet = { workspace = true, optional = true }
 hexd = { workspace = true }
 itertools = { workspace = true, optional = true }
 log = { workspace = true }
-rugby-arch = { workspace = true }
 serde = { workspace = true, optional = true }
 thiserror = { workspace = true }
 

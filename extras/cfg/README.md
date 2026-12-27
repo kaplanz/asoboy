@@ -1,7 +1,7 @@
-# rugby-cfg
+# asoboy-cfg
 
 This library contains (de)serializable configuration schema usable by various
-`rugby` frontends. This is intended to allow for configuration files to be
+`asoboy` frontends. This is intended to allow for configuration files to be
 shared between frontends enabling consistent behaviour throughout.
 
 ## Hierarchy

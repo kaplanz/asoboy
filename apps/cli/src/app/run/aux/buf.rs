@@ -1,5 +1,6 @@
 //! Audio sample buffers.
 
+use asoboy::api::audio::Sample;
 use ringbuf::HeapRb as Ring;
 use ringbuf::traits::{Consumer, Observer, Producer};
 use rubato::audioadapter_buffers::direct::SequentialSliceOfVecs;
@@ -11,7 +12,6 @@ use rubato::{
     SincInterpolationType,
     WindowFunction,
 };
-use rugby::api::audio::Sample;
 
 /// Audio latency maximum (in milliseconds).
 const DELAY: usize = super::LATENCY;

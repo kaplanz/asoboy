@@ -1,8 +1,8 @@
-//! libretro frontend for `rugby`.
+//! libretro frontend for `asoboy`.
 //!
 //! This crate implements the [libretro] API as a `cdylib`, producing the
 //! `retro` shared library that any libretro-compatible frontend (such as
-//! RetroArch) can load to run Game Boy ROMs through `rugby`.
+//! RetroArch) can load to run Game Boy ROMs through `asoboy`.
 //!
 //! This crate is not intended for use as a Rust library dependency.
 //!
@@ -24,17 +24,17 @@ use std::ffi::CStr;
 use std::ops::{Deref, DerefMut};
 use std::ptr;
 
+use asoboy::api::audio::{Audio, Sample};
+use asoboy::api::input::{Input, State};
+use asoboy::api::video::Video;
+use asoboy::arch::Block;
+use asoboy::core::cart::Cartridge;
+use asoboy::core::chip::ppu::{self as ppu, LCD};
+use asoboy::core::dmg::GameBoy;
+use asoboy::core::dmg::soc::joy::Button;
 use constcat::concat;
 use log::{error, info, warn};
 use parking_lot::Mutex;
-use rugby::api::audio::{Audio, Sample};
-use rugby::api::input::{Input, State};
-use rugby::api::video::Video;
-use rugby::arch::Block;
-use rugby::core::cart::Cartridge;
-use rugby::core::chip::ppu::{self as ppu, LCD};
-use rugby::core::dmg::GameBoy;
-use rugby::core::dmg::soc::joy::Button;
 
 pub mod def;
 #[rustfmt::skip]
@@ -186,7 +186,7 @@ pub struct retro_system_info {
 //
 // SAFETY: `NUL` byte is manually inserted
 const NAME: &CStr =
-    unsafe { CStr::from_bytes_with_nul_unchecked(concat!(rugby::NAME, '\0').as_bytes()) };
+    unsafe { CStr::from_bytes_with_nul_unchecked(concat!(asoboy::NAME, '\0').as_bytes()) };
 
 /// Library version string.
 //
@@ -748,7 +748,7 @@ pub extern "C" fn retro_run() {
         // Apply palette to frame
         let frame: Box<[u32]> = frame
             .iter()
-            .map(|&pix| rugby::pal::MONO[pix as usize].into())
+            .map(|&pix| asoboy::pal::MONO[pix as usize].into())
             .collect();
         // Video frame callback
         draw(

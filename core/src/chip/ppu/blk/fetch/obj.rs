@@ -1,4 +1,4 @@
-use rugby_arch::Block;
+use asoboy_arch::Block;
 
 use super::meta::{Layer, Row, Sprite};
 use super::{Fifo, Ppu, Step};
@@ -47,8 +47,8 @@ impl Block for Fetcher {
 
 /// Execution steps.
 pub(super) mod exec {
+    use asoboy_arch::reg::Register;
     use log::trace;
-    use rugby_arch::reg::Register;
 
     use super::{Fetcher, Ppu, Row, Sprite, Step};
 

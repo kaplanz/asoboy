@@ -1,5 +1,5 @@
+use asoboy_arch::reg::Register;
 use ppu::{LCD, Ppu};
-use rugby_arch::reg::Register;
 
 use self::draw::Draw;
 use self::hblank::HBlank;

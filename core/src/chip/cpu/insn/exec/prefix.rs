@@ -1,5 +1,5 @@
+use asoboy_arch::reg::Register;
 use log::debug;
-use rugby_arch::reg::Register;
 
 use super::{Cpu, Exec, Instruction};
 

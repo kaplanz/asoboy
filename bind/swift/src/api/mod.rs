@@ -1,8 +1,8 @@
 //! Emulator API.
 
+use asoboy::arch::Block;
+use asoboy::core::dmg;
 use parking_lot::RwLock;
-use rugby::arch::Block;
-use rugby::core::dmg;
 
 use crate::Result;
 

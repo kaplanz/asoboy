@@ -55,11 +55,11 @@ This Policy may occasionally be amended or updated. Any modifications will take
 effect immediately upon publication in either:
 
 1. The Software's repository as `PRIVACY.md`; or
-2. The Software's website, available at: https://rugby.zakhary.dev/privacy.
+2. The Software's website, available at: https://asoboy.zakhary.dev/privacy.
 
 Continued use of the Software constitutes acceptance of the revised Policy.
 
 ## Contact
 
 For questions or concerns regarding this Policy, please contact the developer
-at: [`rugby@zakhary.dev`](mailto:rugby@zakhary.dev)
+at: [`asoboy@zakhary.dev`](mailto:asoboy@zakhary.dev)

@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 
-use rugby::cfg::types::{model, speed};
+use asoboy::cfg::types::{model, speed};
 
 use super::NAME;
 use crate::cli::Settings;

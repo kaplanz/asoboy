@@ -1,7 +1,7 @@
-use rugby::api::video::Video;
-use rugby::arch::Block;
-use rugby::core::cart::Cartridge;
-use rugby::core::dmg::GameBoy;
+use asoboy::api::video::Video;
+use asoboy::arch::Block;
+use asoboy::core::cart::Cartridge;
+use asoboy::core::dmg::GameBoy;
 
 mod common;
 

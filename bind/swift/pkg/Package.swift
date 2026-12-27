@@ -6,7 +6,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "rugby",
+    name: "asoboy",
     platforms: [
         .iOS(.v26),
         .macOS(.v26),
@@ -15,8 +15,8 @@ let package = Package(
         // Products define the executables and libraries a package produces,
         // making them visible to other packages.
         .library(
-            name: "RugbyKit",
-            targets: ["RugbyKit"],
+            name: "AsoboyKit",
+            targets: ["AsoboyKit"],
         ),
     ],
     targets: [
@@ -26,16 +26,16 @@ let package = Package(
         // Targets can depend on other targets in this package and products from
         // dependencies.
         .target(
-            name: "RugbyKit",
+            name: "AsoboyKit",
             dependencies: [
-                .target(name: "rugbyFFI"),
+                .target(name: "asoboyFFI"),
             ],
         ),
         .binaryTarget(
-            name: "rugbyFFI",
+            name: "asoboyFFI",
             // Swift packages importing this locally will not be able to import
             // the Rust core unless you use a relative path.
-            path: "./RugbyKit.xcframework"
+            path: "./AsoboyKit.xcframework"
         ),
     ]
 )

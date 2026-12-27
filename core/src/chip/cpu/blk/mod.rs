@@ -4,7 +4,7 @@
 //! units, each usable at most once per M-cycle, and the port through
 //! which the core drives the bus.
 
-use rugby_arch::Block;
+use asoboy_arch::Block;
 
 mod alu;
 mod bus;

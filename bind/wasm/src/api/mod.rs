@@ -1,7 +1,7 @@
 //! Emulator API.
 
-use rugby::arch::Block;
-use rugby::core::dmg;
+use asoboy::arch::Block;
+use asoboy::core::dmg;
 use wasm_bindgen::prelude::*;
 
 pub mod audio;

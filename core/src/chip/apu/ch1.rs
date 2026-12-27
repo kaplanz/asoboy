@@ -2,8 +2,8 @@
 
 use std::ops::BitAnd;
 
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::{Block, Shared};
 
 pub use super::{Nr10, Nr11, Nr12, Nr13, Nr14};
 

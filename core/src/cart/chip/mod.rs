@@ -7,9 +7,9 @@
 use std::fmt::Debug;
 use std::io;
 
+use asoboy_arch::mem::{self, Memory};
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::mem::{self, Memory};
-use rugby_arch::{Block, Shared};
 
 use super::{Board, Error, Header, Result};
 

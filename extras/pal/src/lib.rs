@@ -1,4 +1,4 @@
-//! DMG color palettes for `rugby`.
+//! DMG color palettes for `asoboy`.
 //!
 //! The DMG model Game Boy renders graphics using a 2-bit indexed palette,
 //! mapping four shades (0-3) to display colors. This crate provides the
@@ -11,7 +11,7 @@
 //! # Examples
 //!
 //! ```
-//! use rugby_pal::{Palette, AUTUMN_CHILL};
+//! use asoboy_pal::{Palette, AUTUMN_CHILL};
 //!
 //! // Index a preset palette to get the color for shade 0 (lightest)
 //! let lightest = AUTUMN_CHILL[0];

@@ -1,12 +1,12 @@
 //! Application graphics.
 
 use anyhow::Result;
+use asoboy::api::input::Event;
+use asoboy::api::video::Frame;
+use asoboy::core::chip::ppu;
+use asoboy::core::dmg::soc::joy::Button;
+use asoboy::pal::Palette;
 use minifb::Key;
-use rugby::api::input::Event;
-use rugby::api::video::Frame;
-use rugby::core::chip::ppu;
-use rugby::core::dmg::soc::joy::Button;
-use rugby::pal::Palette;
 
 use self::win::{Main, Window};
 #[cfg(feature = "gfx")]

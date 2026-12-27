@@ -1,5 +1,5 @@
+use asoboy_arch::reg::Register;
 use log::debug;
-use rugby_arch::reg::Register;
 
 use super::hblank::HBlank;
 use super::{LCD, Mode, Ppu};

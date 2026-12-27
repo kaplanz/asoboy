@@ -17,9 +17,9 @@
 //! # Examples
 //!
 //! ```
-//! use rugby::arch::Block;
-//! use rugby::core::cart::Cartridge;
-//! use rugby::core::dmg::GameBoy;
+//! use asoboy::arch::Block;
+//! use asoboy::core::cart::Cartridge;
+//! use asoboy::core::dmg::GameBoy;
 //!
 //! // Instantiate a cartridge from ROM bytes
 //! let rom: &[u8]; // -- snip --
@@ -41,18 +41,18 @@
 #![warn(clippy::pedantic)]
 
 #[doc(inline)]
-pub use rugby_arch as arch;
+pub use asoboy_arch as arch;
 #[cfg(feature = "cfg")]
 #[doc(inline)]
-pub use rugby_cfg as cfg;
+pub use asoboy_cfg as cfg;
 #[doc(inline)]
-pub use rugby_core as core;
+pub use asoboy_core as core;
 #[cfg(feature = "gbd")]
 #[doc(inline)]
-pub use rugby_gbd as gbd;
+pub use asoboy_gbd as gbd;
 #[cfg(feature = "pal")]
 #[doc(inline)]
-pub use rugby_pal as pal;
+pub use asoboy_pal as pal;
 
 pub use crate::core::api;
 pub use crate::emu::GameBoy;

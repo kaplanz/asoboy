@@ -3,10 +3,10 @@
 use std::collections::VecDeque;
 use std::io::{BufRead, Write};
 
+use asoboy_arch::mem::Memory;
+use asoboy_arch::reg::{Port, Register};
+use asoboy_arch::{Block, Shared};
 use log::{debug, trace};
-use rugby_arch::mem::Memory;
-use rugby_arch::reg::{Port, Register};
-use rugby_arch::{Block, Shared};
 
 use super::irq::{self, Interrupt};
 use crate::api::cable::Cable as Api;
