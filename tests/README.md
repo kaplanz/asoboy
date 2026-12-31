@@ -68,7 +68,7 @@ behaviours.
 #### Results
 
 ```
-27 passed; 18 failed;
+28 passed; 17 failed;
 ```
 
 <details>
@@ -101,7 +101,7 @@ behaviours.
   |  ❌  | `dmg_sound/rom_singles/10-wave trigger while on.gb` |
   |  ❌  | `dmg_sound/rom_singles/11-regs after power.gb`      |
   |  ❌  | `dmg_sound/rom_singles/12-wave write while on.gb`   |
-  |  ❌  | `halt_bug.gb`                                       |
+  |  ✅  | `halt_bug.gb`                                       |
   |  ✅  | `instr_timing/instr_timing.gb`                      |
   |  ❌  | `interrupt_time/interrupt_time.gb`                  |
   |  ✅  | `mem_timing/individual/01-read_timing.gb`           |

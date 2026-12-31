@@ -43,6 +43,7 @@ fn emulate(rom: &[u8], check: fn(&mut GameBoy) -> Status) -> Result<()> {
 /// Check for test results.
 mod check {
     use asoboy::api::cable::Cable;
+    use asoboy::arch::mem::Memory;
     use asoboy::core::dmg::GameBoy;
 
     use super::{Error, Status};
@@ -69,6 +70,33 @@ mod check {
         };
         // Calculate pass/fail conditions
         let repr = String::from_utf8_lossy(buf);
+        let pass = repr.contains("Passed");
+        let fail = repr.contains("Failed");
+        // Report results
+        if fail {
+            Status::Failure(Error::Generic)
+        } else if pass {
+            Status::Success
+        } else {
+            Status::Running
+        }
+    }
+
+    /// Checks screen for test results.
+    ///
+    /// # About
+    ///
+    /// Some tests only print to the screen, sending nothing to the game link
+    /// port. The font is indexed by character code, so the background map at
+    /// $9800-$9BFF can be read back as text.
+    pub fn screen(emu: &mut GameBoy) -> Status {
+        // Extract screen output
+        let vram = &emu.inner().vram;
+        let buf: Vec<_> = (0x1800..0x1c00)
+            .map(|addr| vram.read(addr).unwrap())
+            .collect();
+        // Calculate pass/fail conditions
+        let repr = String::from_utf8_lossy(&buf);
         let pass = repr.contains("Passed");
         let fail = repr.contains("Failed");
         // Report results
@@ -192,7 +220,7 @@ test! {
     dmg_sound_rom_singles_10_wave_trigger_while_on = (check::memory, "../roms/test/blargg/dmg_sound/rom_singles/10-wave trigger while on.gb");
     dmg_sound_rom_singles_11_regs_after_power      = (check::memory, "../roms/test/blargg/dmg_sound/rom_singles/11-regs after power.gb");
     dmg_sound_rom_singles_12_wave_write_while_on   = (check::memory, "../roms/test/blargg/dmg_sound/rom_singles/12-wave write while on.gb");
-    halt_bug                                       = (check::serial, "../roms/test/blargg/halt_bug.gb");
+    halt_bug                                       = (check::screen, "../roms/test/blargg/halt_bug.gb");
     instr_timing_instr_timing                      = (check::serial, "../roms/test/blargg/instr_timing/instr_timing.gb");
     interrupt_time_interrupt_time                  = (check::serial, "../roms/test/blargg/interrupt_time/interrupt_time.gb");
     mem_timing_individual_01_read_timing           = (check::serial, "../roms/test/blargg/mem_timing/individual/01-read_timing.gb");
