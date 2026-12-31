@@ -63,44 +63,33 @@ pub struct Tima {
     pub(super) sup: bool,
 }
 
-/// Timer reload counter.
+/// Timer reload state.
 ///
-/// In effect, this models the 1 M-cycle (4 T-cycle) delay between a reload
-/// being triggered and it occurring, followed by the 1 M-cycle window during
-/// which the reload commits.
+/// An overflow takes effect on the next M-cycle, during which TIMA is held to
+/// the value of TMA.
 #[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
 pub(super) enum Reload {
     /// Timer is not amid a reload.
     #[default]
     None,
-    /// Reload pending in `N` cycles.
-    Wait(u8),
-    /// Reload occurs this cycle.
+    /// Reload pending until the next M-cycle.
+    Wait,
+    /// Reload commits for this M-cycle.
     Load,
-    /// Reload commit for `N` more cycles.
-    Done(u8),
 }
 
 impl Reload {
     /// Sets a reload to occur.
     pub(super) fn sched(&mut self) {
         assert!(matches!(self, Self::None));
-        *self = Self::Wait(2);
+        *self = Self::Wait;
     }
 
-    /// Advances the reload counter.
+    /// Advances the reload by one M-cycle.
     pub(super) fn tick(&mut self) {
         *self = match self {
-            // Advance to the reload
-            Reload::Wait(0) => Reload::Load,
-            // Decrement cycles until reload
-            Reload::Wait(count) => Reload::Wait(*count - 1),
-            // Reload just occurred, so commit for the next M-cycle
-            Reload::Load => Reload::Done(3),
-            // Decrement cycles while committing
-            Reload::Done(count @ 1..) => Reload::Done(*count - 1),
-            // Commit finished, or counter is inactive
-            Reload::Done(0) | Reload::None => Reload::None,
+            Reload::Wait => Reload::Load,
+            Reload::Load | Reload::None => Reload::None,
         }
     }
 }
@@ -136,9 +125,9 @@ impl Register for Tima {
     fn store(&mut self, value: Self::Value) {
         match self.rel {
             // Ignore stores while committing
-            Reload::Done(_) => {}
+            Reload::Load => {}
             // Store, suppressing the copy from TMA
-            Reload::Wait(_) | Reload::Load => {
+            Reload::Wait => {
                 self.reg.store(value);
                 self.sup = true;
             }

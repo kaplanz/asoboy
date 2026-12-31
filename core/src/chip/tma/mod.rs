@@ -82,15 +82,17 @@ impl Block for Timer {
         // effect of incrementing DIV (as read by the CPU) every 256 T-cycles.
         self.reg.div.borrow_mut().inc();
 
-        // Reload TIMA
-        let rel = self.reg.tima.borrow().rel;
-        // Request an interrupt
-        if rel == reg::Reload::Load {
-            debug!("timer reloaded");
-            self.irq.raise(Interrupt::Timer);
+        // Advance TIMA reload every M-cycle
+        if self.reg.div.borrow().div().is_multiple_of(4) {
+            self.reg.tima.borrow_mut().rel.tick();
+            // Request an interrupt
+            if self.reg.tima.borrow().rel == reg::Reload::Load {
+                debug!("timer reloaded");
+                self.irq.raise(Interrupt::Timer);
+            }
         }
-        // Commit the reload
-        if matches!(rel, reg::Reload::Load | reg::Reload::Done(1..)) {
+        // Reload TIMA
+        if self.reg.tima.borrow().rel == reg::Reload::Load {
             if self.reg.tima.borrow().sup {
                 // A write to TIMA during the delay suppresses the copy. The
                 // written value is kept and the commit window is skipped.
@@ -104,7 +106,6 @@ impl Block for Timer {
                 self.reg.tima.borrow_mut().reg = tma;
             }
         }
-        self.reg.tima.borrow_mut().rel.tick();
 
         // Check if TIMA should be incremented
         let this = self.andres();         // calculate AND result

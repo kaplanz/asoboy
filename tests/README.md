@@ -193,7 +193,7 @@ Detailed tests on precise characteristics easily verifiable on actual hardware.
 #### Results
 
 ```
-54 passed; 15 failed;
+55 passed; 14 failed;
 ```
 
 <details>
@@ -258,7 +258,7 @@ Detailed tests on precise characteristics easily verifiable on actual hardware.
   |  ✅  | `acceptance/rst_timing.gb`                          |
   |  ❌  | `acceptance/serial/boot_sclk_align-dmgABCmgb.gb`    |
   |  ✅  | `acceptance/timer/div_write.gb`                     |
-  |  ❌  | `acceptance/timer/rapid_toggle.gb`                  |
+  |  ✅  | `acceptance/timer/rapid_toggle.gb`                  |
   |  ✅  | `acceptance/timer/tim00.gb`                         |
   |  ✅  | `acceptance/timer/tim00_div_trigger.gb`             |
   |  ✅  | `acceptance/timer/tim01.gb`                         |
