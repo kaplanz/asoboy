@@ -190,6 +190,7 @@ impl Block for SoC {
         self.apu.reset();
         self.cpu.reset();
         self.dma.reset();
+        self.irq.reset();
         self.joy.reset();
         self.ppu.reset();
         self.sio.reset();
