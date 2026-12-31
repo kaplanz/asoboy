@@ -104,6 +104,10 @@ impl Block for Motherboard {
         if self.soc.cpu.ready() && self.clk.is_multiple_of(4) {
             self.soc.cpu.cycle();
         }
+        // Joypad: 1 MiHz
+        if self.soc.joy.ready() && self.clk.is_multiple_of(4) {
+            self.soc.joy.cycle();
+        }
         // DMA: 1 MiHz
         if self.soc.dma.ready() && self.clk.is_multiple_of(4) {
             self.soc.dma.cycle();

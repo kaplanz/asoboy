@@ -95,28 +95,22 @@ impl Api for Joypad {
     fn recv(&mut self, events: impl IntoIterator<Item = Event<Self::Button>>) {
         // Borrow controller state
         let mut con = self.reg.borrow_mut();
-        let mode = con.mode;
-        let keys = &mut con.keys;
         // Update pressed keys
         let mut updated = false;
-        let mut trigger = false;
         for Event { input: btn, state } in events {
             trace!("event: {btn:?}, {state:?}");
             // Update internal state
+            let last = con.pressed();
             updated |= match state {
-                State::Dn => keys.insert(btn),
-                State::Up => keys.remove(&btn),
+                State::Dn => con.keys.insert(btn),
+                State::Up => con.keys.remove(&btn),
             };
-            // Determine if an interrupt should occur
-            trigger |= state == State::Dn && mode.select(btn);
+            // Request an interrupt on the first press
+            con.int |= !last && con.pressed();
         }
         // Handle key updates
         if updated {
-            debug!("updated keys: {keys:?}");
-            // Schedule an interrupt on changes
-            if trigger {
-                self.irq.raise(Interrupt::Joypad);
-            }
+            debug!("updated keys: {:?}", con.keys);
         } else {
             trace!("received no input events");
         }
@@ -124,6 +118,16 @@ impl Api for Joypad {
 }
 
 impl Block for Joypad {
+    fn ready(&self) -> bool {
+        self.reg.borrow().int
+    }
+
+    fn cycle(&mut self) {
+        // Forward the requested interrupt
+        self.reg.borrow_mut().int = false;
+        self.irq.raise(Interrupt::Joypad);
+    }
+
     fn reset(&mut self) {
         self.reg.reset();
     }
@@ -132,8 +136,19 @@ impl Block for Joypad {
 /// Joypad register.
 #[derive(Debug, Default)]
 pub struct Control {
+    /// Selected buttons.
     mode: Mode,
+    /// Pressed buttons.
     keys: HashSet<Button>,
+    /// Interrupt request.
+    int: bool,
+}
+
+impl Control {
+    /// Checks if any selected button is pressed.
+    fn pressed(&self) -> bool {
+        self.keys.iter().any(|btn| self.mode.select(*btn))
+    }
 }
 
 impl Block for Control {
@@ -170,13 +185,16 @@ impl Register for Control {
     }
 
     fn store(&mut self, value: Self::Value) {
-        let p1 = reg::P1::from_bits(!value);
-        self.mode = match (p1.action(), p1.direction()) {
+        let joyp = reg::P1::from_bits(!value);
+        let last = self.pressed();
+        self.mode = match (joyp.action(), joyp.direction()) {
             (false, false) => Mode::None,
             (false, true) => Mode::DPad,
             (true, false) => Mode::Keys,
             (true, true) => Mode::Both,
         };
+        // Request an interrupt if a held button is selected
+        self.int |= !last && self.pressed();
     }
 }
 
