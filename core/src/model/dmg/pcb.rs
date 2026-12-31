@@ -133,6 +133,7 @@ impl Block for Motherboard {
     }
 
     fn reset(&mut self) {
+        self.clk = 0;
         self.soc.reset();
     }
 }

@@ -321,6 +321,7 @@ impl Block for Apu {
         self.ch3.reset();
         self.ch4.reset();
         self.reg.reset();
+        self.etc.div = 0;
     }
 }
 
