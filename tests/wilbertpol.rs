@@ -12,6 +12,8 @@ use asoboy::core::dmg::{GameBoy, rev};
 /// Number of cycles after which the test is considered to have failed due to a
 /// timeout error.
 const TIMER: usize = 10_000_000;
+/// Breakpoint opcode is used by the test ROM to signal completion.
+const BREAK: u8 = 0xed; // illegal opcode
 
 /// Performs integration test emulation.
 fn emulate<R: Revision>(mut emu: GameBoy<R>, rom: &[u8]) -> Result<()>
@@ -42,21 +44,26 @@ where
 /// Checks for test results.
 fn check<R: Revision>(emu: &GameBoy<R>) -> Status {
     type Select = <Cpu as Port<u16>>::Select;
-    // Extract register values
+    // Await breakpoint
+    //
+    // The breakpoint with the same opcode should never be checked
+    // mid-instruction, as this may accidentally trigger on 0xCB-prefixed
+    // instructions.
     let cpu = &emu.inner().soc.cpu;
+    if cpu.busy() || cpu.insn().opcode() != BREAK {
+        return Status::Running;
+    }
+    // Extract register values
     let bc: u16 = cpu.load(Select::BC);
     let de: u16 = cpu.load(Select::DE);
     let hl: u16 = cpu.load(Select::HL);
-    // Calculate pass/fail conditions
+    // Calculate pass condition
     let pass = (bc == 0x0305) && (de == 0x080d) && (hl == 0x1522);
-    let fail = (bc == 0x4242) && (de == 0x4242) && (hl == 0x4242);
     // Report results
-    if fail {
-        Status::Failure(Error::Generic)
-    } else if pass {
+    if pass {
         Status::Success
     } else {
-        Status::Running
+        Status::Failure(Error::Generic)
     }
 }
 
