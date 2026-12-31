@@ -154,16 +154,11 @@ private struct DPadTouchArea: View {
                 .opacity(visible ? 0.1 : 0)
                 .contentShape(Circle())
                 .gesture(
-                    DragGesture(minimumDistance: 0)
-                        .onChanged { gesture in
-                            press = (
-                                x: Float(gesture.location.x / geo.size.width),
-                                y: Float(gesture.location.y / geo.size.height)
-                            )
+                    TouchGesture { touch in
+                        press = touch.map {
+                            (x: Float($0.x / geo.size.width), y: Float($0.y / geo.size.height))
                         }
-                        .onEnded { gesture in
-                            press = nil
-                        }
+                    }
                 )
         }
     }
@@ -201,15 +196,7 @@ private struct GameButton: View {
                 .foregroundStyle(.print)
                 .textCase(.uppercase)
         }
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in
-                    isPressed = true
-                }
-                .onEnded { _ in
-                    isPressed = false
-                }
-        )
+        .gesture(TouchGesture { isPressed = $0 != nil })
         .sensoryFeedback(.impact, trigger: isPressed)
         .onChange(of: isPressed) {
             call(role, isPressed)
@@ -250,15 +237,7 @@ private struct MenuButton: View {
                 .foregroundStyle(.print)
                 .textCase(.uppercase)
         }
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in
-                    isPressed = true
-                }
-                .onEnded { _ in
-                    isPressed = false
-                }
-        )
+        .gesture(TouchGesture { isPressed = $0 != nil })
         .sensoryFeedback(.impact, trigger: isPressed)
         .onChange(of: isPressed) {
             call(role, isPressed)
