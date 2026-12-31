@@ -93,18 +93,11 @@ impl Block for Timer {
         }
         // Reload TIMA
         if self.reg.tima.borrow().rel == reg::Reload::Load {
-            if self.reg.tima.borrow().sup {
-                // A write to TIMA during the delay suppresses the copy. The
-                // written value is kept and the commit window is skipped.
-                self.reg.tima.borrow_mut().rel = reg::Reload::None;
-                self.reg.tima.borrow_mut().sup = false;
-            } else {
-                // Copy TMA into TIMA. Copying continuously for the entire
-                // window means writes to TMA during the reload cycle also
-                // propagate into TIMA.
-                let tma = self.reg.tma.load();
-                self.reg.tima.borrow_mut().reg = tma;
-            }
+            // Copy TMA into TIMA. Copying continuously for the entire window
+            // means writes to TMA during the reload cycle also propagate into
+            // TIMA.
+            let tma = self.reg.tma.load();
+            self.reg.tima.borrow_mut().reg = tma;
         }
 
         // Check if TIMA should be incremented

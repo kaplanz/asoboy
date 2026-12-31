@@ -60,7 +60,6 @@ impl Register for Div {
 pub struct Tima {
     pub(super) reg: u8,
     pub(super) rel: Reload,
-    pub(super) sup: bool,
 }
 
 /// Timer reload state.
@@ -126,10 +125,10 @@ impl Register for Tima {
         match self.rel {
             // Ignore stores while committing
             Reload::Load => {}
-            // Store, suppressing the copy from TMA
+            // Store, cancelling the reload and its interrupt
             Reload::Wait => {
                 self.reg.store(value);
-                self.sup = true;
+                self.rel = Reload::None;
             }
             // Otherwise, store as usual
             Reload::None => self.reg.store(value),
