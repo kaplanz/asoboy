@@ -52,6 +52,10 @@ pal = ["dep:asoboy-pal"]
 [profile.dev]
 opt-level = 3
 
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
 [workspace]
 members = [
   "apps/cli",
