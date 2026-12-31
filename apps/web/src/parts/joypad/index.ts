@@ -1,6 +1,8 @@
-import type { GameBoy, Button as Kind } from "asoboy";
+import type { Button as Kind } from "asoboy";
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
+
+import type { App } from "../../app";
 
 import "./button";
 import "./dirpad";
@@ -8,7 +10,7 @@ import "./dirpad";
 @customElement("gb-joypad")
 export class Joypad extends LitElement {
   @property()
-  emu!: GameBoy;
+  app!: App;
 
   private handle(event: CustomEvent) {
     const { action, button } = event.detail;
@@ -50,11 +52,11 @@ export class Joypad extends LitElement {
   }
 
   private press(btn: Kind) {
-    this.emu.press(btn);
+    this.app.press(btn);
   }
 
   private release(btn: Kind) {
-    this.emu.release(btn);
+    this.app.release(btn);
   }
 
   connectedCallback() {

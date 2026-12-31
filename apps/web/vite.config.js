@@ -7,6 +7,7 @@ import wasm from "vite-plugin-wasm";
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: "./",
   define: {
     BUILD: {
       COMMIT: execSync("git rev-parse --short HEAD").toString().trim(),
@@ -23,6 +24,10 @@ export default defineConfig({
     },
   },
   plugins: [wasm()],
+  worker: {
+    format: "es",
+    plugins: () => [wasm()],
+  },
   build: {
     lib: {
       entry: "src/lib.ts",

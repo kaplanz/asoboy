@@ -21,7 +21,7 @@ export class Stereo extends LitElement {
       // Clear the display
       this.lcd.clear();
       // Reset the emulator
-      this.app.emu.reset();
+      this.app.reset();
     }
     // Play/pause emulation
     this.box.checked ? this.app.start() : this.app.stop();

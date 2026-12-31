@@ -3,7 +3,6 @@ import { Code, FileUp, Link, Play, Trash2, X } from "lucide";
 import { css, html, LitElement, unsafeCSS } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 
-import { Cartridge } from "asoboy";
 import type { App } from "../app";
 
 import "@shoelace-style/shoelace/dist/components/badge/badge";
@@ -268,12 +267,10 @@ export class Dialog extends LitElement {
       this.app.stop();
       // Retrieve game data
       const game = await this.database.query(id);
-      // Construct a cartridge
-      const cart = new Cartridge(game.data);
-      console.log("inserted game cartridge");
       // Reload emulator with cartridge
-      this.app.emu.insert(cart);
-      this.app.emu.reset();
+      await this.app.insert(game.data);
+      console.log("inserted game cartridge");
+      this.app.reset();
       // Resume emulation
       this.app.start();
       // Hide the dialog

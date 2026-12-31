@@ -1,9 +1,7 @@
-import { GameBoy } from "asoboy";
+import type { Button } from "asoboy";
 
 import type { Screen } from "./parts/screen";
-import type { Stereo } from "./parts/stereo";
-
-import { SAMPLE } from "./parts/stereo";
+import type { Command, Reply } from "./worker";
 
 /**
  * Application state.
@@ -19,23 +17,45 @@ export class App {
     spd: 1.0,
     /** Animation frame handle. */
     tid: undefined as number | undefined,
-    /** Audio sample accumulator. */
-    acc: 0,
-    /** Previous frame timestamp. */
-    prv: undefined as number | undefined,
   };
 
   /**
-   * Emulator instance.
+   * Emulator worker.
    */
-  emu = new GameBoy();
+  private emu = new Worker(new URL("./worker.ts", import.meta.url), {
+    type: "module",
+  });
+
+  /**
+   * Cartridges awaiting insertion, oldest first.
+   */
+  private slot: Array<(error?: unknown) => void> = [];
+
+  /**
+   * Emulator readiness.
+   *
+   * Commands sent before the worker is listening could be lost.
+   */
+  private ready = new Promise<void>((resolve) => {
+    this.emu.onmessage = ({ data: msg }: MessageEvent<Reply>) => {
+      switch (msg.type) {
+        case "ready":
+          resolve();
+          break;
+        case "insert":
+          this.slot.shift()?.(msg.error);
+          break;
+        case "frame":
+          this.redraw(msg.frame);
+          break;
+      }
+    };
+  });
 
   /**
    * Graphical state.
    */
   gui = {
-    /** Speaker model. */
-    apu: undefined as Stereo | undefined,
     /** Display model. */
     lcd: undefined as Screen | undefined,
   };
@@ -45,6 +65,11 @@ export class App {
    */
   draw: () => void = () => {};
 
+  constructor() {
+    // Pause while hidden
+    document.addEventListener("visibilitychange", () => this.sync());
+  }
+
   /**
    * Starts emulation.
    */
@@ -52,7 +77,7 @@ export class App {
     // Update running state
     this.ctx.run = true;
     // Start emulation loop
-    this.ctx.tid ??= requestAnimationFrame(this.loop.bind(this));
+    this.sync();
     // Redraw application
     this.draw();
   }
@@ -64,14 +89,21 @@ export class App {
     // Update running state
     this.ctx.run = false;
     // Stop emulation loop
+    this.sync();
+    // Discard pending frame
     if (this.ctx.tid) {
       cancelAnimationFrame(this.ctx.tid);
       this.ctx.tid = undefined;
     }
-    // Reset frame timestamp
-    this.ctx.prv = undefined;
     // Redraw application
     this.draw();
+  }
+
+  /**
+   * Resets the emulator.
+   */
+  reset() {
+    this.send({ type: "reset" });
   }
 
   /**
@@ -79,55 +111,69 @@ export class App {
    */
   speed(value: number) {
     this.ctx.spd = value;
+    this.send({ type: "speed", value });
   }
 
   /**
-   * Animates a single animation frame.
+   * Inserts a game cartridge.
    *
-   * This may execute several emulated cycles, depending on how much time has
-   * elapsed.
+   * Rejects if the cartridge could not be constructed.
    */
-  private loop(now: number) {
-    // Schedule next frame
-    this.ctx.tid = requestAnimationFrame(this.loop.bind(this));
+  insert(rom: Uint8Array): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.slot.push((error) => (error ? reject(error) : resolve()));
+      this.send({ type: "insert", rom });
+    });
+  }
 
-    // No-op if not running
+  /**
+   * Presses a button.
+   */
+  press(button: Button) {
+    this.send({ type: "press", button });
+  }
+
+  /**
+   * Releases a button.
+   */
+  release(button: Button) {
+    this.send({ type: "release", button });
+  }
+
+  /**
+   * Plays audio samples through a port.
+   */
+  play(port: MessagePort) {
+    this.send({ type: "audio", port }, [port]);
+  }
+
+  /**
+   * Sends a command to the emulator.
+   */
+  private async send(msg: Command, transfer: Transferable[] = []) {
+    await this.ready;
+    this.emu.postMessage(msg, transfer);
+  }
+
+  /**
+   * Runs the emulator only while the page is visible.
+   */
+  private sync() {
+    this.send({ type: this.ctx.run && !document.hidden ? "start" : "stop" });
+  }
+
+  /**
+   * Redraws the display on the next animation frame.
+   */
+  private redraw(frame: Uint8Array) {
+    // Ignore frames once stopped
     if (!this.ctx.run) return;
 
-    // Compute elapsed time
-    //
-    // Number of cycles to emulate depends on much time has elapsed since the
-    // last frame. Avoid runaway emulation by limiting to at most 100ms.
-    const delta = Math.min(now - (this.ctx.prv ?? now), 100) / 1000;
-    // Update timestamp
-    this.ctx.prv = now;
-
-    // Compute emulated clock frequency
-    const clock = this.ctx.spd * GameBoy.CLOCK;
-
-    // Iterate pending cycles
-    for (let tick = 0; tick < clock * delta; tick++) {
-      // Emulate a single cycle
-      this.emu.cycle();
-
-      // Advance fractional accumulator
-      this.ctx.acc += SAMPLE;
-      // Sample audio output on each accumulated period
-      if (this.ctx.acc >= clock) {
-        this.ctx.acc -= clock;
-        // Fetch current sample
-        const sample = this.emu.sample();
-        // Play sample
-        this.gui.apu?.play(sample);
-      }
-
-      // Redraw on vertical sync
-      if (this.gui.lcd && this.emu.vsync()) {
-        // Get next frame
-        const frame = this.emu.frame();
-        // Redraw display
-        this.gui.lcd.redraw(frame);
-      }
-    }
+    // Replace pending frame
+    if (this.ctx.tid) cancelAnimationFrame(this.ctx.tid);
+    this.ctx.tid = requestAnimationFrame(() => {
+      this.ctx.tid = undefined;
+      this.gui.lcd?.redraw(frame);
+    });
   }
 }

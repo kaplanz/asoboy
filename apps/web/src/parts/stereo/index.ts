@@ -1,35 +1,38 @@
-import type { Sample } from "asoboy";
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
 
+import { SAMPLE } from "./rate";
 import worklet from "./worklet.js?raw";
-
-export const SAMPLE = 44_100;
 
 @customElement("gb-stereo")
 export class Stereo extends LitElement {
   /** Audio context. */
   private ctx = new AudioContext({ sampleRate: SAMPLE });
 
-  /** Audio worklet node. */
-  private node?: AudioWorkletNode;
-
   get playing() {
     return this.ctx.state === "running";
   }
 
-  async firstUpdated() {
+  /**
+   * Opens a port that plays audio samples.
+   */
+  async open(): Promise<MessagePort> {
+    // Load audio worklet
     const blob = new Blob([worklet], { type: "application/javascript" });
     const url = URL.createObjectURL(blob);
     await this.ctx.audioWorklet.addModule(url);
     URL.revokeObjectURL(url);
-    this.node = new AudioWorkletNode(this.ctx, "chiptune", {
+    const node = new AudioWorkletNode(this.ctx, "chiptune", {
       outputChannelCount: [2],
     });
-    this.node.connect(this.ctx.destination);
-    this.node.port.onmessage = (event) => {
+    node.connect(this.ctx.destination);
+    node.port.onmessage = (event) => {
       console.log(event.data);
     };
+    // Connect audio port
+    const { port1, port2 } = new MessageChannel();
+    node.port.postMessage(port1, [port1]);
+    return port2;
   }
 
   /**
@@ -41,14 +44,6 @@ export class Stereo extends LitElement {
     } else {
       return this.ctx.suspend();
     }
-  }
-
-  /**
-   * Plays the given audio sample.
-   */
-  async play(sample: Sample) {
-    const { lt, rt } = sample;
-    this.node?.port.postMessage({ lt, rt });
   }
 
   render() {

@@ -9,8 +9,6 @@ import { customElement, query, state } from "lit/decorators.js";
 
 import { Settings, Volume2, VolumeX } from "lucide";
 
-import { Cartridge } from "asoboy";
-
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.0/cdn/",
 );
@@ -77,15 +75,15 @@ export class GameBoy extends LitElement {
     // Trigger a re-render to initialize
     this.requestUpdate();
     // Connect components to application
-    this.app.gui.apu = this.apu;
     this.app.gui.lcd = this.lcd;
+    this.apu.open().then((port) => this.app.play(port));
   }
 
   connectedCallback() {
     super.connectedCallback();
 
     // Insert a game cartridge
-    this.app.emu.insert(new Cartridge(new Uint8Array(rom)));
+    this.app.insert(new Uint8Array(rom));
     // Enable emulation.
     this.app.start();
   }
@@ -125,7 +123,7 @@ export class GameBoy extends LitElement {
           </div>
         </div>
         <div class="btm">
-          <gb-joypad .emu=${this.app.emu}></gb-joypad>
+          <gb-joypad .app=${this.app}></gb-joypad>
           <gb-stereo></gb-stereo>
         </div>
       </main>
