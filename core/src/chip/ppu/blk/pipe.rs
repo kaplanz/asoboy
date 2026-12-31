@@ -109,8 +109,8 @@ impl Pipeline {
 
     /// Shifts out a blended pixel from the FIFOs.
     pub fn shift(&mut self, ppu: &Ppu) -> Option<Pixel> {
-        // Check the sprite FIFO isn't in progress
-        if !matches!(self.obj.step, Step::Fetch) {
+        // Check no sprites are in progress
+        if !self.ipr.is_empty() {
             return None;
         }
 
