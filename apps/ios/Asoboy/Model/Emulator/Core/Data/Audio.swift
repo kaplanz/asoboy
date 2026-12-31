@@ -136,7 +136,7 @@ private final class Playback: @unchecked Sendable {
             counter += 1
 
             // Ensure no overflow
-            guard counter < buffer.frameLength else { break }
+            guard counter < buffer.frameCapacity else { break }
         }
 
         // Update source buffer's frame length
