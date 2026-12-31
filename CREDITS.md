@@ -80,6 +80,14 @@ conditions of their respective licenses:
 [2048]:     https://github.com/Sanqui/2048-gb
 [porklike]: https://github.com/binji/porklike.gb
 
+### Libraries
+
+- [libretro API header](/lib/retro/include/libretro.h) is included under the
+  conditions of the MIT License found within (dated 31 Dec 2026). See the
+  project [here][libretro].
+
+[libretro]: https://github.com/libretro/libretro-common
+
 ### Testing
 
 - [Blargg's Test Suite](/roms/test/blargg) is included under presumptive

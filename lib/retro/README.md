@@ -10,28 +10,42 @@
 
 ## Build
 
-Invoke `cargo build --release -plibretro` from anywhere within the repository to
-build this frontend.
+Use the included [`Makefile`](./Makefile) to compile the [C library][lib] and
+link it into the core:
+
+[lib]: ../../bind/capi
+
+```
+make
+```
+
+This produces a single, self-contained dynamic library under `build`.
+
+> [!IMPORTANT]
+>
+> Building requires a C23 compiler, on either macOS or Linux.
 
 ## Usage
 
-To use this the port, add the compiled dynamic library (usually called
-`libretro.so`) to your local **RetroArch** installation. For more information,
-consult **libretro**'s [documentation][docs].
+To use this port, add the compiled dynamic library (usually called
+`asoboy_libretro.so`) to your local **RetroArch** installation. For more
+information, consult **libretro**'s [documentation][docs].
+
+To list the core's name and system in the menus, also add
+[`asoboy_libretro.info`](./asoboy_libretro.info) to the core info directory.
 
 [docs]: https://docs.libretro.com
 
 > [!TIP]
 >
-> - On macOS, dynamic libraries use the `.dylib` extension.
-> - On Windows, dynamic libraries use the `.dll` extension.
+> On macOS, dynamic libraries use the `.dylib` extension.
 
 ## Progress
 
 - [x] Emulator
   - [x] Audio
   - [x] Cartridge
-    - [ ] Save RAM to disk
+    - [x] Save RAM to disk
   - [x] Joypad
     - [x] Controller support
   - [x] Video

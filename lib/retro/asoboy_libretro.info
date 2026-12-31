@@ -1,0 +1,30 @@
+# Software Information
+display_name = "Nintendo - Game Boy (asoboy)"
+authors = "Zakhary Kaplan"
+supported_extensions = "gb|gbc"
+corename = "asoboy"
+license = "MIT|Apache-2.0"
+permissions = ""
+categories = "Emulator"
+
+# Hardware Information
+manufacturer = "Nintendo"
+systemname = "Game Boy"
+systemid = "game_boy"
+
+# Libretro Features
+database = "Nintendo - Game Boy"
+supports_no_game = "false"
+savestate = "false"
+cheats = "false"
+input_descriptors = "true"
+memory_descriptors = "false"
+libretro_saves = "true"
+core_options = "false"
+load_subsystem = "false"
+hw_render = "false"
+needs_fullpath = "false"
+disk_control = "false"
+is_experimental = "false"
+
+description = "A port of the cycle-accurate Game Boy emulator, asoboy, to libretro."

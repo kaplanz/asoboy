@@ -1,3 +1,6 @@
+[files]
+extend-exclude = ["lib/retro/include/libretro.h"]
+
 [default.extend-words]
 daa = "daa"
 owrk = "owrk"

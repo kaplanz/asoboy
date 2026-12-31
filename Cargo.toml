@@ -60,7 +60,6 @@ members = [
   "crates/*",
   "crates/meld/macros",
   "extras/*",
-  "lib/*",
 ]
 
 [workspace.package]
