@@ -11,7 +11,7 @@ import SwiftUI
 struct GameIcon: View {
     @Environment(Options.self) private var opt
 
-    @State var game: Game
+    let game: Game
 
     var body: some View {
         Image(uiImage: frame ?? empty)

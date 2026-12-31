@@ -105,18 +105,6 @@ final class Game {
     }
 }
 
-extension Game: Equatable {
-    static func == (lhs: Game, rhs: Game) -> Bool {
-        lhs.path.root == rhs.path.root
-    }
-}
-
-extension Game: Hashable {
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(path.root)
-    }
-}
-
 extension Game: Identifiable {
     var id: URL { path.root }
 }

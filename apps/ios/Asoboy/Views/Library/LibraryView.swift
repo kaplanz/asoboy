@@ -37,7 +37,7 @@ struct LibraryView: View {
                 ],
                 spacing: 12,
             ) {
-                ForEach(games, id: \.self) { game in
+                ForEach(games) { game in
                     LibraryItem(game: game) {
                         Tile(game: game)
                     }
