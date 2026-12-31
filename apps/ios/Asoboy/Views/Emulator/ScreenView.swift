@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ScreenView: View {
+    @Environment(Options.self) private var opt
+
     /// Emulator instance.
     let emu: Emulator
 
@@ -32,12 +34,32 @@ struct ScreenView: View {
             .foregroundStyle(.print)
         }
         .padding(6)
+        .overlay(alignment: .topLeading) {
+            if opt.data.hud {
+                HUD(speed: emu.report())
+                    .padding(16)
+            }
+        }
     }
 }
 
 #Preview {
     ScreenView(emu: .init())
         .environment(Options())
+}
+
+/// Heads-up display.
+private struct HUD: View {
+    /// Emulation speed.
+    let speed: Double
+
+    var body: some View {
+        Text(speed.formatted(.percent.precision(.significantDigits(3))))
+            .monospaced()
+            .font(.footnote)
+            .padding(6)
+            .glassEffect(in: .rect(cornerRadius: 8))
+    }
 }
 
 struct Screen: View {
