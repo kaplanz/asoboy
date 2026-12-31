@@ -6,7 +6,6 @@
 //
 
 import AVFoundation
-import AsoboyKit
 import GameController
 import SwiftUI
 
@@ -24,8 +23,8 @@ struct AsoboyApp: App {
     @State private var pad: Gamepad = .init()
 
     init() {
-        // Initialize emulator
-        AsoboyKit.initialize()
+        // Initialize logging
+        initLogger()
         // Initialize gamepads
         initGamepad()
         // Initialize playback

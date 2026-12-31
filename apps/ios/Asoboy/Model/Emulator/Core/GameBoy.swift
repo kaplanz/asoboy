@@ -10,13 +10,13 @@ import Foundation
 import Synchronization
 
 /// Clock frequency.
-let CLOCK: UInt32 = 4_194_304
+let CLOCK = AsoboyKit.GameBoy.clock
 /// Cycle batch size.
 let BATCH: UInt32 = 64
 /// Audio sample divider.
 let AUDIO: UInt32 = 64
 /// Video frame rate.
-let VIDEO: UInt32 = 70_224
+let VIDEO = AsoboyKit.GameBoy.frame
 
 /// Emulation context.
 private struct Context {
@@ -73,7 +73,7 @@ private func main(cxn: Connect) {
     // Instantiate emulator
     let emu =
         if let path = cfg.img, let boot = try? Data(contentsOf: path),
-            let emu = try? AsoboyKit.GameBoy.with(boot: boot)
+            let emu = try? AsoboyKit.GameBoy(boot: boot)
         {
             emu
         } else {
@@ -124,7 +124,7 @@ private func main(cxn: Connect) {
             switch event.take() {
             case .insert(let cart):
                 // Insert cartridge
-                emu.insert(cart: cart)
+                emu.insert(cart)
                 event = nil
             case .eject:
                 // Remove cartridge
@@ -202,31 +202,8 @@ private func main(cxn: Connect) {
             // Audio is downsampled to a more reasonable frequency, as
             // practically generating samples each cycle is unnecessary.
             if ctx.total % UInt64(AUDIO) == 0 {
-                // Decode sample from a `UInt64`
-                //
-                // By encoding the sample's data within a `u64`, we can avoid
-                // UniFFI overhead. This should not be necessary, but it seems
-                // `Record` isn't very optimized.
-                //
-                // I understand this implementation may be considered a crime in
-                // some jurisdictions.
-                let decode: (UInt64) -> AsoboyKit.Sample = { raw in
-                    // Extract bytes from little-endian `UInt64`
-                    var raw = raw.littleEndian
-                    let ptr: [UInt8] = withUnsafeBytes(of: &raw) { Array($0) }
-                    // Decode `Float`s from little-endian bytes
-                    let lt: Float = ptr.dropFirst(0).prefix(4).withUnsafeBytes { ptr in
-                        ptr.load(as: Float.self)
-                    }
-                    let rt: Float = ptr.dropFirst(4).prefix(4).withUnsafeBytes { ptr in
-                        ptr.load(as: Float.self)
-                    }
-                    // Construct audio sample
-                    return Sample(lt: lt, rt: rt)
-                }
-
                 // Produce audio sample
-                let sample = decode(emu.sample())
+                let sample = emu.sample()
                 // Forward to audio output
                 cxn.audio.push(sample: sample)
             }
@@ -410,7 +387,7 @@ extension GameBoy: Core {
         cxn.audio.reset()
     }
 
-    func insert(cart: Cartridge) {
+    func insert(cart: consuming Cartridge) {
         cxn.media.insert(cart)
     }
 

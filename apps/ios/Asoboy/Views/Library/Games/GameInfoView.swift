@@ -20,7 +20,9 @@ struct GameInfoView: View {
     @State var game: Game
 
     /// Cartridge header.
-    private var info: Header
+    ///
+    /// Missing if the cartridge is invalid or unsupported.
+    private var info: Cartridge.Header?
 
     /// Global checksum message.
     @State private var showGlobal = false
@@ -29,7 +31,7 @@ struct GameInfoView: View {
 
     init(game: Game) {
         self.game = game
-        self.info = try! AsoboyKit.header(data: game.data)
+        self.info = try? Cartridge(rom: game.data).header
     }
 
     var body: some View {
@@ -73,110 +75,114 @@ struct GameInfoView: View {
                 .buttonStyle(.glassProminent)
             }
             .listRowSeparator(.hidden)
-            // Information
-            Section("Information") {
-                Row("Title") {
-                    Text(info.about.title ?? "Unknown")
-                }
-                Row("Version") {
-                    Text(
-                        String(
-                            format:
-                                "v%d.%d",
-                            ((info.about.version & 0xf0) >> 4) + 1,
-                            info.about.version & 0x0f,
+            if let info {
+                // Information
+                Section("Information") {
+                    Row("Title") {
+                        Text(info.about.title ?? "Unknown")
+                    }
+                    Row("Version") {
+                        Text(
+                            String(
+                                format:
+                                    "v%d.%d",
+                                ((info.about.version & 0xf0) >> 4) + 1,
+                                info.about.version & 0x0f,
+                            )
                         )
-                    )
-                }
-                Row("Region") {
-                    Text(String(describing: info.about.region).capitalized)
-                }
-                Row("Compatibility") {
-                    let support = [
-                        (title: "DMG", allow: info.compat.dmg, color: Color.blue),
-                        (title: "CGB", allow: info.compat.cgb, color: Color.purple),
-                        (title: "SGB", allow: info.compat.sgb, color: Color.red),
-                    ]
-                    .filter { $0.allow }
-                    ForEach(support, id: \.title) {
-                        Badge(title: $0.title, color: $0.color)
+                    }
+                    Row("Region") {
+                        Text(String(describing: info.about.region).capitalized)
+                    }
+                    Row("Compatibility") {
+                        let support = [
+                            (title: "DMG", allow: info.compat.dmg, color: Color.blue),
+                            (title: "CGB", allow: info.compat.cgb, color: Color.purple),
+                            (title: "SGB", allow: info.compat.sgb, color: Color.red),
+                        ]
+                        .filter { $0.allow }
+                        ForEach(support, id: \.title) {
+                            Badge(title: $0.title, color: $0.color)
+                        }
                     }
                 }
-            }
-            // Cartridge
-            Section("Cartridge") {
-                Row("Kind") {
-                    Text(info.mapper.kind)
-                }
-                Row("ROM") {
-                    Text(info.memory.romsz.formatted(.byteCount(style: .memory)))
-                }
-                Row("RAM") {
-                    Text(info.memory.ramsz.formatted(.byteCount(style: .memory)))
-                }
-                if let power = info.mapper.power {
-                    Row("Battery") {
-                        Text(power ? "Yes" : "No")
+                // Cartridge
+                Section("Cartridge") {
+                    Row("Kind") {
+                        Text(info.mapper.kind)
                     }
-                }
-                if let clock = info.mapper.clock {
-                    Row("Clock") {
-                        Text(clock ? "Yes" : "No")
+                    Row("ROM") {
+                        Text(info.memory.romsz.formatted(.byteCount(style: .memory)))
                     }
-                }
-                if let motor = info.mapper.motor {
-                    Row("Rumble") {
-                        Text(motor ? "Yes" : "No")
+                    Row("RAM") {
+                        Text(info.memory.ramsz.formatted(.byteCount(style: .memory)))
+                    }
+                    if let power = info.mapper.power {
+                        Row("Battery") {
+                            Text(power ? "Yes" : "No")
+                        }
+                    }
+                    if let clock = info.mapper.clock {
+                        Row("Clock") {
+                            Text(clock ? "Yes" : "No")
+                        }
+                    }
+                    if let motor = info.mapper.motor {
+                        Row("Rumble") {
+                            Text(motor ? "Yes" : "No")
+                        }
                     }
                 }
             }
             // Checksum
             Section("Checksum") {
-                Row("Header") {
-                    let format = { String(format: "%02X", $0) }
-                    let expect = AsoboyKit.hchk(data: game.data)
-                    let actual = info.check.hchk
-                    Group {
-                        if expect != actual {
-                            Button("Warning", systemImage: "exclamationmark.circle") {
-                                showGlobal.toggle()
+                if let info, let expect = try? Cartridge.hchk(rom: game.data) {
+                    Row("Header") {
+                        let format = { String(format: "%02X", $0) }
+                        let actual = info.check.hchk
+                        Group {
+                            if expect != actual {
+                                Button("Warning", systemImage: "exclamationmark.circle") {
+                                    showGlobal.toggle()
+                                }
+                                .labelStyle(.iconOnly)
+                                .confirmationDialog(
+                                    "Invalid Checksum", isPresented: $showGlobal,
+                                    titleVisibility: .visible
+                                ) {
+                                } message: {
+                                    Text("Expected: \(format(expect))")
+                                }
                             }
-                            .labelStyle(.iconOnly)
-                            .confirmationDialog(
-                                "Invalid Checksum", isPresented: $showGlobal,
-                                titleVisibility: .visible
-                            ) {
-                            } message: {
-                                Text("Expected: \(format(expect))")
-                            }
+                            Text(format(actual))
+                                .monospaced()
                         }
-                        Text(format(actual))
-                            .monospaced()
+                        .foregroundStyle(expect == actual ? .primary : Color.red)
                     }
-                    .foregroundStyle(expect == actual ? .primary : Color.red)
                 }
-                Row("Global") {
-                    let format = { String(format: "%04X", $0) }
-                    let expect = AsoboyKit.gchk(data: game.data)
-                    let actual = info.check.gchk
-                    Group {
-                        if expect != actual {
-                            Button("Warning", systemImage: "exclamationmark.circle") {
-                                showGlobal.toggle()
+                if let info, let expect = try? Cartridge.gchk(rom: game.data) {
+                    Row("Global") {
+                        let format = { String(format: "%04X", $0) }
+                        let actual = info.check.gchk
+                        Group {
+                            if expect != actual {
+                                Button("Warning", systemImage: "exclamationmark.circle") {
+                                    showGlobal.toggle()
+                                }
+                                .labelStyle(.iconOnly)
+                                .confirmationDialog(
+                                    "Invalid Checksum", isPresented: $showGlobal,
+                                    titleVisibility: .visible
+                                ) {
+                                } message: {
+                                    Text("Expected: \(format(expect))")
+                                }
                             }
-                            .labelStyle(.iconOnly)
-                            .confirmationDialog(
-                                "Invalid Checksum", isPresented: $showGlobal,
-                                titleVisibility: .visible
-                            ) {
-                            } message: {
-                                Text("Expected: \(format(expect))")
-                            }
+                            Text(format(actual))
+                                .monospaced()
                         }
-                        Text(format(actual))
-                            .monospaced()
+                        .foregroundStyle(expect == actual ? .primary : Color.red)
                     }
-                    .foregroundStyle(expect == actual ? .primary : Color.red)
                 }
                 Row("CRC32") {
                     let hash = game.data.withUnsafeBytes {

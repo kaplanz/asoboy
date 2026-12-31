@@ -28,14 +28,18 @@ let package = Package(
         .target(
             name: "AsoboyKit",
             dependencies: [
-                .target(name: "asoboyFFI"),
+                .target(name: "AsoboyFFI"),
+            ],
+            swiftSettings: [
+                // The C header requires C23.
+                .unsafeFlags(["-Xcc", "-std=c23"]),
             ],
         ),
         .binaryTarget(
-            name: "asoboyFFI",
+            name: "AsoboyFFI",
             // Swift packages importing this locally will not be able to import
-            // the Rust core unless you use a relative path.
-            path: "./AsoboyKit.xcframework"
+            // the C library unless you use a relative path.
+            path: "./AsoboyFFI.xcframework"
         ),
     ]
 )

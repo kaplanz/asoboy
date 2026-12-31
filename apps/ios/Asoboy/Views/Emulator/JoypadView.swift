@@ -9,7 +9,7 @@ import AsoboyKit
 import SwiftUI
 
 struct JoypadView: View {
-    typealias Callback = (AsoboyKit.Button, Bool) -> Void
+    typealias Callback = (AsoboyKit.GameBoy.Button, Bool) -> Void
 
     /// Event callback.
     let call: Callback
@@ -73,28 +73,28 @@ private struct DPadInput: View {
     @State private var touch: (x: Float, y: Float)?
 
     /// Pressed D-pad inputs.
-    private var input: Set<AsoboyKit.Button> {
+    private var input: Set<AsoboyKit.GameBoy.Button> {
         // Ensure user is touching the D-pad
         guard let touch else { return [] }
 
         // Construct input values
-        var input = Set<AsoboyKit.Button>()
+        var input = Set<AsoboyKit.GameBoy.Button>()
 
         // Determine x-axis
         switch touch.x {
         case 0...0.33:
-            input.insert(AsoboyKit.Button.left)
+            input.insert(AsoboyKit.GameBoy.Button.left)
         case 0.66...1:
-            input.insert(AsoboyKit.Button.right)
+            input.insert(AsoboyKit.GameBoy.Button.right)
         default: break
         }
 
         // Determine y-axis
         switch touch.y {
         case 0...0.33:
-            input.insert(AsoboyKit.Button.up)
+            input.insert(AsoboyKit.GameBoy.Button.up)
         case 0.66...1:
-            input.insert(AsoboyKit.Button.down)
+            input.insert(AsoboyKit.GameBoy.Button.down)
         default: break
         }
 
@@ -183,7 +183,7 @@ private struct GameInput: View {
 
 private struct GameButton: View {
     let call: JoypadView.Callback
-    let role: AsoboyKit.Button
+    let role: AsoboyKit.GameBoy.Button
 
     @State private var isPressed = false
 
@@ -232,7 +232,7 @@ private struct MenuInput: View {
 
 private struct MenuButton: View {
     let call: JoypadView.Callback
-    let role: AsoboyKit.Button
+    let role: AsoboyKit.GameBoy.Button
 
     @State private var isPressed = false
 

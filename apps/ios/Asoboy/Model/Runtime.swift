@@ -21,7 +21,7 @@ final class Runtime {
     /// Play a game.
     func play(_ game: Game) throws {
         // Ensure game is playable
-        let _ = try Cartridge(data: game.data)
+        let _ = try Cartridge(rom: game.data)
         // Instantiate an emulator
         emu = .init()
         // Insert game to emulator

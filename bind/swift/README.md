@@ -1,11 +1,13 @@
-# asoboy-swift
+# AsoboyKit
 
-Swift bindings for `asoboy`.
+Swift package for `asoboy`.
 
 ## Build
 
-Use the included [`Makefile`](./Makefile) to both compile and generate Swift
-bindings:
+Use the included [`Makefile`](./Makefile) to compile the [C library][lib] and
+bundle it for the [package](./pkg):
+
+[lib]: ../capi
 
 ```
 make
@@ -14,8 +16,18 @@ make
 > [!IMPORTANT]
 >
 > In order to compile [`asoboy-ios`](../../apps/ios), you must first compile
-> these bindings. This may eventually become automated within Xcode as a build
+> this library. This may eventually become automated within Xcode as a build
 > step in the future.
+
+## Usage
+
+To use this package, add [`pkg`](./pkg) as a local dependency, then import
+`AsoboyKit`.
+
+> [!IMPORTANT]
+>
+> The C header requires C23, so any target that imports `AsoboyKit` must pass
+> `-Xcc -std=c23` to the Swift compiler.
 
 ## License
 

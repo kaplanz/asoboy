@@ -19,9 +19,9 @@ final class Emulator {
     /// Prepares system.
     func prepare(_ game: Game) throws {
         // Create cart
-        let cart = try Cartridge(data: game.data)
+        var cart = try Cartridge(rom: game.data)
         if let save = game.save {
-            try cart.flash(save: save)
+            try cart.flash(data: save)
         }
         // Insert cart
         core.insert(cart: cart)
@@ -55,8 +55,8 @@ final class Emulator {
         // Stop emulator
         self.core.stop()
         // Update save RAM
-        if cart?.header().mapper.power == true {
-            game?.save = try cart?.dump()
+        if var cart, cart.header.mapper.power == true {
+            game?.save = try cart.dump()
         }
     }
 
@@ -89,7 +89,7 @@ final class Emulator {
     }
 
     /// Forward user input.
-    func input(_ input: AsoboyKit.Button, state: Bool) {
+    func input(_ input: AsoboyKit.GameBoy.Button, state: Bool) {
         core.input.queue.push((input, state))
     }
 

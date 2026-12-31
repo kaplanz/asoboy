@@ -10,7 +10,7 @@ import Foundation
 
 extension Input {
     /// A single input event.
-    typealias Event = (input: Button, state: Bool)
+    typealias Event = (input: AsoboyKit.GameBoy.Button, state: Bool)
 }
 
 /// Input driver.

@@ -5,6 +5,7 @@
 //  Created by Zakhary Kaplan on 2025-08-06.
 //
 
+import AsoboyKit
 import CoreImage
 import Foundation
 
@@ -65,7 +66,7 @@ final class Video: @unchecked Sendable {
         }
 
         // Define image parameters
-        let (wd, ht) = (160, 144)
+        let (wd, ht) = AsoboyKit.GameBoy.lcd
 
         // Render data as image
         return CGImage(

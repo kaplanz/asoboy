@@ -46,7 +46,7 @@ protocol Core {
     ///
     /// Only call this when powered off. When powered on, this leads to
     /// unpredictable behaviour.
-    func insert(cart: Cartridge)
+    func insert(cart: consuming Cartridge)
 
     /// Eject cartridge.
     ///

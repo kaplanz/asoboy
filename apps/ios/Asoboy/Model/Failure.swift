@@ -5,7 +5,6 @@
 //  Created by Zakhary Kaplan on 2025-08-12.
 //
 
-import AsoboyKit
 import Foundation
 import SwiftUI
 
@@ -51,14 +50,7 @@ extension Failure {
 
         /// Error source message.
         var msg: String {
-            if let error = src as? AsoboyKit.Error,
-                let error = Mirror(reflecting: error).children.first?.value,
-                let error = Mirror(reflecting: error).children.first?.value as? String
-            {
-                error
-            } else {
-                src.localizedDescription
-            }
+            src.localizedDescription
         }
 
         // MARK: `impl Identifiable`

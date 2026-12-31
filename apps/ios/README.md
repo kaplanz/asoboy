@@ -11,7 +11,7 @@ This project must be opened and built using Xcode.
 > [!IMPORTANT]
 >
 > In order to compile this application, you must first compile the bindings at
-> [`asoboy-swift`](../../bind/swift). This may eventually become automated
+> [`AsoboyKit`](../../bind/swift). This may eventually become automated
 > within Xcode as a build step in the future.
 
 ## Progress

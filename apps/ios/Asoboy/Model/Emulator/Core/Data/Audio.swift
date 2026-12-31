@@ -11,7 +11,7 @@ import Foundation
 
 extension Audio {
     /// A single audio sample.
-    typealias Sample = AsoboyKit.Sample
+    typealias Sample = AsoboyKit.GameBoy.Sample
 }
 
 /// Audio publisher.

@@ -1,1 +1,8 @@
-*
+# Build directory
+/.build/
+
+# Xcode settings
+/.swiftpm/
+
+# Xcode framework
+/AsoboyFFI.xcframework/

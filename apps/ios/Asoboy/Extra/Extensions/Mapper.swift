@@ -8,7 +8,7 @@
 import AsoboyKit
 import Foundation
 
-extension AsoboyKit.Mapper {
+extension Cartridge.Header.Mapper {
     /// Cartridge kind.
     var kind: String {
         switch self {

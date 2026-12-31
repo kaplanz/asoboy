@@ -77,7 +77,7 @@ struct ControlsSettings: View {
             // Mapping
             if pad.main != nil {
                 Section {
-                    ForEach(AsoboyKit.Button.allCases, id: \.self) { button in
+                    ForEach(AsoboyKit.GameBoy.Button.allCases, id: \.self) { button in
                         Label(
                             String(describing: button).capitalized,
                             systemImage: button.systemImage,
@@ -106,7 +106,7 @@ struct ControlsSettings: View {
         .environment(Gamepad())
 }
 
-extension AsoboyKit.Button {
+extension AsoboyKit.GameBoy.Button {
     public var systemImage: String {
         switch self {
         case .a:
@@ -126,20 +126,5 @@ extension AsoboyKit.Button {
         case .right:
             "dpad.right.filled"
         }
-    }
-}
-
-extension AsoboyKit.Button: @retroactive CaseIterable {
-    public static var allCases: [Self] {
-        [
-            .a,
-            .b,
-            .start,
-            .select,
-            .up,
-            .down,
-            .left,
-            .right,
-        ]
     }
 }

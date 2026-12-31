@@ -13,23 +13,24 @@ import Synchronization
 final class Media: Sendable {
     /// Request events.
     internal let request: Mutex<Request?> = .init(nil)
-    internal enum Request {
+    internal enum Request: ~Copyable {
         case insert(Cartridge)
         case eject
     }
 
     /// Response event.
     internal let respond: Mutex<Response?> = .init(nil)
-    internal enum Response {
+    internal enum Response: ~Copyable {
         case eject(Cartridge)
         case empty
     }
 
     /// Insert a cartridge.
-    func insert(_ cart: Cartridge) {
+    func insert(_ cart: consuming Cartridge) {
         // Insert cartridge
+        var cart: Cartridge? = cart
         request.withLock { event in
-            event = .insert(cart)
+            event = .insert(cart.take()!)
         }
     }
 
@@ -42,11 +43,11 @@ final class Media: Sendable {
         // Return cartridge
         while true {
             // Loop until response
-            guard let event = respond.withLock({ $0 }) else {
+            guard let event = respond.withLock({ $0.take() }) else {
                 continue
             }
             // Handle response
-            switch event {
+            switch consume event {
             case .eject(let cart):
                 return cart
             case .empty:

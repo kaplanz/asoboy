@@ -105,7 +105,7 @@ final class Library {
         // Read the file data
         let data = try Data(contentsOf: url)
         // Check data validity
-        try AsoboyKit.check(data: data)
+        try Cartridge.check(rom: data)
     }
 
     /// Adds a new title to the library
