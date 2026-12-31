@@ -1,6 +1,7 @@
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
 
+import { QUEUE } from "../../writer";
 import { SAMPLE } from "./rate";
 import worklet from "./worklet.js?raw";
 
@@ -14,7 +15,7 @@ export class Stereo extends LitElement {
   }
 
   /**
-   * Opens a port that plays audio samples.
+   * Opens a port to the audio thread's queue.
    */
   async open(): Promise<MessagePort> {
     // Load audio worklet
@@ -22,8 +23,9 @@ export class Stereo extends LitElement {
     const url = URL.createObjectURL(blob);
     await this.ctx.audioWorklet.addModule(url);
     URL.revokeObjectURL(url);
-    const node = new AudioWorkletNode(this.ctx, "chiptune", {
+    const node = new AudioWorkletNode(this.ctx, "reader", {
       outputChannelCount: [2],
+      processorOptions: { size: QUEUE },
     });
     node.connect(this.ctx.destination);
     node.port.onmessage = (event) => {

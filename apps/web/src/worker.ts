@@ -1,12 +1,20 @@
 import type { Button } from "asoboy";
 import { Cartridge, GameBoy } from "asoboy";
 
-import { SAMPLE } from "./parts/stereo/rate";
+import { Filter } from "./filter";
+import { Writer } from "./writer";
 
 /**
  * Maximum cycle batch size.
  */
 const BATCH = 4096;
+
+/**
+ * Audio sample divider.
+ *
+ * Number of clock cycles between audio samples.
+ */
+const AUDIO = 32;
 
 /**
  * Longest time to catch up on (in milliseconds).
@@ -32,7 +40,9 @@ export type Command =
   /** Releases a button. */
   | { type: "release"; button: Button }
   /** Connects the audio output. */
-  | { type: "audio"; port: MessagePort };
+  | { type: "audio"; port: MessagePort }
+  /** Discards queued audio. */
+  | { type: "clear" };
 
 /**
  * Message from the emulator to the page.
@@ -59,10 +69,12 @@ const ctx = {
   clk: 0,
   /** Cycles since the clock instant. */
   idx: 0,
-  /** Audio sample accumulator. */
-  acc: 0,
-  /** Audio output port. */
-  apu: undefined as MessagePort | undefined,
+  /** Total counter. */
+  total: 0,
+  /** Audio filter. */
+  filter: new Filter(),
+  /** Audio sample writer. */
+  apu: undefined as Writer | undefined,
 };
 
 /**
@@ -109,6 +121,9 @@ function loop() {
   // Run pending batches
   while (next() <= now) batch(clock);
 
+  // Play audio samples
+  ctx.apu?.flush();
+
   // Synchronize thread
   //
   // Ensures the thread doesn't exceed nominal frequency as configured.
@@ -135,11 +150,10 @@ function batch(clock: number) {
     //
     // Audio is downsampled to a more reasonable frequency, as practically
     // generating samples each cycle is unnecessary.
-    ctx.acc += SAMPLE;
-    // Produce sample on each accumulated period
-    if (ctx.acc >= clock) {
-      ctx.acc -= clock;
-      ctx.apu?.postMessage(emu.sample());
+    if (ctx.total % AUDIO === 0) {
+      for (const sample of ctx.filter.push(emu.sample(), clock)) {
+        ctx.apu?.push(sample);
+      }
     }
 
     // Sample video
@@ -153,6 +167,7 @@ function batch(clock: number) {
 
     // Count clocked cycle
     ctx.idx++;
+    ctx.total++;
   }
 }
 
@@ -175,17 +190,21 @@ self.onmessage = ({ data: msg }: MessageEvent<Command>) => {
   switch (msg.type) {
     case "start":
       ctx.run = true;
+      ctx.apu?.start();
       retime();
       break;
     case "stop":
       ctx.run = false;
+      ctx.apu?.pause();
       retime();
       break;
     case "reset":
       emu.reset();
+      ctx.apu?.clear();
       break;
     case "speed":
       ctx.spd = msg.value;
+      ctx.apu?.clear();
       retime();
       break;
     case "insert":
@@ -198,7 +217,11 @@ self.onmessage = ({ data: msg }: MessageEvent<Command>) => {
       emu.release(msg.button);
       break;
     case "audio":
-      ctx.apu = msg.port;
+      ctx.apu = new Writer(msg.port);
+      if (ctx.run) ctx.apu.start();
+      break;
+    case "clear":
+      ctx.apu?.clear();
       break;
   }
 };

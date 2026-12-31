@@ -148,6 +148,13 @@ export class App {
   }
 
   /**
+   * Discards queued audio samples.
+   */
+  clear() {
+    this.send({ type: "clear" });
+  }
+
+  /**
    * Sends a command to the emulator.
    */
   private async send(msg: Command, transfer: Transferable[] = []) {

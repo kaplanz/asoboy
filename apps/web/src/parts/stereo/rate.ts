@@ -1,2 +1,2 @@
 /** Audio sample rate (in hertz). */
-export const SAMPLE = 44_100;
+export const SAMPLE = 131_072;

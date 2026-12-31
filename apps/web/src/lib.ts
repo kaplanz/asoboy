@@ -59,6 +59,8 @@ export class GameBoy extends LitElement {
 
   private toggleAudio = async () => {
     await this.apu.toggle();
+    // Discard samples queued while muted
+    this.app.clear();
     this.requestUpdate();
   };
 
