@@ -93,11 +93,8 @@ impl Pipeline {
             );
             // Update the fetcher's location
             self.bgw.layer = Layer::Window;
-            // Clear background scroll
-            if self.scx > 0 {
-                self.scx = 0;
-                trace!("cleared background pixel: {}", self.scx);
-            }
+            // Discard window pixels left of the screen
+            self.scx = 7u8.saturating_sub(ppu.reg.wx.load());
         }
         //
         // Perform a restart on either condition
