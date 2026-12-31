@@ -59,6 +59,9 @@ impl Clocking {
             return false;
         };
 
+        // Take current timestamp
+        let time = Instant::now();
+
         // Compute sync timestamp
         //
         // Note the order of operations here is important, namely that the
@@ -68,14 +71,14 @@ impl Clocking {
         let sync = clk + idx * Duration::from_secs(1) / frq;
 
         // Compare current time against schedule
-        if sync.elapsed() > Duration::ZERO {
+        if time > sync {
             // If running behind, no sync needed
             false
         } else {
-            // If running ahead, simply yield this thread. This causes the
-            // operating system to reschedule us, allowing the wall-clock to
-            // catch up.
-            thread::yield_now();
+            // If running ahead, sleep this thread until scheduled wakeup. This
+            // causes the operating system to reschedule us, allowing the
+            // wall-clock to catch up.
+            thread::sleep(sync - time);
             // Indicate to the caller than a sync occurred.
             true
         }

@@ -26,6 +26,9 @@ pub mod sync;
 use self::perf::Profiler;
 use self::sync::Clocking;
 
+/// Maximum cycle batch size.
+const BATCH: u32 = 4096;
+
 /// Emulator context.
 #[derive(Debug)]
 pub struct Context {
@@ -97,98 +100,107 @@ pub fn main(args: &Cli) -> Result<()> {
             continue;
         }
 
-        // Cycle emulator
+        // Batch execution
         //
-        // Advances the emulator by a single virtual clock cycle.
-        emu.cycle();
-
-        // Sample audio
-        //
-        // Audio is sampled each cycle in order to ensure the audio system
-        // remain busy, otherwise, audible "pops" will sound.
-        if !args.cli.mute {
-            app::data::audio::push(emu.sample().mix());
-        }
-
-        // Sample video
-        //
-        // Video is sampled only once per vsync, then the emulator indicates it
-        // has completed drawing the frame.
-        if !args.cli.headless && emu.vsync() {
-            // Render video frame
-            app::data::video::draw(emu.frame().into());
-            // Render debug frame
+        // Running several cycles together allows for more efficient operation,
+        // as bookkeeping every cycle is unnecessary. Each batch is limited to
+        // about a millisecond, so it is smaller at lower frequencies.
+        let size = ctx
+            .clock
+            .frq
+            .map_or(BATCH, |freq| (freq / 1024).clamp(1, BATCH));
+        for _ in 0..size {
+            // Cycle emulator
             //
-            // This contains a graphical representation of the contents of VRAM.
-            #[cfg(feature = "gfx")]
-            if args.dbg.vram {
-                let debug = match &emu {
-                    asoboy::GameBoy::Dmg0(dmg) => dmg::dbg::ppu(dmg),
-                    asoboy::GameBoy::DmgA(dmg)
-                    | asoboy::GameBoy::DmgB(dmg)
-                    | asoboy::GameBoy::DmgC(dmg) => dmg::dbg::ppu(dmg),
-                    _ => unreachable!(),
-                };
-                app::data::debug::gfx::draw(debug);
-            }
-        }
+            // Advances the emulator by a single virtual clock cycle.
+            emu.cycle();
 
-        // Sample trace
-        //
-        // Processor tracing only occurs on the the first T-cycle of the CPU's
-        // fetch/done stage.
-        #[cfg(feature = "trace")]
-        if let Some(trace) = trace.as_mut()
-            && ctx.total % 4 == 0
-        {
-            let busy = match &emu {
-                asoboy::GameBoy::Dmg0(dmg) => dmg.inner().soc.cpu.busy(),
-                asoboy::GameBoy::DmgA(dmg)
-                | asoboy::GameBoy::DmgB(dmg)
-                | asoboy::GameBoy::DmgC(dmg) => dmg.inner().soc.cpu.busy(),
-                _ => unreachable!(),
-            };
-            if !busy {
-                match trace.emit(&emu) {
-                    // Exit on completion
-                    Err(trace::Error::Finished) => {
-                        info!("trace comparison successful");
-                        app::exit(app::Exit::Tracelog);
-                        break;
-                    }
-                    res => res.context("failed to emit trace entry")?,
+            // Sample audio
+            //
+            // Audio is sampled each cycle in order to ensure the audio system
+            // remain busy, otherwise, audible "pops" will sound.
+            if !args.cli.mute {
+                app::data::audio::push(emu.sample().mix());
+            }
+
+            // Sample video
+            //
+            // Video is sampled only once per vsync, then the emulator indicates
+            // it has completed drawing the frame.
+            if !args.cli.headless && emu.vsync() {
+                // Render video frame
+                app::data::video::draw(emu.frame().into());
+                // Render debug frame
+                //
+                // This contains a graphical representation of the contents of
+                // VRAM.
+                #[cfg(feature = "gfx")]
+                if args.dbg.vram {
+                    let debug = match &emu {
+                        asoboy::GameBoy::Dmg0(dmg) => dmg::dbg::ppu(dmg),
+                        asoboy::GameBoy::DmgA(dmg)
+                        | asoboy::GameBoy::DmgB(dmg)
+                        | asoboy::GameBoy::DmgC(dmg) => dmg::dbg::ppu(dmg),
+                        _ => unreachable!(),
+                    };
+                    app::data::debug::gfx::draw(debug);
                 }
             }
-        }
 
-        // Perform lower-frequency actions
-        if ctx.total % u64::from(ctx.clock.frq.unwrap_or(dmg::CLOCK) / 64) == 0 {
-            // Sample input
+            // Sample trace
             //
-            // Joypad input is sampled to the emulator ~64 times per second, as
-            // doing so more often impacts performance and shouldn't be
-            // noticeable to users. This improves overall emulation efficiency.
-            let keys = app::data::input::take();
-            if !keys.is_empty() {
-                emu.recv(keys);
+            // Processor tracing only occurs on the the first T-cycle of the
+            // CPU's fetch/done stage.
+            #[cfg(feature = "trace")]
+            if let Some(trace) = trace.as_mut()
+                && ctx.total % 4 == 0
+            {
+                let busy = match &emu {
+                    asoboy::GameBoy::Dmg0(dmg) => dmg.inner().soc.cpu.busy(),
+                    asoboy::GameBoy::DmgA(dmg)
+                    | asoboy::GameBoy::DmgB(dmg)
+                    | asoboy::GameBoy::DmgC(dmg) => dmg.inner().soc.cpu.busy(),
+                    _ => unreachable!(),
+                };
+                if !busy {
+                    match trace.emit(&emu) {
+                        // Exit on completion
+                        Err(trace::Error::Finished) => {
+                            info!("trace comparison successful");
+                            app::exit(app::Exit::Tracelog);
+                            break;
+                        }
+                        res => res.context("failed to emit trace entry")?,
+                    }
+                }
             }
 
-            // Report performance
-            //
-            // Approximately once per second, we should generate a performance
-            // report. This will be logged and updated in the window's title.
-            if let Some(freq) = ctx.batch.report_delay() {
-                // Log performance
-                debug!("{}", self::frequency(freq));
-                // Set performance
-                app::data::bench::update(freq);
-            }
+            // Count clocked cycle
+            ctx.clock.tick();
+            ctx.batch.tick();
+            ctx.total += 1;
         }
 
-        // Count clocked cycle
-        ctx.clock.tick();
-        ctx.batch.tick();
-        ctx.total += 1;
+        // Sample input
+        //
+        // Joypad input is sampled to the emulator once per batch, as doing so
+        // more often impacts performance and shouldn't be noticeable to users.
+        // This improves overall emulation efficiency.
+        let keys = app::data::input::take();
+        if !keys.is_empty() {
+            emu.recv(keys);
+        }
+
+        // Report performance
+        //
+        // Approximately once per second, we should generate a performance
+        // report. This will be logged and updated in the window's title.
+        if let Some(freq) = ctx.batch.report_delay() {
+            // Log performance
+            debug!("{}", self::frequency(freq));
+            // Set performance
+            app::data::bench::update(freq);
+        }
     }
 
     // Report benchmark
