@@ -14,7 +14,11 @@ let CLOCK = AsoboyKit.GameBoy.clock
 /// Maximum cycle batch size.
 let BATCH: UInt32 = 4096
 /// Audio sample divider.
-let AUDIO: UInt32 = 64
+let AUDIO: UInt32 = 32
+/// Audio sample rate (in hertz).
+let SAMPLE = CLOCK / AUDIO
+/// Audio queue capacity (in samples).
+let QUEUE = 1 << 13
 /// Video frame rate.
 let VIDEO = AsoboyKit.GameBoy.frame
 
@@ -22,6 +26,8 @@ let VIDEO = AsoboyKit.GameBoy.frame
 private struct Context {
     /// Clock timings.
     var clock: Clocking = .init()
+    /// Audio filter.
+    var filter: Audio.Filter = .init()
     /// Batch counter.
     var batch: Profiler = .init()
     /// Start instant.
@@ -192,11 +198,15 @@ private func main(cxn: Connect) {
             //
             // Audio is downsampled to a more reasonable frequency, as
             // practically generating samples each cycle is unnecessary.
-            if ctx.total % UInt64(AUDIO) == 0 {
+            if ctx.total.isMultiple(of: UInt64(AUDIO)) {
                 // Produce audio sample
                 let sample = emu.sample()
-                // Forward to audio output
-                cxn.audio.push(sample: sample)
+                // Fit to playback rate
+                let freq = ctx.clock.frq ?? CLOCK
+                for sample in ctx.filter.push(sample, freq: freq) {
+                    // Forward to audio output
+                    cxn.audio.push(sample: sample)
+                }
             }
 
             // Sample video
@@ -412,6 +422,6 @@ extension GameBoy: Core {
         // Re-time emulator
         cxn.speed.withLock { $0 = speed }
         // Re-time playback
-        cxn.audio.retime(rate: speed.freq ?? CLOCK)
+        cxn.audio.retime()
     }
 }

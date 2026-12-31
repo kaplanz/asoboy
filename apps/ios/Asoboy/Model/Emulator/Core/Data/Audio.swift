@@ -17,166 +17,197 @@ extension Audio {
 /// Audio publisher.
 @Observable
 final class Audio {
-    /// Sample storage.
-    private let data: RingBuffer<Sample> = .init()
-    /// Audio sampler.
-    private var play: Playback?
+    /// Sample writer.
+    private let writer: Writer
+    /// Sample reader.
+    private let reader: Reader
 
     init() {
-        self.retime(rate: CLOCK)
+        let ring: RingBuffer<Sample> = .init(capacity: QUEUE)
+        writer = .init(ring: ring)
+        reader = .init(ring: ring)
     }
 
     /// Publish an audio sample.
     func push(sample: Sample) {
-        data.push(sample)
+        writer.push(sample)
     }
 
     /// Resume audio.
     func start() {
-        try? play?.engine.start()
+        try? reader.engine.start()
     }
 
     /// Stop audio.
     func stop() {
-        play?.engine.stop()
+        reader.engine.stop()
     }
 
     /// Pause audio.
     func pause() {
-        play?.engine.pause()
+        reader.engine.pause()
     }
 
     /// Reset audio.
     func reset() {
         // Reset engine
-        play?.engine.reset()
+        reader.engine.reset()
         // Clear buffer
-        data.clear()
+        reader.clear()
     }
 
     /// Re-time audio.
-    func retime(rate: UInt32) {
-        // Stop old engine
+    func retime() {
+        // Stop engine
         self.stop()
         // Clear old samples
-        data.clear()
-        // Make new engine
-        play = .init(data: data, rate: rate)
-        // Play new engine
+        reader.clear()
+        // Start engine
         self.start()
     }
 }
 
-@Observable
-private final class Playback: @unchecked Sendable {
-    fileprivate let engine: AVAudioEngine = .init()
-    fileprivate var source: AVAudioSourceNode!
-    fileprivate let worker: AVAudioConverter!
-    fileprivate let sample: RingBuffer<Audio.Sample>
-    fileprivate let buffer: AVAudioPCMBuffer!
+extension Audio {
+    /// Audio sample writer.
+    private struct Writer {
+        /// Sample producer.
+        let ring: RingBuffer<Sample>
 
-    deinit {
-        engine.stop()
+        /// Push an audio sample.
+        func push(_ sample: Sample) {
+            ring.push(sample)
+        }
     }
 
-    init(data: RingBuffer<Audio.Sample>, rate: UInt32 = CLOCK) {
-        // Retain sample buffer
-        sample = data
+    /// Audio sample reader.
+    @Observable
+    fileprivate final class Reader {
+        fileprivate let engine: AVAudioEngine = .init()
+        fileprivate var source: AVAudioSourceNode!
+        fileprivate let worker: AVAudioConverter!
+        fileprivate let ring: RingBuffer<Sample>
+        fileprivate let buffer: AVAudioPCMBuffer!
+        /// Wait for samples.
+        ///
+        /// Raised once the queue runs dry or is cleared, and lowered once it is
+        /// half full.
+        @ObservationIgnored @Atomic fileprivate var wait: Bool = true
 
-        // Initialize converter
-        let worker = AVAudioConverter(
-            from: AVAudioFormat(
-                commonFormat: .pcmFormatFloat32,
-                sampleRate: Double(rate / AUDIO),
-                channels: 2,
-                interleaved: false,
-            )!,
-            to: engine.outputNode.outputFormat(forBus: 0)
-        )!
-        self.worker = worker
-
-        // Declare input buffer
-        buffer = .init(pcmFormat: worker.inputFormat, frameCapacity: 1 << 12)
-
-        // Create source node
-        source = .init { [weak self] _, _, _, audioBufferList -> OSStatus in
-            guard let self else { return noErr }
-
-            // Resample data from emulator
-            self.resample(ioData: audioBufferList)
-            return noErr
+        deinit {
+            engine.stop()
         }
 
-        // Connect audio graph
-        engine.attach(source)
-        engine.connect(source, to: engine.mainMixerNode, format: worker.outputFormat)
+        init(ring: RingBuffer<Sample>) {
+            // Retain sample queue
+            self.ring = ring
 
-        // Start audio engine
-        try? self.engine.start()
-    }
+            // Initialize converter
+            let worker = AVAudioConverter(
+                from: AVAudioFormat(
+                    commonFormat: .pcmFormatFloat32,
+                    sampleRate: Double(SAMPLE),
+                    channels: 2,
+                    interleaved: false,
+                )!,
+                to: engine.outputNode.outputFormat(forBus: 0)
+            )!
+            self.worker = worker
 
-    private func refill(numberOfFrames: AVAudioPacketCount) -> AVAudioPCMBuffer {
-        // Get pointers to audio channels
-        let data = (
-            lt: buffer.floatChannelData![0],
-            rt: buffer.floatChannelData![1],
-        )
+            // Declare input buffer
+            buffer = .init(pcmFormat: worker.inputFormat, frameCapacity: 1 << 12)
 
-        // Sample input from emulator
-        var counter = 0
-        while counter < numberOfFrames {
-            // Fetch sample from emulator
-            guard let sample = sample.pop() else { break }
+            // Create source node
+            source = .init { [weak self] _, _, _, audioBufferList -> OSStatus in
+                guard let self else { return noErr }
 
-            // Add sample to input buffer
-            data.lt[counter] = sample.lt
-            data.rt[counter] = sample.rt
-
-            // Increment sample counter
-            counter += 1
-
-            // Ensure no overflow
-            guard counter < buffer.frameCapacity else { break }
-        }
-
-        // Update source buffer's frame length
-        buffer.frameLength = .init(counter)
-
-        // Return the refilled source buffer
-        return buffer
-    }
-
-    private func resample(ioData: UnsafeMutablePointer<AudioBufferList>) {
-        // Create output audio buffer
-        guard
-            let output = AVAudioPCMBuffer(
-                pcmFormat: worker.outputFormat,
-                bufferListNoCopy: ioData,
-            )
-        else { return }
-
-        // Hold any conversion errors
-        var error: NSError?
-
-        // Conversion onto output buffer
-        let status = worker.convert(to: output, error: &error) {
-            [unowned self] numberOfFrames, inputStatus in
-            // Only fill if we have enough data
-            if sample.count > numberOfFrames {
-                // Tell converter data is available
-                inputStatus.pointee = .haveData
-                // Refill buffer with samples
-                return self.refill(numberOfFrames: numberOfFrames)
-            } else {
-                // Tell converter there's no data
-                inputStatus.pointee = .noDataNow
-                return nil
+                // Resample data from emulator
+                self.resample(ioData: audioBufferList)
+                return noErr
             }
+
+            // Connect audio graph
+            engine.attach(source)
+            engine.connect(source, to: engine.mainMixerNode, format: worker.outputFormat)
+
+            // Start audio engine
+            try? self.engine.start()
         }
 
-        // Log any conversion errors
-        if status == .error, let error {
-            log.error("failed to convert audio: \(error.localizedDescription)")
+        /// Clear the queue, then wait for more samples.
+        func clear() {
+            ring.clear()
+            wait = true
+        }
+
+        private func refill(numberOfFrames: AVAudioPacketCount) -> AVAudioPCMBuffer {
+            // Get pointers to audio channels
+            let data = (
+                lt: buffer.floatChannelData![0],
+                rt: buffer.floatChannelData![1],
+            )
+
+            // Sample input from emulator
+            var counter = 0
+            while counter < numberOfFrames {
+                // Fetch sample from emulator
+                guard let sample = ring.pop() else { break }
+
+                // Add sample to input buffer
+                data.lt[counter] = sample.lt
+                data.rt[counter] = sample.rt
+
+                // Increment sample counter
+                counter += 1
+
+                // Ensure no overflow
+                guard counter < buffer.frameCapacity else { break }
+            }
+
+            // Update source buffer's frame length
+            buffer.frameLength = .init(counter)
+
+            // Return the refilled source buffer
+            return buffer
+        }
+
+        private func resample(ioData: UnsafeMutablePointer<AudioBufferList>) {
+            // Create output audio buffer
+            guard
+                let output = AVAudioPCMBuffer(
+                    pcmFormat: worker.outputFormat,
+                    bufferListNoCopy: ioData,
+                )
+            else { return }
+
+            // Hold any conversion errors
+            var error: NSError?
+
+            // Conversion onto output buffer
+            let status = worker.convert(to: output, error: &error) {
+                [unowned self] numberOfFrames, inputStatus in
+                // Stop waiting once half full
+                if wait, ring.count >= QUEUE / 2 {
+                    wait = false
+                }
+                // Only fill if we have enough data
+                if !wait, ring.count > numberOfFrames {
+                    // Tell converter data is available
+                    inputStatus.pointee = .haveData
+                    // Refill buffer with samples
+                    return self.refill(numberOfFrames: numberOfFrames)
+                } else {
+                    // Wait for more samples
+                    wait = true
+                    // Tell converter there's no data
+                    inputStatus.pointee = .noDataNow
+                    return nil
+                }
+            }
+
+            // Log any conversion errors
+            if status == .error, let error {
+                log.error("failed to convert audio: \(error.localizedDescription)")
+            }
         }
     }
 }
