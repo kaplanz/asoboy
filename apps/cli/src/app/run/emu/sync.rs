@@ -98,6 +98,28 @@ impl Clocking {
 
     /// Resets synchronization clock.
     pub fn reset(&mut self) {
-        std::mem::take(self);
+        self.clk = Instant::now();
+        self.idx = 0;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use asoboy::core::dmg;
+
+    use super::Clocking;
+
+    #[test]
+    fn overflow_works() {
+        // Prepare to overflow
+        let mut clock = Clocking {
+            frq: Some(dmg::CLOCK),
+            idx: u32::MAX,
+            ..Clocking::default()
+        };
+        clock.tick();
+        // Counter restarts, but frequency is kept
+        assert_eq!(clock.idx, 0);
+        assert_eq!(clock.frq, Some(dmg::CLOCK));
     }
 }
