@@ -11,8 +11,8 @@ import Synchronization
 
 /// Clock frequency.
 let CLOCK = AsoboyKit.GameBoy.clock
-/// Cycle batch size.
-let BATCH: UInt32 = 64
+/// Maximum cycle batch size.
+let BATCH: UInt32 = 4096
 /// Audio sample divider.
 let AUDIO: UInt32 = 64
 /// Video frame rate.
@@ -171,8 +171,7 @@ private func main(cxn: Connect) {
 
         // Synchronize thread
         //
-        // Ensures the thread doesn't exceed nominal frequency as
-        // configured.
+        // Ensures the thread doesn't exceed nominal frequency as configured.
         if ctx.clock.sync() {
             continue
         }
@@ -180,8 +179,10 @@ private func main(cxn: Connect) {
         // Batch execution
         //
         // Running several cycles together allows for more efficient operation,
-        // as bookkeeping every cycle is unnecessary.
-        for _ in 0...BATCH {
+        // as bookkeeping every cycle is unnecessary. Each batch is limited to
+        // about a millisecond, so it is smaller at lower frequencies.
+        let size = ctx.clock.frq.map { min(max(1, $0 / 1024), BATCH) } ?? BATCH
+        for _ in 0..<size {
             // Cycle emulator
             //
             // Advances the emulator by a single virtual clock cycle.
@@ -224,10 +225,9 @@ private func main(cxn: Connect) {
 
         // Sample input
         //
-        // Joypad input is sampled to the emulator ~64 times per second,
-        // as doing so more often impacts performance and shouldn't be
-        // noticeable to users. This improves overall emulation
-        // efficiency.
+        // Joypad input is sampled to the emulator once per batch, as doing so
+        // more often impacts performance and shouldn't be noticeable to users.
+        // This improves overall emulation efficiency.
         while let (input, state) = cxn.input.queue.pop() {
             (state ? emu.press : emu.release)(input)
         }
