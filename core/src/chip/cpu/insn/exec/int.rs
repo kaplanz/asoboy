@@ -32,12 +32,12 @@ fn cycle4(_: u8, cpu: &mut Cpu) -> Option<Instruction> {
     // Load LSB
     let lsb = cpu.reg.pc.load().to_le_bytes()[0];
 
-    // Push LSB -> [--SP]
-    cpu.pushbyte(lsb);
-
-    // Combine Z <- Z & IF after the low push
+    // Combine Z <- Z & IF before the low push
     let z = cpu.reg.z.load() & cpu.irq.flg();
     cpu.reg.z.store(z);
+
+    // Push LSB -> [--SP]
+    cpu.pushbyte(lsb);
 
     // Proceed
     cpu.step(cycle5)

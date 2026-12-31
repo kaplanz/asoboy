@@ -222,3 +222,22 @@ fn stop_held_works() {
     assert!(emu.main.soc.cpu.halted());
     assert_eq!(emu.main.soc.cpu.reg.pc, 0xc002);
 }
+
+#[test]
+fn int_push_flag_works() {
+    let mut emu = setup();
+    // EI; NOP
+    load(&mut emu, &[0xfb, 0x00]);
+    let cpu = &mut emu.main.soc.cpu;
+    // Overwrite IF with the low byte of PC
+    cpu.reg.sp = 0xff11;
+    cpu.blk.bus.write(0xffff, 0x04);
+    cpu.blk.bus.write(0xff0f, 0x04);
+    for _ in 0..28 {
+        emu.cycle();
+    }
+
+    // Check if the original interrupt was handled
+    assert_eq!(emu.main.soc.cpu.reg.sp, 0xff0f);
+    assert_eq!(emu.main.soc.cpu.reg.pc, 0x0050);
+}
