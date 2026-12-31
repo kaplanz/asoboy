@@ -40,6 +40,8 @@ impl VBlank {
                 // Reset scanline
                 ppu.reg.ly.store(0);
                 ppu.etc.line = 0;
+                // Reset window trigger latch
+                ppu.etc.ytrg = false;
                 // Enter scan
                 debug!("entered mode 2: scan OAM");
                 Mode::Scan(self.into())
