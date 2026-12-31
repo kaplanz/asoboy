@@ -11,15 +11,25 @@ use log::debug;
 use crate::app;
 use crate::exe::run::Cli;
 
-mod buf;
+mod buffer;
+mod filter;
 
-pub use self::buf::Stream;
+pub use self::buffer::{Reader, Writer, queue};
+pub use self::filter::Filter;
 
 /// Audio channel count.
-pub const CHANNELS: usize = 2;
+const CHANNELS: usize = 2;
 
-/// Audio latency maximum (in milliseconds).
-pub const LATENCY: usize = 100;
+/// Audio sample divider.
+///
+/// Number of clock cycles between audio samples.
+pub const AUDIO: u32 = 32;
+
+/// Audio sample rate (in hertz).
+const SAMPLE: u32 = dmg::CLOCK / AUDIO;
+
+/// Audio buffer size (in samples).
+const BUFFER: usize = 3 << 10;
 
 /// Audio main.
 pub fn main(args: &Cli) -> Result<()> {
@@ -30,23 +40,17 @@ pub fn main(args: &Cli) -> Result<()> {
     }
 
     // Define sample rates
-    let ifrq = args
-        .cli
-        .spd
-        .clone()
-        .unwrap_or_default()
-        .freq()
-        .unwrap_or(dmg::CLOCK);
+    let ifrq = SAMPLE;
     let ofrq = args.cfg.data.audio.rate;
 
     // Initialize audio system
-    app::data::audio::init(ifrq, ofrq);
+    let mut reader = app::data::audio::init(ifrq, ofrq);
 
     // Define output device parameters
     let params = tinyaudio::OutputDeviceParameters {
         channels_count: CHANNELS,
         sample_rate: ofrq as usize,
-        channel_sample_count: ofrq as usize * LATENCY / 1000,
+        channel_sample_count: BUFFER * ofrq as usize / ifrq as usize,
     };
 
     // Run output device loop with proper error handling
@@ -60,7 +64,7 @@ pub fn main(args: &Cli) -> Result<()> {
             //
             // If the audio buffer can't produce a next sample, we instead reuse
             // the previous sample, preventing audio "pop."
-            sample = app::data::audio::pull().unwrap_or(sample);
+            sample = reader.pull().unwrap_or(sample);
 
             // Update the sample value for each output channel
             //

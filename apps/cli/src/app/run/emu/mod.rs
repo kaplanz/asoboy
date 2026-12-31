@@ -15,6 +15,7 @@ use log::{debug, info};
 use crate::app;
 #[cfg(feature = "trace")]
 use crate::app::dbg::trace;
+use crate::app::run::aux::{AUDIO, Filter};
 use crate::exe::run::Cli;
 
 pub mod drop;
@@ -36,6 +37,8 @@ pub struct Context {
     pub pause: bool,
     /// Clock timings.
     pub clock: Clocking,
+    /// Audio filter.
+    pub filter: Filter,
     /// Batch counter.
     pub batch: Profiler,
     /// Start instant.
@@ -49,6 +52,7 @@ impl Default for Context {
         Self {
             pause: false,
             clock: Clocking::default(),
+            filter: Filter::default(),
             batch: Profiler::default(),
             start: Instant::now(),
             total: u64::default(),
@@ -117,10 +121,16 @@ pub fn main(args: &Cli) -> Result<()> {
 
             // Sample audio
             //
-            // Audio is sampled each cycle in order to ensure the audio system
-            // remain busy, otherwise, audible "pops" will sound.
-            if !args.cli.mute {
-                app::data::audio::push(emu.sample().mix());
+            // Audio is downsampled to a more reasonable frequency, as
+            // practically generating samples each cycle is unnecessary.
+            if !args.cli.mute && ctx.total.is_multiple_of(AUDIO.into()) {
+                // Produce audio sample
+                let sample = emu.sample().mix();
+                // Fit to playback rate
+                let freq = ctx.clock.frq.unwrap_or(dmg::CLOCK);
+                for sample in ctx.filter.push(sample, freq) {
+                    app::data::audio::push(sample);
+                }
             }
 
             // Sample video

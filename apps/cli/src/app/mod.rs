@@ -98,31 +98,30 @@ pub mod data {
         use log::debug;
         use parking_lot::Mutex;
 
-        use crate::app::run::aux::Stream;
+        use crate::app::run::aux::{self, Reader, Writer};
 
-        /// Audio system stream.
-        static STREAM: OnceLock<Mutex<Stream>> = OnceLock::new();
+        /// Audio sample writer.
+        static WRITER: OnceLock<Mutex<Writer>> = OnceLock::new();
 
         /// Initializes the audio system.
-        pub fn init(ifrq: u32, ofrq: u32) {
+        ///
+        /// # Returns
+        ///
+        /// Reader of the samples pushed to the audio system.
+        pub fn init(ifrq: u32, ofrq: u32) -> Reader {
             debug!("audio sample rate: (input: {ifrq}, output: {ofrq})");
-            STREAM.get_or_init(|| Mutex::new(Stream::new(ifrq, ofrq)));
+            let (writer, reader) = aux::queue(ifrq, ofrq);
+            WRITER.get_or_init(|| Mutex::new(writer));
+            reader
         }
 
         /// Pushes a sample to the audio system.
         ///
         /// This function blocks if the mutex is held by another thread.
         pub fn push(sample: Sample) {
-            if let Some(stream) = STREAM.get() {
-                stream.lock().push(sample);
+            if let Some(writer) = WRITER.get() {
+                writer.lock().push(sample);
             }
-        }
-
-        /// Pulls a sample from the audio system.
-        ///
-        /// This function blocks if the mutex is held by another thread.
-        pub fn pull() -> Option<Sample> {
-            STREAM.get()?.lock().pull()
         }
     }
 
