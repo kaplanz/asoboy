@@ -68,7 +68,7 @@ behaviours.
 #### Results
 
 ```
-28 passed; 17 failed;
+28 passed; 16 failed; 1 ignored;
 ```
 
 <details>
@@ -103,7 +103,7 @@ behaviours.
   |  ❌  | `dmg_sound/rom_singles/12-wave write while on.gb`   |
   |  ✅  | `halt_bug.gb`                                       |
   |  ✅  | `instr_timing/instr_timing.gb`                      |
-  |  ❌  | `interrupt_time/interrupt_time.gb`                  |
+  |  ➖  | `interrupt_time/interrupt_time.gb`                  |
   |  ✅  | `mem_timing/individual/01-read_timing.gb`           |
   |  ✅  | `mem_timing/individual/02-write_timing.gb`          |
   |  ✅  | `mem_timing/individual/03-modify_timing.gb`         |

@@ -184,9 +184,10 @@ impl Debug for Error {
 }
 
 macro_rules! test {
-    ($($test:ident = ($check:path, $path:tt);)*) => {
+    ($($(#[$attr:meta])* $test:ident = ($check:path, $path:tt);)*) => {
         $(
             #[test]
+            $(#[$attr])*
             fn $test() -> Result<()> {
                 emulate(include_bytes!($path), $check)
             }
@@ -222,6 +223,7 @@ test! {
     dmg_sound_rom_singles_12_wave_write_while_on   = (check::memory, "../roms/test/blargg/dmg_sound/rom_singles/12-wave write while on.gb");
     halt_bug                                       = (check::screen, "../roms/test/blargg/halt_bug.gb");
     instr_timing_instr_timing                      = (check::serial, "../roms/test/blargg/instr_timing/instr_timing.gb");
+    #[ignore = "not supported on DMG"]
     interrupt_time_interrupt_time                  = (check::serial, "../roms/test/blargg/interrupt_time/interrupt_time.gb");
     mem_timing_individual_01_read_timing           = (check::serial, "../roms/test/blargg/mem_timing/individual/01-read_timing.gb");
     mem_timing_individual_02_write_timing          = (check::serial, "../roms/test/blargg/mem_timing/individual/02-write_timing.gb");
