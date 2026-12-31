@@ -72,15 +72,6 @@ struct LibraryItem<V: View>: View {
                     }
                 }
             }
-            .swipeActions(edge: .leading) {
-                Button(
-                    game.meta.star ? "Unfavourite" : "Favourite",
-                    systemImage: game.meta.star ? "star.slash" : "star"
-                ) {
-                    withAnimation { game.meta.star.toggle() }
-                }
-                .tint(.yellow)
-            }
             .onTapGesture {
                 do { try app.play(game) } catch { err.log(error) }
             }

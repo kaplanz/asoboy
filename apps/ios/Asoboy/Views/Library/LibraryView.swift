@@ -5,7 +5,6 @@
 //  Created by Zakhary Kaplan on 2024-06-20.
 //
 
-import Algorithms
 import SwiftUI
 
 struct LibraryView: View {
@@ -20,49 +19,33 @@ struct LibraryView: View {
     /// Searching the library.
     @FocusState private var search: Bool
 
-    /// Game library
-    private var games: ([Game], [Game]) {
+    /// Game library.
+    private var games: [Game] {
         lib
             .games
             .filter {
                 query.isEmpty || $0.name.localizedStandardContains(query)
             }
             .sorted(using: KeyPathComparator(\.name.localizedLowercase))
-            .partitioned(by: \.meta.star)
     }
 
     var body: some View {
-        let (other, stars) = games
-        List {
-            if !stars.isEmpty {
-                Section {
-                    LazyVGrid(
-                        columns: [
-                            GridItem(.adaptive(minimum: 125, maximum: 240), spacing: 12)
-                        ],
-                        spacing: 12,
-                    ) {
-                        ForEach(stars, id: \.self) { game in
-                            LibraryItem(game: game) {
-                                Tile(game: game)
-                            }
-                        }
-                    }
-                    .listRowInsets(.all, 12)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                }
-                .listSectionMargins(.vertical, 0)
-            }
-            Section("All Games") {
-                ForEach(other, id: \.self) { game in
+        ScrollView {
+            LazyVGrid(
+                columns: [
+                    GridItem(.adaptive(minimum: 125, maximum: 240), spacing: 12, alignment: .top)
+                ],
+                spacing: 12,
+            ) {
+                ForEach(games, id: \.self) { game in
                     LibraryItem(game: game) {
-                        Row(game: game)
+                        Tile(game: game)
                     }
                 }
             }
+            .padding()
         }
-        .listStyle(.insetGrouped)
+        .background(.background.secondary)
         .navigationTitle("Library")
         .searchable(text: $query)
         .searchFocused($search)
@@ -70,7 +53,7 @@ struct LibraryView: View {
         .overlay {
             if search && query.isEmpty {
                 ContentUnavailableView.search
-            } else if !query.isEmpty && other.isEmpty && stars.isEmpty {
+            } else if !query.isEmpty && games.isEmpty {
                 ContentUnavailableView.search(text: query)
             } else if lib.games.isEmpty {
                 ContentUnavailableView {
@@ -123,7 +106,7 @@ struct LibraryView: View {
     }
 }
 
-/// Favourite game tile.
+/// Game tile.
 private struct Tile: View {
     /// Game shown.
     let game: Game
@@ -143,22 +126,6 @@ private struct Tile: View {
                     .padding(4)
             }
             .containerShape(.rect(cornerRadius: 12))
-    }
-}
-
-/// Library row.
-private struct Row: View {
-    /// Game shown.
-    let game: Game
-
-    var body: some View {
-        HStack {
-            GameIcon(game: game)
-                .frame(width: 50, height: 45)
-                .containerShape(.rect(cornerRadius: 6))
-            Text(game.name)
-                .lineLimit(2)
-        }
     }
 }
 
