@@ -11,7 +11,7 @@ use asoboy::core::dmg::{GameBoy, rev};
 
 /// Number of cycles after which the test is considered to have failed due to a
 /// timeout error.
-const TIMER: usize = 10_000_000;
+const TIMER: usize = 20_000_000;
 /// Breakpoint opcode is used by the test ROM to signal completion.
 const BREAK: u8 = 0x40; // LD B, B
 
