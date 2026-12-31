@@ -7,7 +7,7 @@
       "name": "asoboy-web",
       "dependencies": {
         "@shoelace-style/shoelace": "^2.20.1",
-        "asoboy-wasm": "workspace:*",
+        "asoboy": "workspace:*",
         "lit": "^3.3.2",
         "lucide": "^0.577.0",
         "vite-plugin-wasm": "^3.6.0",
@@ -19,7 +19,7 @@
       },
     },
     "bind/wasm": {
-      "name": "asoboy-wasm",
+      "name": "asoboy",
       "devDependencies": {
         "wasm-pack": "^0.15.0",
       },
@@ -183,7 +183,7 @@
 
     "asap": ["asap@2.0.6", "", {}, "sha512-BSHWgDSAiKs50o2Re8ppvp3seVHXSRM44cdSsT9FfNEUUZLOGWVCsiWaRPWM1Znn+mqZ1OfVZ3z3DWEzSp7hRA=="],
 
-    "asoboy-wasm": ["asoboy-wasm@workspace:bind/wasm"],
+    "asoboy": ["asoboy@workspace:bind/wasm"],
 
     "asoboy-web": ["asoboy-web@workspace:apps/web"],
 

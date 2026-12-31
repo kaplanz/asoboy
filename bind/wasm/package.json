@@ -1,5 +1,5 @@
 {
-  "name": "asoboy-wasm",
+  "name": "asoboy",
   "type": "module",
   "private": true,
   "main": "pkg/asoboy.js",

@@ -1,17 +1,9 @@
-import { GameBoy } from "asoboy-wasm";
+import { GameBoy } from "asoboy";
 
 import type { Screen } from "./parts/screen";
 import type { Stereo } from "./parts/stereo";
 
 import { SAMPLE } from "./parts/stereo";
-
-/**
- * Clock frequency.
- *
- * @remarks
- * Frequency of the on-board quartz crystal used for timekeeping.
- */
-export const FRQ = 4194304;
 
 /**
  * Application state.
@@ -110,16 +102,19 @@ export class App {
     // Update timestamp
     this.ctx.prv = now;
 
+    // Compute emulated clock frequency
+    const clock = this.ctx.spd * GameBoy.CLOCK;
+
     // Iterate pending cycles
-    for (let tick = 0; tick < this.ctx.spd * FRQ * delta; tick++) {
+    for (let tick = 0; tick < clock * delta; tick++) {
       // Emulate a single cycle
       this.emu.cycle();
 
       // Advance fractional accumulator
       this.ctx.acc += SAMPLE;
       // Sample audio output on each accumulated period
-      if (this.ctx.acc >= this.ctx.spd * FRQ) {
-        this.ctx.acc -= this.ctx.spd * FRQ;
+      if (this.ctx.acc >= clock) {
+        this.ctx.acc -= clock;
         // Fetch current sample
         const sample = this.emu.sample();
         // Play sample

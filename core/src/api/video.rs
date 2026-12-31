@@ -30,6 +30,8 @@ pub trait Video {
 
 /// Video aspect ratio.
 #[derive(Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+#[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
 pub struct Aspect {
     /// Width in pixels.
     pub wd: u16,

@@ -3,7 +3,7 @@ import { Code, FileUp, Link, Play, Trash2, X } from "lucide";
 import { css, html, LitElement, unsafeCSS } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 
-import { Cartridge } from "asoboy-wasm";
+import { Cartridge } from "asoboy";
 import type { App } from "../app";
 
 import "@shoelace-style/shoelace/dist/components/badge/badge";

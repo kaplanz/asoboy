@@ -1,6 +1,7 @@
 import "@/assets/fonts/index.css";
 
 import noise from "@/assets/img/noise.png";
+import demo from "../../../roms/games/porklike/porklike.gb?url";
 
 import { setBasePath } from "@shoelace-style/shoelace/dist/utilities/base-path.js";
 import { css, html, LitElement, unsafeCSS } from "lit";
@@ -8,7 +9,7 @@ import { customElement, query, state } from "lit/decorators.js";
 
 import { Settings, Volume2, VolumeX } from "lucide";
 
-import { Cartridge, demo } from "asoboy-wasm";
+import { Cartridge } from "asoboy";
 
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.0/cdn/",
@@ -26,6 +27,9 @@ import "./parts/stereo";
 import "./parts/switch";
 
 import { icon } from "./util";
+
+/** Demo ROM. */
+const rom = await fetch(demo).then((res) => res.arrayBuffer());
 
 /**
  * Game Boy emulator.
@@ -81,7 +85,7 @@ export class GameBoy extends LitElement {
     super.connectedCallback();
 
     // Insert a game cartridge
-    this.app.emu.insert(new Cartridge(demo()));
+    this.app.emu.insert(new Cartridge(new Uint8Array(rom)));
     // Enable emulation.
     this.app.start();
   }

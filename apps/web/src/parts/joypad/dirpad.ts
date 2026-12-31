@@ -1,4 +1,4 @@
-import { Button as Kind } from "asoboy-wasm";
+import type { Button as Kind } from "asoboy";
 import { css, html, svg } from "lit";
 import { customElement } from "lit/decorators.js";
 
@@ -10,11 +10,11 @@ const cross = svg`<path d="M1.15 0L1.85 0Q2 0 2 .15L2 1L2.85 1Q3 1 3 1.15L3 1.85
 @customElement("gb-dirpad")
 export class DPad extends Button {
   render() {
-    const keys = [
-      { id: "up", kind: Kind.Up },
-      { id: "lt", kind: Kind.Left },
-      { id: "rt", kind: Kind.Right },
-      { id: "dn", kind: Kind.Down },
+    const keys: { id: string; kind: Kind }[] = [
+      { id: "up", kind: "up" },
+      { id: "lt", kind: "left" },
+      { id: "rt", kind: "right" },
+      { id: "dn", kind: "down" },
     ];
     return html`
       <div role="button" tabindex="0">

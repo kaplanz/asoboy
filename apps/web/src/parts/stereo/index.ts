@@ -1,4 +1,4 @@
-import type { Chiptune } from "asoboy-wasm";
+import type { Sample } from "asoboy";
 import { css, html, LitElement } from "lit";
 import { customElement } from "lit/decorators.js";
 
@@ -44,19 +44,11 @@ export class Stereo extends LitElement {
   }
 
   /**
-   * Plays the given chiptune sample.
+   * Plays the given audio sample.
    */
-  async play(sample: Chiptune) {
-    const { vol, ch1, ch2, ch3, ch4 } = sample;
-    const out = [ch1, ch2, ch3, ch4].reduce(
-      (acc, itm) => {
-        acc.lt += (itm.lt * vol.lt) / 4;
-        acc.rt += (itm.rt * vol.rt) / 4;
-        return acc;
-      },
-      { lt: 0, rt: 0 },
-    );
-    this.node?.port.postMessage(out);
+  async play(sample: Sample) {
+    const { lt, rt } = sample;
+    this.node?.port.postMessage({ lt, rt });
   }
 
   render() {

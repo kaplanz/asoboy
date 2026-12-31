@@ -68,6 +68,7 @@ pub fn gchk(rom: &[u8]) -> u16 {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "facet", derive(facet::Facet))]
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+#[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
 #[cfg_attr(
     all(feature = "facet", feature = "serde"),
     expect(clippy::unsafe_derive_deserialize)
@@ -266,6 +267,7 @@ pub mod parts {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "facet", derive(facet::Facet))]
     #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+    #[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
     #[cfg_attr(
         all(feature = "facet", feature = "serde"),
         expect(clippy::unsafe_derive_deserialize)
@@ -314,6 +316,7 @@ pub mod parts {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "facet", derive(facet::Facet))]
     #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+    #[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
     #[cfg_attr(
         all(feature = "facet", feature = "serde"),
         expect(clippy::unsafe_derive_deserialize)
@@ -353,6 +356,7 @@ pub mod parts {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "facet", derive(facet::Facet))]
     #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+    #[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
     #[cfg_attr(
         all(feature = "facet", feature = "serde"),
         expect(clippy::unsafe_derive_deserialize)
@@ -380,6 +384,7 @@ pub mod parts {
     #[derive(Clone, Debug, PartialEq, Eq)]
     #[cfg_attr(feature = "facet", derive(facet::Facet))]
     #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+    #[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
     #[cfg_attr(
         all(feature = "facet", feature = "serde"),
         expect(clippy::unsafe_derive_deserialize)
@@ -440,6 +445,7 @@ pub mod parts {
         derive(serde::Deserialize, serde::Serialize),
         serde(tag = "chip", content = "spec")
     )]
+    #[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
     #[repr(C)]
     pub enum Mapper {
         /// No mapper.
@@ -676,6 +682,7 @@ pub mod parts {
         derive(serde::Deserialize, serde::Serialize),
         serde(rename_all = "lowercase")
     )]
+    #[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
     #[repr(C)]
     pub enum Region {
         /// Worldwide release.

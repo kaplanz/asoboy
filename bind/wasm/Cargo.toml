@@ -17,8 +17,13 @@ name = "asoboy"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-asoboy = { workspace = true }
+asoboy = { workspace = true, features = ["wasm"] }
+console_error_panic_hook = "0.1.7"
 console_log = "1.1.0"
 getrandom = { version = "0.4.3", features = ["wasm_js"] }
 js-sys = "0.3.103"
-wasm-bindgen = "0.2.126"
+log = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+tsify = { workspace = true }
+wasm-bindgen = { workspace = true }

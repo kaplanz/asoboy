@@ -53,6 +53,8 @@ impl Chiptune {
 /// Represents a pair of stereo channel outputs. Samples are 32-bit pulse-code
 /// modulated floating point values that are linearly scaled between -1 and 1.
 #[derive(Clone, Debug, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
+#[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
 pub struct Sample {
     /// Left channel.
     pub lt: f32,

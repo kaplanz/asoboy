@@ -37,6 +37,9 @@ facet = [
 serde = [
   "asoboy-core/serde"
 ]
+wasm = [
+  "asoboy-core/wasm",
+]
 extra = [
   "cfg",
   "gbd",
@@ -98,4 +101,6 @@ serde = { version = "1.0.229", features = ["derive"] }
 thiserror = "2.0.19"
 toml = "1.1.3"
 orng = { path = "crates/orng" }
+tsify = { version = "0.5.8", default-features = false, features = ["js"] }
+wasm-bindgen = "0.2.126"
 xdir = "0.1.0"

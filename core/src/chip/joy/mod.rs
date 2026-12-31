@@ -16,6 +16,12 @@ use crate::api::input::{Event, Input as Api, State};
 /// Represents the 4 face buttons and directional inputs on the joypad.
 #[rustfmt::skip]
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Deserialize, serde::Serialize),
+    serde(rename_all = "lowercase")
+)]
+#[cfg_attr(feature = "wasm", derive(tsify::Tsify))]
 pub enum Button {
     /// Game button: A
     A      = 0b0010_0001,

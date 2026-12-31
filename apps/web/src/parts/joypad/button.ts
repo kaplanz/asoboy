@@ -1,4 +1,4 @@
-import type { Button as Kind } from "asoboy-wasm";
+import type { Button as Kind } from "asoboy";
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
 

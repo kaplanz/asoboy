@@ -1,4 +1,4 @@
-import { type GameBoy, Button as Kind } from "asoboy-wasm";
+import type { GameBoy, Button as Kind } from "asoboy";
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
 
@@ -17,14 +17,14 @@ export class Joypad extends LitElement {
   }
 
   private static keymap: Record<string, Kind> = {
-    x: Kind.A,
-    z: Kind.B,
-    Backspace: Kind.Select,
-    Enter: Kind.Start,
-    ArrowRight: Kind.Right,
-    ArrowLeft: Kind.Left,
-    ArrowUp: Kind.Up,
-    ArrowDown: Kind.Down,
+    x: "a",
+    z: "b",
+    Backspace: "select",
+    Enter: "start",
+    ArrowRight: "right",
+    ArrowLeft: "left",
+    ArrowUp: "up",
+    ArrowDown: "down",
   };
 
   private keydown(event: KeyboardEvent) {
@@ -81,14 +81,14 @@ export class Joypad extends LitElement {
             <gb-dirpad></gb-dirpad>
           </div>
           <div class="game">
-            <gb-button type="game" kind=${Kind.B}>B</gb-button>
-            <gb-button type="game" kind=${Kind.A}>A</gb-button>
+            <gb-button type="game" kind="b">B</gb-button>
+            <gb-button type="game" kind="a">A</gb-button>
           </div>
         </div>
         <div class="btm">
           <div class="menu">
-            <gb-button type="menu" kind=${Kind.Select}>Select</gb-button>
-            <gb-button type="menu" kind=${Kind.Start}>Start</gb-button>
+            <gb-button type="menu" kind="select">Select</gb-button>
+            <gb-button type="menu" kind="start">Start</gb-button>
           </div>
         </div>
       </div>

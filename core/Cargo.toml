@@ -19,9 +19,12 @@ itertools = { workspace = true, optional = true }
 log = { workspace = true }
 serde = { workspace = true, optional = true }
 thiserror = { workspace = true }
+tsify = { workspace = true, optional = true }
+wasm-bindgen = { workspace = true, optional = true }
 
 [features]
 default = []
 debug = ["dep:itertools"]
 facet = ["dep:facet"]
 serde = ["dep:serde"]
+wasm = ["serde", "dep:tsify", "dep:wasm-bindgen"]
