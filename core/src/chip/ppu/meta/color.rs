@@ -2,6 +2,7 @@ use crate::api::video::Pixel;
 
 /// Color values.
 #[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
+#[repr(u8)]
 pub enum Color {
     /// Lightest
     #[default]

@@ -61,6 +61,7 @@ crates are used with the structure as follows:
 │  └── web/          # WebAssembly app
 ├── arch/            # arch primitives
 ├── bind/            # language bindings
+│  ├── capi/         # C library
 │  ├── swift/        # Swift (UniFFI)
 │  └── wasm/         # WebAssembly
 ├── core/            # emulation core
@@ -117,6 +118,7 @@ Main components of `asoboy` are outlined below.
 
 #### Bindings
 
+- [`libasoboy`](/bind/capi): provides the public API as a C library.
 - [`asoboy-swift`](/bind/swift): foreign function interface to Swift (UniFFI).
 - [`asoboy-wasm`](/bind/wasm): cross-compilation with bindings to WebAssembly.
 
