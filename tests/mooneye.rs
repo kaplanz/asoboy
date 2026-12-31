@@ -11,7 +11,7 @@ use asoboy::core::dmg::{GameBoy, rev};
 
 /// Number of cycles after which the test is considered to have failed due to a
 /// timeout error.
-const TIMEOUT: usize = 10_000_000;
+const TIMER: usize = 10_000_000;
 
 /// Performs integration test emulation.
 fn emulate<R: Revision>(mut emu: GameBoy<R>, rom: &[u8]) -> Result<()>
@@ -24,13 +24,14 @@ where
     emu.insert(cart);
 
     // Loop until completion or timeout
-    for _ in 0..TIMEOUT {
+    for _ in 0..TIMER {
         emu.cycle();
 
         // Check for success or failure
         match check(&emu) {
-            Err(Error::Running) => continue,
-            res => return res,
+            Status::Success => return Ok(()),
+            Status::Failure(err) => return Err(err),
+            Status::Running => continue,
         }
     }
 
@@ -39,7 +40,7 @@ where
 }
 
 /// Checks for test results.
-fn check<R: Revision>(emu: &GameBoy<R>) -> Result<()> {
+fn check<R: Revision>(emu: &GameBoy<R>) -> Status {
     type Select = <Cpu as Port<u16>>::Select;
     // Extract register values
     let cpu = &emu.inner().soc.cpu;
@@ -51,28 +52,35 @@ fn check<R: Revision>(emu: &GameBoy<R>) -> Result<()> {
     let fail = (bc == 0x4242) && (de == 0x4242) && (hl == 0x4242);
     // Report results
     if fail {
-        Err(Error::Failed)
+        Status::Failure(Error::Generic)
     } else if pass {
-        Ok(())
+        Status::Success
     } else {
-        Err(Error::Running)
+        Status::Running
     }
+}
+
+/// Status reported by test.
+enum Status {
+    /// Test has passed.
+    Success,
+    /// Test has failed.
+    Failure(Error),
+    /// Test is still in progress.
+    Running,
 }
 
 /// A convenient type alias for [`Result`](std::result::Result).
 type Result<T, E = Error> = std::result::Result<T, E>;
 
-/// Failure conditions caused by a test.
+/// Failure caused by test.
 #[derive(thiserror::Error)]
 enum Error {
     /// Test has explicitly failed.
-    #[error("test failed")]
-    Failed,
-    /// Test is still in progress.
-    #[error("test in progress")]
-    Running,
+    #[error("failure reported")]
+    Generic,
     /// Test has reached timeout.
-    #[error("timeout reached")]
+    #[error("timeout exceeded")]
     Timeout,
 }
 

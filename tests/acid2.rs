@@ -8,7 +8,7 @@ mod common;
 use self::common::image::{self, Result};
 
 /// Number of cycles after which the test is ready to be checked.
-const TIMEOUT: usize = 1_000_000;
+const TIMER: usize = 1_000_000;
 
 /// Performs integration test emulation.
 fn emulate(rom: &[u8], img: &[u8], diff: usize) -> Result<()> {
@@ -20,7 +20,7 @@ fn emulate(rom: &[u8], img: &[u8], diff: usize) -> Result<()> {
     emu.insert(cart);
 
     // Loop until timeout
-    for _ in 0..TIMEOUT {
+    for _ in 0..TIMER {
         emu.cycle();
     }
     // Calculate difference
