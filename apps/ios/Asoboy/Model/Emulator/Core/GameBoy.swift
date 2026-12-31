@@ -20,7 +20,6 @@ let VIDEO = AsoboyKit.GameBoy.frame
 
 /// Emulation context.
 private struct Context {
-    var alive: Bool = true
     /// Clock timings.
     var clock: Clocking = .init()
     /// Batch counter.
@@ -95,18 +94,6 @@ private func main(cxn: Connect) {
     // If enabled, the debugger is also cycled here inline to manage the
     // core.
     while true {
-        // Check exit condition
-        ctx.alive = !Thread.current.isCancelled
-        // Trigger exit cleanup
-        if !ctx.alive {
-            // Pause emulation
-            cxn.pause = true
-            // Eject cartridge
-            cxn.media.request.withLock { event in
-                event = .eject
-            }
-        }
-
         // Re-timing events
         cxn.speed.withLockIfAvailable { speed in
             guard let speed = speed.take() else { return }
@@ -119,8 +106,10 @@ private func main(cxn: Connect) {
 
         // Cartridge events
         //
-        // When requested, insert or eject the cartridge.
+        // When requested, insert or eject the cartridge. Once cancelled, any
+        // request is meant for the next thread.
         cxn.media.request.withLockIfAvailable { event in
+            guard !Thread.current.isCancelled else { return }
             switch event.take() {
             case .insert(let cart):
                 // Insert cartridge
@@ -149,11 +138,21 @@ private func main(cxn: Connect) {
             cxn.reset = false  // lower flag
         }
 
+        // Exit condition
+        //
+        // This must be checked after reading the pause signal, as the next
+        // thread may have already resumed. The connection is left untouched,
+        // and any inserted cartridge is destroyed.
+        let pause = cxn.pause
+        if Thread.current.isCancelled {
+            break
+        }
+
         // Sleep while paused
         //
         // This preserves host compute cycles that would otherwise be
         // needlessly wasted spinning.
-        if cxn.pause && ctx.alive {
+        if pause {
             // Record paused time
             if delay == nil {
                 delay = .now
@@ -168,15 +167,6 @@ private func main(cxn: Connect) {
             // Reset clock synchronization
             ctx.clock.reset()
             ctx.batch.reset()
-        }
-
-        // Exit condition
-        //
-        // If the exit condition was triggered this cycle (see top of emulation
-        // loop), then we can exit now having already performed necessary
-        // cleanup.
-        if !ctx.alive {
-            break
         }
 
         // Synchronize thread
