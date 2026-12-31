@@ -3,9 +3,11 @@ use asoboy_arch::reg::Port;
 
 use self::boot::Boot;
 use self::soc::irq::Irq;
+use self::soc::joy::Button;
 use self::soc::ppu::Ppu;
 use self::soc::tma::Timer;
 use super::*;
+use crate::api::input::State;
 use crate::cart::Cartridge;
 use crate::cart::body::Mbc;
 
@@ -26,6 +28,14 @@ fn setup() -> GameBoy {
     emu.insert(cart);
 
     emu
+}
+
+/// Loads a program into work RAM.
+fn load(emu: &mut GameBoy, prog: &[u8]) {
+    for (addr, &data) in (0x0000..).zip(prog) {
+        emu.main.wram.write(addr, data).unwrap();
+    }
+    emu.main.soc.cpu.goto(0xc000);
 }
 
 #[test]
@@ -191,4 +201,24 @@ fn bus_unmapped_works() {
             assert!(bus.read(addr).is_err(), "${addr:04x}");
         }
     }
+}
+
+#[test]
+fn stop_held_works() {
+    let mut emu = setup();
+    // STOP
+    load(&mut emu, &[0x10, 0x00]);
+    // Hold a selected button
+    emu.main.soc.cpu.blk.bus.write(0xff00, 0x10);
+    emu.recv([Event {
+        input: Button::A,
+        state: State::Dn,
+    }]);
+    for _ in 0..16 {
+        emu.cycle();
+    }
+
+    // Check if halt mode was entered
+    assert!(emu.main.soc.cpu.halted());
+    assert_eq!(emu.main.soc.cpu.reg.pc, 0xc002);
 }

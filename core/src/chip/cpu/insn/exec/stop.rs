@@ -18,6 +18,9 @@ fn cycle2(code: u8, cpu: &mut Cpu) -> Option<Instruction> {
         cpu.blk.bus.write(0xff04, 0);
         // Enter stop mode
         cpu.etc.run = Status::Stopped;
+    } else if !cpu.irq.pending() {
+        // Enter halt mode
+        cpu.etc.run = Status::Halted;
     }
     // Consume the padding byte unless an interrupt is pending
     if !cpu.irq.pending() {
@@ -25,7 +28,7 @@ fn cycle2(code: u8, cpu: &mut Cpu) -> Option<Instruction> {
     }
 
     // Park until woken
-    if cpu.etc.run == Status::Stopped {
+    if cpu.etc.run != Status::Enabled {
         return cpu.step(wait);
     }
 
@@ -36,8 +39,8 @@ fn cycle2(code: u8, cpu: &mut Cpu) -> Option<Instruction> {
 }
 
 fn wait(_: u8, cpu: &mut Cpu) -> Option<Instruction> {
-    // Keep waiting while stopped
-    if cpu.etc.run == Status::Stopped {
+    // Keep waiting while stopped or halted
+    if cpu.etc.run != Status::Enabled {
         return cpu.step(wait);
     }
 
