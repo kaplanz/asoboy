@@ -377,5 +377,14 @@ pub struct File {
 }
 
 impl Block for File {
-    fn reset(&mut self) {}
+    fn reset(&mut self) {
+        self.lcdc.take();
+        self.stat.take();
+        self.scy.take();
+        self.scx.take();
+        self.ly.take();
+        self.lyc.take();
+        self.wy.take();
+        self.wx.take();
+    }
 }

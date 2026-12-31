@@ -94,7 +94,8 @@ impl Control {
 
 impl Block for Control {
     fn reset(&mut self) {
-        std::mem::take(self);
+        std::mem::take(&mut self.mode);
+        std::mem::take(&mut self.rst);
     }
 }
 
